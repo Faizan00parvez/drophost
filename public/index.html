@@ -1,0 +1,2934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DropHost: Drop your site, deployed in seconds</title>
+  <meta name="description" content="Free hosting with no sign-up. Drop an HTML file, website folder, or .zip and we deploy it in seconds with working forms." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://drophost.pages.dev/" />
+  <meta property="og:title" content="DropHost: Drop your site, deployed in seconds" />
+  <meta property="og:description" content="Free hosting with no sign-up. Upload an HTML file, website folder, or .zip and get a live link in seconds with working forms." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://drophost.pages.dev/" />
+  <meta property="og:site_name" content="DropHost" />
+  <meta property="og:image" content="https://drophost.pages.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="DropHost: Drop your site, deployed in seconds with working forms" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DropHost: Drop your site, deployed in seconds" />
+  <meta name="twitter:description" content="Free hosting with no sign-up. Drop a file or site folder and go live in seconds with working forms." />
+  <meta name="twitter:image" content="https://drophost.pages.dev/og-image.png" />
+  <meta name="theme-color" content="#F5F2EA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0D0D10" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://drophost.pages.dev/#website",
+        "name": "DropHost",
+        "url": "https://drophost.pages.dev/",
+        "description": "Free static hosting with no sign-up. Drop an HTML file, website folder, or .zip and go live in seconds with working forms."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://drophost.pages.dev/#app",
+        "name": "DropHost",
+        "url": "https://drophost.pages.dev/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "description": "Drop an HTML file, static website folder, or .zip bundle and deploy live in seconds with a built-in Form Inbox, CSV export, passcode locks, and webhook alerts.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": "Instant static site hosting, Multi-file folder and .zip deploy, Built-in form capture and Form Inbox, CSV export, Discord and Slack webhook alerts, Optional passcode lock"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://drophost.pages.dev/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is DropHost free with no account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every browser gets up to 25 active live sites, 150 files (10 MB per file, 25 MB total per deploy), 1,000 form submissions per month, passcode locks, and Discord/Slack webhooks with zero signup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I drop React, Vite, Astro, or multi-page folders?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Drop a static site folder, a .zip, or your built dist/ or build/ folder. DropHost extracts .zip files inside your browser, updates asset paths automatically, and serves HTML, CSS, JS, fonts, and images."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do forms work without writing a backend?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On publish, DropHost connects every HTML form on your hosted pages to your Form Inbox with spam and rate-limit protection. View submissions anytime or export as CSV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do links expire after 7 days?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Published pages stay live as long as they aren't deleted or reported for abuse."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does browser ownership work without login?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your browser stores a random ownership token in localStorage, so only you can manage your hosted sites, settings, and Form Inbox leads from that browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/theme.js" defer></script>
+  <script src="/templates-data.js"></script>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="/" class="brand-link" aria-label="DropHost home">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6.5" class="brand-mark-bg"/>
+            <path d="M12 5.75v8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8.75 10.75 12 14l3.25-3.25" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.75 17.75h10.5" stroke="#E84D24" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+          <span>DropHost</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary">
+          <button type="button" data-tab="deploy" class="nav-tab is-active" aria-current="page">Publish</button>
+          <a href="/attendance" class="nav-tab">Attendance</a>
+          <button type="button" data-tab="sites" class="nav-tab">
+            My Sites <span id="sitesCountPill" class="count-pill">0</span>
+          </button>
+          <button type="button" data-tab="inbox" class="nav-tab">
+            Form Inbox <span id="inboxCountPill" class="count-pill count-pill--signal">0</span>
+          </button>
+          <a href="/templates" class="nav-tab">Templates</a>
+          <a href="/about" class="nav-tab">About</a>
+          <button type="button" data-tab="faq" class="nav-tab">FAQ</button>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="cmdPaletteBtn" class="cmd-trigger" aria-label="Open command actions (Ctrl+K or Cmd+K)" title="Quick Actions (⌘K)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span>Quick Actions</span>
+          <kbd>&#8984;K</kbd>
+        </button>
+        <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" class="bmc-pill bmc-pill-header" aria-label="Buy me a coffee to support DropHost" title="Buy me a coffee">
+          <svg class="bmc-cup" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+          <span class="bmc-label">Buy me a coffee</span>
+        </a>
+        <a href="/settings" class="header-icon-link" aria-label="Open Settings" title="Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+          <span class="header-icon-label">Settings</span>
+        </a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav hidden" aria-label="Mobile navigation">
+      <button type="button" data-tab="deploy" class="nav-tab-mobile is-active" aria-current="page">Publish</button>
+      <a href="/attendance" class="nav-tab-mobile">Attendance</a>
+      <button type="button" data-tab="sites" class="nav-tab-mobile">My Sites</button>
+      <button type="button" data-tab="inbox" class="nav-tab-mobile">Form Inbox</button>
+      <a href="/templates" class="nav-tab-mobile">Templates</a>
+      <a href="/about" class="nav-tab-mobile">About</a>
+      <a href="/settings" class="nav-tab-mobile">Settings</a>
+      <a href="/privacy" class="nav-tab-mobile">Privacy</a>
+      <button type="button" data-tab="faq" class="nav-tab-mobile">FAQ</button>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="container main-wrap">
+    <!-- VIEW 1: PUBLISH -->
+    <section id="view-deploy" class="view-section" style="display:flex;flex-direction:column;gap:24px;">
+      <div class="hero-header">
+        <div class="hero-status-pill">
+          <span class="hero-status-dot" aria-hidden="true"></span>
+          <span>Free · No account · Up to 25 sites · 10 MB/file · 25 MB deploy</span>
+        </div>
+
+        <div>
+          <h1 class="hero-title">Drop your site. Deployed in seconds, with working forms.</h1>
+          <p class="hero-sub">
+            Free, with no sign-up. Drop an HTML file, website folder, or <code class="inline-code">.zip</code> (including sites built with Cursor, Claude, or Lovable) and every <code class="inline-code">&lt;form&gt;</code> goes straight to your Form Inbox.
+          </p>
+          <p class="creator-byline">Built by <strong>Faizan Parvez</strong>. Need help or have a project in mind? <a href="https://x.com/faizanxbuilds" rel="me noopener noreferrer" target="_blank" aria-label="DM Faizan Parvez on X (@faizanxbuilds)">DM me on X</a> · <a href="https://github.com/Faizan00parvez/drophost" rel="noopener noreferrer" target="_blank">GitHub</a>.</p>
+        </div>
+
+        <div class="workflow-dock" aria-label="Quick workflows">
+          <button type="button" id="dockDropBtn" class="workflow-tile">
+            <div class="workflow-tile-top">
+              <span class="workflow-chip workflow-chip--coral">Drop</span>
+              <span class="font-mono" style="font-size:11px;color:var(--ink-4);">&#8984;O</span>
+            </div>
+            <span class="workflow-title">HTML, Folder, or .zip</span>
+            <span class="workflow-desc">Auto-extracts .zip &amp; dist/ bundles inside your browser.</span>
+          </button>
+
+          <a href="/attendance" class="workflow-tile">
+            <div class="workflow-tile-top">
+              <span class="workflow-chip workflow-chip--mint">Attendance</span>
+              <span class="font-mono" style="font-size:11px;color:var(--ink-4);">&rarr;</span>
+            </div>
+            <span class="workflow-title">Class Check-In Sheet</span>
+            <span class="workflow-desc">Create a student link &amp; export roll-call CSV in seconds.</span>
+          </a>
+
+          <a href="/templates" class="workflow-tile">
+            <div class="workflow-tile-top">
+              <span class="workflow-chip workflow-chip--sky">Templates</span>
+              <span class="font-mono" style="font-size:11px;color:var(--ink-4);">8 ready</span>
+            </div>
+            <span class="workflow-title">Starter Form Pages</span>
+            <span class="workflow-desc">RSVP, quick form, booking, feedback, &amp; work requests.</span>
+          </a>
+
+          <button type="button" id="dockCurlBtn" class="workflow-tile">
+            <div class="workflow-tile-top">
+              <span class="workflow-chip workflow-chip--lemon">CLI / AI</span>
+              <span class="font-mono" style="font-size:11px;color:var(--ink-4);">API</span>
+            </div>
+            <span class="workflow-title">Deploy from Terminal</span>
+            <span class="workflow-desc">One cURL call from Cursor, Claude Code, or scripts.</span>
+          </button>
+        </div>
+
+        <div class="starters-row">
+          <span style="font-size:12px;font-weight:600;color:var(--muted);margin-right:4px;">Load starter:</span>
+          <a href="/attendance" class="btn btn-primary btn-sm">Create attendance form</a>
+          <button type="button" data-template="quick-form" class="template-btn btn btn-secondary btn-sm">Quick Form</button>
+          <button type="button" data-template="event-rsvp" class="template-btn btn btn-secondary btn-sm">Event RSVP</button>
+          <button type="button" data-template="bio-link" class="template-btn btn btn-secondary btn-sm">My Links</button>
+          <button type="button" data-template="feedback-nps" class="template-btn btn btn-secondary btn-sm">Quick Feedback</button>
+          <button type="button" data-template="waitlist" class="template-btn btn btn-secondary btn-sm">Simple Signup</button>
+          <button type="button" data-template="booking-quote" class="template-btn btn btn-secondary btn-sm">Book a Time</button>
+          <button type="button" data-template="freelance-brief" class="template-btn btn btn-secondary btn-sm">Work Request</button>
+          <a href="/templates" class="btn btn-subtle btn-sm" style="font-size:12px;">All Templates →</a>
+        </div>
+      </div>
+
+      <div class="deploy-grid">
+        <!-- Left Column: Paste HTML (first on mobile) + Multi-File Folder/ZIP Dropzone -->
+        <div class="editor-col">
+          <div class="panel paste-panel">
+            <div class="editor-bar">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <label for="htmlInput" class="font-mono" style="font-size:12px;font-weight:600;color:var(--ink);">Entry HTML (<span id="editorModeLabel">single file</span>)</label>
+                <span id="formDetectBadge" class="badge badge-live">1 &lt;form&gt; ready</span>
+                <span id="byteCountLabel" class="font-mono tabular-nums" style="font-size:11px;color:var(--muted);">0 KB</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" id="pasteClipboardBtn" class="btn btn-subtle btn-sm">Paste from clipboard</button>
+                <button type="button" id="formatClearBtn" class="btn btn-subtle btn-sm">Clear</button>
+              </div>
+            </div>
+            <div id="bundleSummaryBar" class="hidden" style="padding:8px 14px;border-bottom:1px solid var(--line);background:var(--surface-alt);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+                <span class="badge badge-live" id="bundleCountBadge">0 files</span>
+                <span id="bundleFileListText" class="font-mono" style="font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+              </div>
+              <button type="button" id="clearBundleBtn" class="btn btn-subtle btn-sm">Single-file mode</button>
+            </div>
+            <textarea id="htmlInput" rows="12" spellcheck="false" class="code-area" placeholder="Paste your HTML source here, or drop a website folder / .zip below..."></textarea>
+          </div>
+
+          <div id="dropzone" class="dropzone" aria-label="Drop a website folder, ZIP archive, or HTML files">
+            <input id="fileInput" type="file" multiple accept=".html,.htm,.css,.js,.mjs,.json,.map,.webmanifest,.svg,.png,.jpg,.jpeg,.gif,.webp,.avif,.ico,.txt,.md,.csv,.xml,.woff,.woff2,.ttf,.otf,.eot,.pdf,.wasm,.mp3,.wav,.ogg,.mp4,.webm,.zip" class="sr-only" />
+            <input id="folderInput" type="file" webkitdirectory multiple class="sr-only" />
+            <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--signal);">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <p style="font-size:15px;font-weight:700;color:var(--ink);">Drop a site <span class="font-mono" style="color:var(--signal);">folder</span>, <span class="font-mono" style="color:var(--signal);">.zip</span>, or multi-file bundle here</p>
+              <p style="font-size:12px;color:var(--muted);">Up to 150 files, 10 MB per file, 25 MB total deploy</p>
+              <div class="drop-type-pills" aria-hidden="true">
+                <span class="drop-type-pill">index.html</span>
+                <span class="drop-type-pill">dist/ folder</span>
+                <span class="drop-type-pill">.zip archive</span>
+                <span class="drop-type-pill">CSS / JS / JSON</span>
+                <span class="drop-type-pill">&lt;form&gt; auto-wired</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px;">
+                <button type="button" id="selectFolderBtn" class="btn btn-secondary btn-sm">Select Folder</button>
+                <button type="button" id="selectFilesBtn" class="btn btn-secondary btn-sm">Upload Files or .zip</button>
+              </div>
+              <p id="loadedFileName" class="hidden font-mono" style="font-size:12px;color:var(--live-ink);font-weight:600;"></p>
+            </div>
+          </div>
+
+          <!-- Empty State Notice -->
+          <div id="deployEmptyBox" class="status-banner status-banner--empty hidden">
+            Your editor is empty. Drop a website folder or <span class="font-mono">.zip</span>, paste HTML above, or pick a starter template to publish.
+          </div>
+        </div>
+
+        <!-- Right Column: Publish Controls & Interface States -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="panel" style="padding:20px;display:flex;flex-direction:column;gap:18px;">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <label for="siteTitleInput" class="field-label">Page title</label>
+                <input id="siteTitleInput" type="text" class="input" value="Send Me a Quick Note" placeholder="e.g. Send Me a Quick Note" />
+              </div>
+
+              <div>
+                <label for="slugInput" class="field-label">Public URL</label>
+                <div class="url-input-group">
+                  <span class="url-prefix"><span class="live-host">drophost.pages.dev</span>/s/</span>
+                  <input id="slugInput" type="text" value="quick-form" placeholder="my-page" />
+                </div>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+              <div class="toggle-row" style="border-bottom:1px solid var(--line);">
+                <div>
+                  <label for="autoWireToggle" style="font-size:14px;font-weight:600;color:var(--ink);display:block;cursor:pointer;">Form submissions go to your inbox</label>
+                  <p style="font-size:12px;color:var(--muted);margin-top:2px;">Saves every <code style="font-size:11px;">&lt;form&gt;</code> submission on our server and shows it in Form Inbox.</p>
+                </div>
+                <label class="toggle-switch">
+                  <input id="autoWireToggle" type="checkbox" checked />
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row" style="flex-direction:column;align-items:stretch;gap:6px;">
+                <label for="pagePasswordInput" style="font-size:13px;font-weight:600;color:var(--ink);">
+                  Passcode lock (optional)
+                </label>
+                <input id="pagePasswordInput" type="password" class="input" placeholder="Leave blank for public page" autocomplete="new-password" style="padding:8px 10px;font-size:12px;" />
+              </div>
+            </div>
+
+            <button type="button" id="publishBtn" class="btn btn-primary btn-full">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+              </svg>
+              <span id="publishBtnLabel">Publish</span>
+            </button>
+
+            <p style="font-size:12px;color:var(--muted);line-height:1.5;">
+              Free, no account required. Up to 25 active sites (150 files / 10 MB per file / 25 MB total), 1,000 form leads/month, passcode locks, and Discord/Slack webhooks.
+              <a href="/settings" style="color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;">Defaults &amp; Settings &rarr;</a>
+            </p>
+
+            <!-- Error State -->
+            <div id="deployErrorBox" class="status-banner status-banner--error hidden" role="alert">
+              <p style="font-weight:600;margin-bottom:4px;">Could not publish page</p>
+              <p id="deployErrorText" style="font-size:12px;"></p>
+            </div>
+
+            <!-- Limit Reached State -->
+            <div id="deployLimitBox" class="status-banner status-banner--limit hidden" role="alert">
+              <p style="font-weight:600;margin-bottom:4px;">Browser site limit reached</p>
+              <p id="deployLimitText" style="font-size:12px;margin-bottom:10px;"></p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="limitManageSitesBtn" class="btn btn-secondary btn-sm">Manage My Sites</button>
+              </div>
+            </div>
+
+            <!-- Success State -->
+            <div id="publishedResultBox" class="status-banner status-banner--success hidden" role="status" aria-live="polite">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                <span style="font-size:12px;font-weight:700;color:var(--live-ink);">Live and ready for form submissions</span>
+                <span id="publishedExpiryTag" class="badge badge-live">Live</span>
+              </div>
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <label for="resultUrlInput" class="sr-only">Published page URL</label>
+                <input id="resultUrlInput" type="text" readonly class="input input-mono" style="padding:8px 10px;font-size:12px;background:var(--surface);" />
+                <button type="button" id="copyResultUrlBtn" class="btn btn-secondary btn-sm" style="flex-shrink:0;">Copy</button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+                <a id="openLivePageLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm">Open Live Page</a>
+                <button type="button" id="downloadWiredHtmlBtn" class="btn btn-secondary btn-sm">Download HTML</button>
+              </div>
+              <p style="font-size:12px;color:var(--muted);">
+                Tip: Open your live link and test the form to watch leads arrive in your Form Inbox.
+              </p>
+              <div class="publish-support-row">
+                <span>Hosted free with no paywalls.</span>
+                <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" class="publish-support-link">
+                  <svg class="bmc-cup" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+                  </svg>
+                  <span>Buy me a coffee →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Sandbox Demo -->
+      <section class="demo-section" aria-labelledby="demoSectionTitle">
+        <div class="demo-head">
+          <div>
+            <p class="font-mono" style="font-size:11px;font-weight:600;color:var(--signal);text-transform:uppercase;letter-spacing:0.06em;">Live interactive sandbox</p>
+            <h2 id="demoSectionTitle" style="font-size:22px;font-weight:700;color:var(--ink);margin-top:4px;">Try a hosted form before you publish</h2>
+            <p style="font-size:13px;color:var(--muted);margin-top:2px;">Try submitting the sample form on the left to see how replies land in your Form Inbox. <a href="/demo">Watch the 26-second walkthrough</a>.</p>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Demo sample">
+            <button type="button" class="seg-btn is-active" data-demo-preset="quick-form">Quick Form</button>
+            <button type="button" class="seg-btn" data-demo-preset="event-rsvp">Event RSVP</button>
+            <button type="button" class="seg-btn" data-demo-preset="feedback-nps">Feedback</button>
+            <button type="button" class="seg-btn" data-demo-preset="waitlist">Simple Signup</button>
+          </div>
+        </div>
+
+        <div class="demo-shell">
+          <!-- Left: Hosted Page & Form Runtime -->
+          <div class="demo-window">
+            <div class="demo-bar">
+              <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="demo-url-pill" id="demoUrlPill">drophost.pages.dev/s/quick-form</div>
+              <span class="badge badge-live"><span class="badge-dot"></span> Live runtime</span>
+            </div>
+
+            <div class="demo-split">
+              <div class="demo-code-pane">
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                    <span style="color:#9E9A8E;">Auto-injected on deploy</span>
+                    <span style="color:#3CCF8E;">POST /api/f/<span id="demoCodeSlug">quick-form</span></span>
+                  </div>
+                  <pre style="margin:0;white-space:pre-wrap;color:#E6E4DD;">&lt;form <span style="color:#FF8B6B;">data-dh-bound="1"</span>&gt;
+  &lt;input name="<span id="demoField1Name">name</span>" required /&gt;
+  &lt;input name="email" required /&gt;
+  <span style="color:#9E9A8E;">&lt;input name="_gotcha" hidden /&gt;</span>
+  &lt;button type="submit"&gt;<span id="demoBtnCodeText">Send Message</span>&lt;/button&gt;
+&lt;/form&gt;</pre>
+                </div>
+                <div style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <span style="font-size:10px;color:#9E9A8E;">Strict CSP + honeypot included</span>
+                  <button type="button" id="demoLoadEditorBtn" class="btn btn-secondary btn-sm" style="padding:4px 10px;font-size:11px;">Load into editor</button>
+                </div>
+              </div>
+
+              <form id="demoSandboxForm" class="demo-form-pane">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div>
+                    <div id="demoCardTitle" style="font-size:15px;font-weight:700;color:var(--ink);">Send Me a Quick Note</div>
+                    <p id="demoCardSub" style="font-size:12px;color:var(--muted);margin-top:2px;">Fill out this short form and I will get back to you soon.</p>
+                  </div>
+                  <div>
+                    <label for="demoNameInput" class="field-label" id="demoField1Label">Your Name</label>
+                    <input id="demoNameInput" type="text" required class="input" value="Rohan Patel" style="padding:8px 10px;font-size:13px;" />
+                  </div>
+                  <div>
+                    <label for="demoEmailInput" class="field-label">Email</label>
+                    <input id="demoEmailInput" type="email" required class="input" value="rohan@example.com" style="padding:8px 10px;font-size:13px;" />
+                  </div>
+                </div>
+                <button type="submit" id="demoSubmitBtn" class="btn btn-primary btn-full" style="padding:9px 12px;font-size:13px;">Send Message</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right: Live Inbox + Telegram Alert Preview -->
+          <div class="demo-window">
+            <div class="demo-bar">
+              <span class="font-mono" style="font-size:11px;font-weight:600;color:var(--ink);">Form Inbox &amp; Instant Alert</span>
+              <span id="demoStatusBadge" class="badge badge-muted">Waiting for submit</span>
+            </div>
+            <div class="demo-inbox-list">
+              <div id="demoInboxCard" class="demo-lead-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <span class="font-mono" style="font-size:11px;font-weight:600;color:var(--signal);" id="demoInboxRoute">POST /api/f/quick-form</span>
+                  <span class="font-mono tabular-nums" style="font-size:10px;color:var(--muted);" id="demoInboxTime">ready</span>
+                </div>
+                <div style="font-size:13px;font-weight:600;color:var(--ink);" id="demoInboxPrimary">Rohan Patel · rohan@example.com</div>
+                <div class="font-mono" style="font-size:11px;color:var(--muted);" id="demoInboxMeta">Click "Send Message" on the left to test it</div>
+              </div>
+
+              <div class="demo-telegram-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <span class="font-mono" style="font-size:10px;color:#3CCF8E;font-weight:600;">Telegram / Email Alert Preview</span>
+                  <span class="font-mono" style="font-size:10px;color:#91918B;">&lt;1s delivery</span>
+                </div>
+                <div id="demoTelegramBody" style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.5;color:#E6E4DD;">
+                  New DropHost Lead (/s/quick-form)<br/>- name: Rohan Patel<br/>- email: rohan@example.com
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Numbered 01 / 02 / 03 Editorial Steps -->
+        <div class="how-grid">
+          <div class="how-card">
+            <span class="how-num">01</span>
+            <h3 style="font-size:15px;font-weight:700;color:var(--ink);">Drop folder, ZIP, or HTML</h3>
+            <p style="font-size:13px;color:var(--muted);">Drop a website folder, <code class="inline-code">.zip</code>, or built <code class="inline-code">dist/</code> from Cursor, Claude Code, Bolt, or Lovable, or just paste HTML.</p>
+          </div>
+          <div class="how-card">
+            <span class="how-num">02</span>
+            <h3 style="font-size:15px;font-weight:700;color:var(--ink);">Forms work automatically</h3>
+            <p style="font-size:13px;color:var(--muted);">Every <code class="inline-code">&lt;form&gt;</code> on your pages saves replies to your Form Inbox with spam and rate-limit protection.</p>
+          </div>
+          <div class="how-card">
+            <span class="how-num">03</span>
+            <h3 style="font-size:15px;font-weight:700;color:var(--ink);">Share a live URL in seconds</h3>
+            <p style="font-size:13px;color:var(--muted);">Get an instant live link (<code class="inline-code">/s/your-slug</code>), CSV export, Discord or Slack webhooks, and an optional passcode lock.</p>
+          </div>
+        </div>
+
+        <!-- Capabilities & Feature Showcase (Duskbot + Jellykit pattern) -->
+        <div class="jobs-section" aria-labelledby="capabilitiesHeading">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;">
+            <div>
+              <p class="font-mono" style="font-size:11px;font-weight:600;color:var(--signal);text-transform:uppercase;letter-spacing:0.06em;">Everything included free</p>
+              <h2 id="capabilitiesHeading" style="font-size:22px;font-weight:700;color:var(--ink);margin-top:4px;">What DropHost gives every page you publish</h2>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="/about" class="btn btn-secondary btn-sm">About DropHost</a>
+              <a href="/settings" class="btn btn-ink btn-sm">Customize Settings</a>
+            </div>
+          </div>
+
+          <div class="jobs-grid">
+            <article class="job-card">
+              <div>
+                <div class="job-card-head">
+                  <h3 class="job-title">Folder, .zip &amp; dist/ Hosting</h3>
+                  <span class="workflow-chip workflow-chip--coral">150 files</span>
+                </div>
+                <p class="job-desc" style="margin-top:8px;">Drop HTML, CSS, JS, images, fonts, or Vite/React/Astro builds up to 25 MB (10 MB per file). Archives unpack locally in your browser.</p>
+              </div>
+              <div class="job-foot">
+                <span style="color:var(--muted);">No 7-day link expiration</span>
+                <button type="button" class="job-link" data-jump-action="upload">Pick files &rarr;</button>
+              </div>
+            </article>
+
+            <article class="job-card">
+              <div>
+                <div class="job-card-head">
+                  <h3 class="job-title">Built-in Form Inbox &amp; CSV</h3>
+                  <span class="workflow-chip workflow-chip--mint">1,000 / mo</span>
+                </div>
+                <p class="job-desc" style="margin-top:8px;">Every <code class="inline-code">&lt;form&gt;</code> works without backend code, complete with honeypot spam filtering, rate limits, and one-click CSV export.</p>
+              </div>
+              <div class="job-foot">
+                <span style="color:var(--muted);">No backend needed</span>
+                <button type="button" class="job-link" data-jump-action="inbox">Open Form Inbox &rarr;</button>
+              </div>
+            </article>
+
+            <article class="job-card">
+              <div>
+                <div class="job-card-head">
+                  <h3 class="job-title">PBKDF2 Passcode Locks</h3>
+                  <span class="workflow-chip workflow-chip--sky">Encrypted</span>
+                </div>
+                <p class="job-desc" style="margin-top:8px;">Gate private drafts, client reviews, or internal links behind a salted PBKDF2 passcode and scoped <code class="inline-code">HttpOnly</code> unlock cookies.</p>
+              </div>
+              <div class="job-foot">
+                <span style="color:var(--muted);">Free on every site</span>
+                <button type="button" class="job-link" data-jump-action="passcode">Set a passcode &rarr;</button>
+              </div>
+            </article>
+
+            <article class="job-card">
+              <div>
+                <div class="job-card-head">
+                  <h3 class="job-title">Instant Webhook &amp; Alert Defaults</h3>
+                  <span class="workflow-chip workflow-chip--lemon">Sub-second</span>
+                </div>
+                <p class="job-desc" style="margin-top:8px;">Send new form replies straight to Discord, Slack, Telegram, or email, and save default channels once in Settings.</p>
+              </div>
+              <div class="job-foot">
+                <span style="color:var(--muted);">Change anytime</span>
+                <a href="/settings" class="job-link">Open Settings &rarr;</a>
+              </div>
+            </article>
+
+            <article class="job-card">
+              <div>
+                <div class="job-card-head">
+                  <h3 class="job-title">Class Attendance Studio</h3>
+                  <span class="workflow-chip workflow-chip--mint">Roll call</span>
+                </div>
+                <p class="job-desc" style="margin-top:8px;">Launch a clean student check-in sheet, toggle submissions open or closed live, and download verified CSV attendance sheets.</p>
+              </div>
+              <div class="job-foot">
+                <span style="color:var(--muted);">Built for classes</span>
+                <a href="/attendance" class="job-link">Open Attendance &rarr;</a>
+              </div>
+            </article>
+
+            <article class="job-card">
+              <div>
+                <div class="job-card-head">
+                  <h3 class="job-title">Browser Privacy &amp; Key Portability</h3>
+                  <span class="workflow-chip workflow-chip--sky">Zero login</span>
+                </div>
+                <p class="job-desc" style="margin-top:8px;">No account gates or third-party ad trackers. Copy your ownership key in Settings to manage your 25 sites across devices.</p>
+              </div>
+              <div class="job-foot">
+                <span style="color:var(--muted);">Full local control</span>
+                <a href="/privacy" class="job-link">Privacy Center &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- API / AI Agent One-Line Deploy -->
+        <div id="apiDeployCard" class="panel" style="padding:18px 20px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <h2 style="font-size:16px;font-weight:700;color:var(--ink);">Deploy from terminal, Cursor, or Claude Code</h2>
+              <p style="font-size:12px;color:var(--muted);margin-top:2px;">Push single HTML or multi-file <code class="inline-code">files[]</code> directly from any script or AI agent.</p>
+            </div>
+            <button type="button" id="copyApiSnippetBtn" class="btn btn-secondary btn-sm">Copy cURL</button>
+          </div>
+          <pre id="apiDeploySnippet" class="font-mono" style="margin:0;padding:12px 14px;border-radius:8px;background:#111110;color:#E6E4DD;font-size:12px;line-height:1.55;overflow-x:auto;">curl -X POST https://drophost.pages.dev/api/deploy \
+  -H "Content-Type: application/json" \
+  -H "X-Owner-Token: $DROPHOST_TOKEN" \
+  -d '{"slug":"my-launch-site","title":"My Launch","files":[{"path":"index.html","content":"&lt;link rel=stylesheet href=styles.css&gt;&lt;form&gt;&lt;input name=email required&gt;&lt;button&gt;Join&lt;/button&gt;&lt;/form&gt;"},{"path":"styles.css","content":"body{font-family:sans-serif;padding:40px}"}]}'</pre>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: MY SITES -->
+    <section id="view-sites" class="view-section hidden" style="display:flex;flex-direction:column;gap:20px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px;">
+        <div>
+          <h2 style="font-size:24px;font-weight:700;">Hosted Pages</h2>
+          <p style="font-size:14px;color:var(--muted);margin-top:2px;">Managed in this browser with no account required (up to 25 active sites).</p>
+        </div>
+        <button type="button" id="newSiteShortcutBtn" class="btn btn-primary btn-sm">Publish New Page</button>
+      </div>
+
+      <div id="sitesGrid" class="sites-grid"></div>
+    </section>
+
+    <!-- VIEW 3: FORM INBOX -->
+    <section id="view-inbox" class="view-section hidden" style="display:flex;flex-direction:column;gap:20px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px;">
+        <div>
+          <h2 style="font-size:24px;font-weight:700;">Form Inbox</h2>
+          <p style="font-size:14px;color:var(--muted);margin-top:2px;">Submissions captured from your hosted forms.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <label for="inboxSiteFilter" class="sr-only">Filter submissions by site</label>
+          <select id="inboxSiteFilter" class="input" style="width:auto;padding:8px 12px;font-size:12px;">
+            <option value="all">All Sites</option>
+          </select>
+          <button type="button" id="exportCsvBtn" class="btn btn-secondary btn-sm">Export CSV</button>
+        </div>
+      </div>
+
+      <!-- Alert Settings -->
+      <div class="panel" style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <p style="font-size:14px;font-weight:600;">Instant Lead Alert Defaults</p>
+            <p style="font-size:12px;color:var(--muted);margin-top:2px;">Applied automatically to new pages you publish. Connect Discord, Slack, Telegram, or Email.</p>
+          </div>
+          <span id="alertCapabilitiesStatus" class="badge badge-muted">Webhooks active</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:10px;align-items:end;">
+          <div>
+            <label for="alertWebhookInput" class="field-label">Discord or Slack Webhook URL</label>
+            <input id="alertWebhookInput" type="url" class="input input-mono" placeholder="https://discord.com/api/webhooks/..." style="font-size:12px;padding:8px 10px;" />
+          </div>
+          <div>
+            <label for="alertTelegramInput" class="field-label">Telegram Chat ID</label>
+            <input id="alertTelegramInput" type="text" class="input input-mono" placeholder="e.g. 123456789" style="font-size:12px;padding:8px 10px;" />
+          </div>
+          <div>
+            <label for="alertEmailInput" class="field-label">Alert Email</label>
+            <input id="alertEmailInput" type="email" class="input" placeholder="you@example.com" style="font-size:12px;padding:8px 10px;" />
+          </div>
+          <div>
+            <button type="button" id="saveAlertBtn" class="btn btn-ink btn-full" style="padding:9px 14px;">Save Alert Defaults</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="overflow:hidden;">
+        <div class="table-wrap">
+          <table class="inbox-table">
+            <thead>
+              <tr>
+                <th>Site</th>
+                <th>Submitted Data</th>
+                <th>Received</th>
+                <th style="text-align:right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="inboxTableBody"></tbody>
+          </table>
+        </div>
+        <div id="inboxPaginationBar" class="hidden" style="padding:12px 16px;border-top:1px solid var(--line);background:var(--surface-alt);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <span id="inboxPaginationInfo" class="font-mono" style="font-size:12px;color:var(--muted);"></span>
+          <button type="button" id="loadOlderInboxBtn" class="btn btn-secondary btn-sm">Load older</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: FAQ & INCLUDED SPECS -->
+    <section id="view-faq" class="view-section hidden" style="display:flex;flex-direction:column;gap:28px;">
+      <div class="faq-hero">
+        <h2 style="font-size:32px;font-weight:700;letter-spacing:-0.025em;line-height:1.15;color:var(--ink);">Simple, free hosting with zero setup</h2>
+        <p style="font-size:15px;color:var(--muted);line-height:1.6;">
+          No accounts, no credit card, and no build pipeline. Drop your folder, <code class="inline-code">.zip</code>, or HTML and get a live link with a working Form Inbox.
+        </p>
+        <div style="margin-top:4px;">
+          <button type="button" id="freeStartPublishBtn" class="btn btn-primary btn-pill">Start Publishing</button>
+        </div>
+      </div>
+
+      <!-- Clean Included Limits Grid -->
+      <div class="how-grid" style="max-width:960px;width:100%;margin:0 auto;">
+        <div class="how-card">
+          <span class="how-num">25 sites</span>
+          <h3 style="font-size:15px;font-weight:700;color:var(--ink);">Active pages per browser</h3>
+          <p style="font-size:13px;color:var(--muted);">No 7-day link expiration. Update or delete pages anytime from My Sites.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-num">150 files / 25 MB</span>
+          <h3 style="font-size:15px;font-weight:700;color:var(--ink);">Multi-file folders &amp; .zip</h3>
+          <p style="font-size:13px;color:var(--muted);">HTML, CSS, JS, JSON, images, fonts, and built <code class="inline-code">dist/</code> bundles (up to 10 MB per file) extracted in your browser.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-num">1,000 / mo</span>
+          <h3 style="font-size:15px;font-weight:700;color:var(--ink);">Form Inbox &amp; alerts</h3>
+          <p style="font-size:13px;color:var(--muted);">CSV export, honeypot spam filter, passcode locks, and Discord/Slack webhooks included.</p>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="faq-grid" style="max-width:960px;width:100%;margin:8px auto 0;">
+        <div>
+          <h3 style="font-size:22px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);">Questions</h3>
+          <p style="margin-top:8px;font-size:13px;color:var(--muted);">Need help or want to suggest a feature? <a href="/contact" style="color:var(--ink);text-decoration:underline;text-underline-offset:4px;">Contact us</a></p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" data-faq>
+            <summary>
+              <span>Is DropHost free with no account?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body" data-faq-body>
+              <p>Yes. Every browser gets up to 25 active live sites, 150 files (10 MB per file, 25 MB total per deploy), 1,000 form submissions per month, passcode locks, and Discord/Slack webhooks with zero signup.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq>
+            <summary>
+              <span>Can I drop React, Vite, Astro, or multi-page folders?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body" data-faq-body>
+              <p>Yes. Drop a static site folder, a <code class="inline-code">.zip</code>, or your built <code class="inline-code">dist/</code> / <code class="inline-code">build/</code> folder. DropHost extracts <code class="inline-code">.zip</code> files inside your browser, updates asset paths automatically, and serves HTML, CSS, JS, fonts, and images.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq>
+            <summary>
+              <span>How do forms work without writing a backend?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body" data-faq-body>
+              <p>On publish, DropHost connects every <code class="inline-code">&lt;form&gt;</code> on your hosted pages to your Form Inbox with spam and rate-limit protection. View submissions anytime or export as CSV.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq>
+            <summary>
+              <span>Do links expire after 7 days?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body" data-faq-body>
+              <p>No. Published pages stay live as long as they aren't deleted or reported for abuse.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq>
+            <summary>
+              <span>How does browser ownership work without login?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body" data-faq-body>
+              <p>Your browser stores a random ownership token in <code class="inline-code">localStorage</code>, so only you can manage your hosted sites, settings, and Form Inbox leads from that browser.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="support-card" style="max-width:960px;width:100%;margin:4px auto 0;">
+        <div class="support-card-lead">
+          <div class="support-icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+            </svg>
+          </div>
+          <div>
+            <h3 style="font-size:16px;font-weight:700;color:var(--ink);">Help keep DropHost free</h3>
+            <p style="margin-top:4px;font-size:13px;color:var(--muted);line-height:1.55;">
+              DropHost runs hosting, asset storage, and Form Inbox with zero paywalls. If it saved you time, buying a coffee helps cover server costs.
+            </p>
+          </div>
+        </div>
+        <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" class="bmc-btn">
+          <svg class="bmc-cup" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+          <span>Buy me a coffee</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Multi-Column Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="editorial-footer-grid">
+        <div style="max-width:280px;">
+          <a href="/" class="brand-link" aria-label="DropHost home">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect width="24" height="24" rx="6.5" class="brand-mark-bg"/>
+              <path d="M12 5.75v8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.75 10.75 12 14l3.25-3.25" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6.75 17.75h10.5" stroke="#E84D24" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+            <span>DropHost</span>
+          </a>
+          <p style="margin-top:10px;font-size:13px;line-height:1.6;color:var(--muted);">
+            Free static hosting with a built-in Form Inbox. Drop a folder, .zip, or HTML file and go live in seconds.
+          </p>
+          <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" class="bmc-pill" style="margin-top:14px;">
+            <svg class="bmc-cup" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+            </svg>
+            <span>Buy me a coffee</span>
+          </a>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Product</p>
+          <ul class="footer-col-list">
+            <li><a href="/">Publish Site</a></li>
+            <li><a href="/attendance">Class Attendance</a></li>
+            <li><a href="/templates">Starter Templates</a></li>
+            <li><a href="/about">About DropHost</a></li>
+            <li><a href="/?tab=faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Use Cases</p>
+          <ul class="footer-col-list">
+            <li><a href="/use-cases/ai-landing-page-hosting">AI Landing Pages</a></li>
+            <li><a href="/use-cases/waitlist-form-hosting">Waitlist Forms</a></li>
+            <li><a href="/use-cases/freelance-portfolio-hosting">Work Request Pages</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Legal &amp; Support</p>
+          <ul class="footer-col-list">
+            <li><a href="/settings">Settings</a></li>
+            <li><a href="/privacy">Privacy Center</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/report-abuse">Report Abuse</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 DropHost. Built on Cloudflare Workers &amp; D1.</p>
+        <p>Missing a template? <a href="/contact?topic=Template+request" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Request it</a> · <a href="https://github.com/Faizan00parvez/drophost" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">GitHub</a> · <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Buy me a coffee</a> · <a href="/contact?topic=Sponsorship" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Sponsor</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sandboxed Preview Modal -->
+  <div id="previewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="previewUrlLabel">
+    <div class="modal-sheet" style="max-width:1024px;height:88vh;display:flex;flex-direction:column;overflow:hidden;">
+      <div style="padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface-alt);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--live);flex-shrink:0;"></span>
+          <span id="previewUrlLabel" class="font-mono" style="font-size:12px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" id="previewDesktopBtn" class="btn btn-ink btn-sm">Desktop</button>
+          <button type="button" id="previewMobileBtn" class="btn btn-secondary btn-sm">Mobile</button>
+          <button type="button" id="closePreviewBtn" class="btn btn-secondary btn-sm" aria-label="Close preview">Close</button>
+        </div>
+      </div>
+      <div style="flex:1;background:var(--surface-tint);display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden;">
+        <iframe id="previewIframe" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Hosted Page Preview" style="width:100%;height:100%;background:#FFFFFF;border:1px solid var(--line);border-radius:8px;transition:max-width 240ms ease;"></iframe>
+      </div>
+      <div style="padding:10px 16px;border-top:1px solid var(--line);background:var(--surface);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);">
+        <span>Preview only. Open the live URL to test submitting the form.</span>
+        <a id="previewOpenRealLink" href="#" target="_blank" rel="noopener noreferrer" style="color:var(--signal);font-weight:600;text-decoration:none;">Open Live Link</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Settings Modal -->
+  <div id="siteSettingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="siteSettingsTitle">
+    <div class="modal-sheet" style="max-width:480px;padding:24px;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 id="siteSettingsTitle" style="font-size:18px;font-weight:700;">Page Settings</h3>
+        <button type="button" id="closeSiteSettingsBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <form id="siteSettingsForm" style="display:flex;flex-direction:column;gap:12px;">
+        <input type="hidden" id="settingsSlugInput" />
+        <div>
+          <label for="settingsWebhookInput" class="field-label">Discord or Slack Webhook URL</label>
+          <input id="settingsWebhookInput" type="url" class="input input-mono" placeholder="https://discord.com/api/webhooks/..." style="font-size:12px;" />
+        </div>
+        <div>
+          <label for="settingsPasswordInput" class="field-label">Passcode Lock</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="settingsPasswordInput" type="password" class="input" placeholder="Set new passcode (min 3 chars)" autocomplete="new-password" style="font-size:12px;" />
+            <button type="button" id="clearSitePasswordBtn" class="btn btn-secondary btn-sm hidden" style="flex-shrink:0;">Remove Lock</button>
+          </div>
+          <p id="settingsPasswordHint" style="font-size:11px;color:var(--muted);margin-top:4px;">Leave blank to keep current state.</p>
+        </div>
+        <div>
+          <label for="settingsTgInput" class="field-label">Telegram Chat ID</label>
+          <input id="settingsTgInput" type="text" class="input input-mono" placeholder="e.g. 123456789" style="font-size:12px;" />
+          <p id="settingsTgHint" style="font-size:11px;color:var(--muted);margin-top:4px;"></p>
+        </div>
+        <div>
+          <label for="settingsEmailInput" class="field-label">Lead Alert Email</label>
+          <input id="settingsEmailInput" type="email" class="input" placeholder="you@example.com" style="font-size:12px;" />
+          <p id="settingsEmailHint" style="font-size:11px;color:var(--muted);margin-top:4px;"></p>
+        </div>
+        <div id="settingsDomainGroup" class="hidden">
+          <label for="settingsDomainInput" class="field-label">Custom Subdomain</label>
+          <input id="settingsDomainInput" type="text" class="input input-mono" placeholder="pages.yourdomain.com" style="font-size:12px;" />
+          <p id="settingsDomainHint" style="font-size:11px;color:var(--muted);margin-top:4px;"></p>
+        </div>
+        <p id="siteSettingsError" class="hidden" role="alert" style="font-size:12px;color:var(--danger);"></p>
+        <p id="siteSettingsStatus" class="hidden" role="status" style="font-size:12px;color:var(--live-ink);"></p>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button type="button" id="testSiteAlertBtn" class="btn btn-secondary" style="flex:1;">Test Alerts</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Site Confirmation Modal -->
+  <div id="deleteConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle" aria-describedby="deleteConfirmDesc">
+    <div class="modal-sheet" style="max-width:420px;padding:24px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 id="deleteConfirmTitle" style="font-size:18px;font-weight:700;">Delete hosted page?</h3>
+        <button type="button" id="closeDeleteConfirmBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <p id="deleteConfirmDesc" style="font-size:14px;color:var(--muted);line-height:1.55;">
+        This will permanently delete this hosted page, its uploaded files, and its Form Inbox submissions.
+      </p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+        <button type="button" id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-primary">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions Command Palette (Cmd+K / Ctrl+K) -->
+  <div id="cmdPaletteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cmdPaletteTitle">
+    <div class="modal-sheet" style="max-width:520px;overflow:hidden;">
+      <div style="padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:var(--surface-alt);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--muted);flex-shrink:0;">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <label for="cmdSearchInput" id="cmdPaletteTitle" class="sr-only">Search DropHost actions</label>
+        <input id="cmdSearchInput" type="text" placeholder="Type a command or jump to a section..." autocomplete="off" style="flex:1;border:0;background:transparent;color:var(--ink);font-size:14px;outline:none;" />
+        <button type="button" id="closeCmdPaletteBtn" class="btn btn-subtle btn-sm">Esc</button>
+      </div>
+      <div id="cmdPaletteList" class="cmd-list" role="listbox" aria-label="Quick Actions">
+        <button type="button" class="cmd-item" data-cmd="upload-files">
+          <div>
+            <div>Upload Files or .zip</div>
+            <div class="cmd-item-sub">Pick an HTML file, multi-file assets, or a .zip archive</div>
+          </div>
+          <kbd class="font-mono" style="font-size:11px;color:var(--muted);">&#8984;O</kbd>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="select-folder">
+          <div>
+            <div>Select Website Folder</div>
+            <div class="cmd-item-sub">Deploy a full site directory or built dist/ folder</div>
+          </div>
+          <span class="badge badge-muted">Folder</span>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="paste-clipboard">
+          <div>
+            <div>Paste HTML from Clipboard</div>
+            <div class="cmd-item-sub">Load HTML copied from Cursor, Claude, or ChatGPT</div>
+          </div>
+          <span class="badge badge-muted">Paste</span>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="publish-now">
+          <div>
+            <div>Publish Current Page</div>
+            <div class="cmd-item-sub">Deploy editor contents to your live /s/ URL</div>
+          </div>
+          <kbd class="font-mono" style="font-size:11px;color:var(--muted);">&#8984;&#8629;</kbd>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="open-attendance">
+          <div>
+            <div>Open Class Attendance</div>
+            <div class="cmd-item-sub">Create a student check-in link and export CSV roll calls</div>
+          </div>
+          <span class="badge badge-live">/attendance</span>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="open-templates">
+          <div>
+            <div>Browse Starter Templates</div>
+            <div class="cmd-item-sub">Preview 8 ready-made HTML forms on mobile and desktop</div>
+          </div>
+          <span class="badge badge-sky">/templates</span>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="tab-sites">
+          <div>
+            <div>Go to My Sites</div>
+            <div class="cmd-item-sub">Manage live links, passcode locks, and alert settings</div>
+          </div>
+          <span class="badge badge-muted">Sites</span>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="tab-inbox">
+          <div>
+            <div>Go to Form Inbox</div>
+            <div class="cmd-item-sub">Inspect submitted leads or export all entries as CSV</div>
+          </div>
+          <span class="badge badge-muted">Inbox</span>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="copy-curl">
+          <div>
+            <div>Copy Terminal cURL Deploy Command</div>
+            <div class="cmd-item-sub">Ship single files or bundles from any CLI or AI agent</div>
+          </div>
+          <span class="badge badge-muted">API</span>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="open-settings">
+          <div>
+            <div>Open Settings</div>
+            <div class="cmd-item-sub">Change theme, reduced motion, alert defaults, and ownership key</div>
+          </div>
+          <span class="badge badge-muted">/settings</span>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="open-privacy">
+          <div>
+            <div>Open Privacy Center</div>
+            <div class="cmd-item-sub">Inspect browser storage, capabilities, and clear local data</div>
+          </div>
+          <span class="badge badge-muted">/privacy</span>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="open-about">
+          <div>
+            <div>About DropHost</div>
+            <div class="cmd-item-sub">Learn how zero-account static hosting and forms work</div>
+          </div>
+          <span class="badge badge-muted">/about</span>
+        </button>
+        <button type="button" class="cmd-item" data-cmd="toggle-theme">
+          <div>
+            <div>Toggle Light / Dark Theme</div>
+            <div class="cmd-item-sub">Switch between warm paper and obsidian studio themes</div>
+          </div>
+          <span class="badge badge-muted">Theme</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span style="width:6px;height:6px;border-radius:50%;background:var(--signal);flex-shrink:0;"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    (function () {
+      const TEMPLATE_CATALOG = window.DROPHOST_TEMPLATE_CATALOG || [];
+      const TEMPLATES = window.DROPHOST_TEMPLATES || {};
+      const DEMO_PRESETS = {};
+      TEMPLATE_CATALOG.forEach(item => {
+        if (item && item.preset) DEMO_PRESETS[item.id] = item.preset;
+      });
+      DEMO_PRESETS.portfolio = DEMO_PRESETS['freelance-brief'];
+      DEMO_PRESETS.rsvp = DEMO_PRESETS['event-rsvp'];
+
+      const PREFS_KEY = 'drophost_prefs_v4';
+      const LEGACY_PREFS_KEY = 'drophost_prefs_v3';
+      let state = {
+        alertWebhook: '',
+        alertTelegram: '',
+        alertEmail: '',
+        bundleFiles: null,
+        bundleTotalBytes: 0,
+        sites: [],
+        submissions: [],
+        totalSubmissions: 0,
+        hasMoreSubmissions: false,
+        nextBeforeId: null,
+        syncError: '',
+        lastPublishedSlug: null,
+        lastPublishedWasBundle: false,
+        pendingDeleteSlug: null,
+        demoPreset: 'quick-form',
+        config: {
+          hostedOrigin: '',
+          turnstileSiteKey: '',
+          customDomainsEnabled: false,
+          emailEnabled: false,
+          telegramEnabled: false,
+          telegramBotUsername: ''
+        }
+      };
+
+      try {
+        const savedRaw = localStorage.getItem(PREFS_KEY) || localStorage.getItem(LEGACY_PREFS_KEY) || '{}';
+        const saved = JSON.parse(savedRaw);
+        if (saved.alertWebhook) state.alertWebhook = saved.alertWebhook;
+        if (saved.alertTelegram) state.alertTelegram = saved.alertTelegram;
+        if (saved.alertEmail) state.alertEmail = saved.alertEmail;
+      } catch (e) {}
+
+      function persistPrefs() {
+        try {
+          localStorage.setItem(PREFS_KEY, JSON.stringify({
+            alertWebhook: state.alertWebhook,
+            alertTelegram: state.alertTelegram,
+            alertEmail: state.alertEmail
+          }));
+        } catch (e) {}
+      }
+
+      const LIVE_ORIGIN = window.location.origin;
+      const LIVE_HOST = window.location.host || 'drophost.pages.dev';
+      function getHostedOrigin() {
+        return state.config && state.config.hostedOrigin ? state.config.hostedOrigin : LIVE_ORIGIN;
+      }
+      function getHostedHost() {
+        try {
+          return new URL(getHostedOrigin()).host || LIVE_HOST;
+        } catch (e) {
+          return LIVE_HOST;
+        }
+      }
+
+      let ownerToken = '';
+      try {
+        ownerToken = localStorage.getItem('drophost_owner_token') || '';
+        if (!ownerToken && window.crypto && crypto.randomUUID) {
+          ownerToken = crypto.randomUUID();
+          localStorage.setItem('drophost_owner_token', ownerToken);
+        }
+      } catch (e) {}
+
+      function updateHostLabels() {
+        const host = getHostedHost();
+        document.querySelectorAll('.live-host').forEach(el => {
+          el.textContent = host;
+        });
+      }
+      updateHostLabels();
+
+      const htmlInput = document.getElementById('htmlInput');
+      const editorModeLabel = document.getElementById('editorModeLabel');
+      const bundleSummaryBar = document.getElementById('bundleSummaryBar');
+      const bundleCountBadge = document.getElementById('bundleCountBadge');
+      const bundleFileListText = document.getElementById('bundleFileListText');
+      const clearBundleBtn = document.getElementById('clearBundleBtn');
+      const siteTitleInput = document.getElementById('siteTitleInput');
+      const slugInput = document.getElementById('slugInput');
+      const autoWireToggle = document.getElementById('autoWireToggle');
+      const pagePasswordInput = document.getElementById('pagePasswordInput');
+      const formDetectBadge = document.getElementById('formDetectBadge');
+      const byteCountLabel = document.getElementById('byteCountLabel');
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('fileInput');
+      const folderInput = document.getElementById('folderInput');
+      const selectFolderBtn = document.getElementById('selectFolderBtn');
+      const selectFilesBtn = document.getElementById('selectFilesBtn');
+      const loadedFileName = document.getElementById('loadedFileName');
+      const publishBtn = document.getElementById('publishBtn');
+      const publishBtnLabel = document.getElementById('publishBtnLabel');
+      const deployEmptyBox = document.getElementById('deployEmptyBox');
+      const deployErrorBox = document.getElementById('deployErrorBox');
+      const deployErrorText = document.getElementById('deployErrorText');
+      const deployLimitBox = document.getElementById('deployLimitBox');
+      const deployLimitText = document.getElementById('deployLimitText');
+      const publishedResultBox = document.getElementById('publishedResultBox');
+      const publishedExpiryTag = document.getElementById('publishedExpiryTag');
+      const resultUrlInput = document.getElementById('resultUrlInput');
+      const openLivePageLink = document.getElementById('openLivePageLink');
+      const downloadWiredHtmlBtn = document.getElementById('downloadWiredHtmlBtn');
+      const sitesGrid = document.getElementById('sitesGrid');
+      const inboxTableBody = document.getElementById('inboxTableBody');
+      const inboxSiteFilter = document.getElementById('inboxSiteFilter');
+      const inboxPaginationBar = document.getElementById('inboxPaginationBar');
+      const inboxPaginationInfo = document.getElementById('inboxPaginationInfo');
+      const loadOlderInboxBtn = document.getElementById('loadOlderInboxBtn');
+      const sitesCountPill = document.getElementById('sitesCountPill');
+      const inboxCountPill = document.getElementById('inboxCountPill');
+      const previewModal = document.getElementById('previewModal');
+      const previewIframe = document.getElementById('previewIframe');
+      const previewUrlLabel = document.getElementById('previewUrlLabel');
+      const previewOpenRealLink = document.getElementById('previewOpenRealLink');
+      const siteSettingsModal = document.getElementById('siteSettingsModal');
+      const deleteConfirmModal = document.getElementById('deleteConfirmModal');
+      const cmdPaletteModal = document.getElementById('cmdPaletteModal');
+      const cmdSearchInput = document.getElementById('cmdSearchInput');
+      const deleteConfirmDesc = document.getElementById('deleteConfirmDesc');
+      const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+      const alertWebhookInput = document.getElementById('alertWebhookInput');
+      const alertTelegramInput = document.getElementById('alertTelegramInput');
+      const alertEmailInput = document.getElementById('alertEmailInput');
+      const alertCapabilitiesStatus = document.getElementById('alertCapabilitiesStatus');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMessage').textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 3400);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function sanitizeSlug(val) {
+        return String(val || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+      }
+
+      function randomSuffix(len = 4) {
+        const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        if (window.crypto && crypto.getRandomValues) {
+          const arr = new Uint8Array(len);
+          crypto.getRandomValues(arr);
+          return Array.from(arr, n => chars[n % chars.length]).join('');
+        }
+        let out = '';
+        for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return out;
+      }
+
+      function suggestSlug(base) {
+        const clean = sanitizeSlug(base) || 'my-page';
+        return clean.slice(0, 43) + '-' + randomSuffix(4);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function neutralizeCsvCell(val) {
+        const s = String(val ?? '');
+        const safe = /^[\s]*[=+\-@]|^[\t\r\n]/.test(s) ? "'" + s : s;
+        return `"${safe.replace(/"/g, '""')}"`;
+      }
+
+      function apiHeaders(extra = {}) {
+        const h = { ...extra };
+        if (ownerToken) h['X-Owner-Token'] = ownerToken;
+        return h;
+      }
+
+      // Accessible Modal Management (focus move, Tab trap, inert background, backdrop & Escape dismiss, focus restore)
+      let activeModal = null;
+      let lastFocusedEl = null;
+
+      function setBackgroundInert(isInert) {
+        document.querySelectorAll('body > header, body > main, body > footer').forEach(el => {
+          if ('inert' in el) el.inert = isInert;
+          else if (isInert) el.setAttribute('aria-hidden', 'true');
+          else el.removeAttribute('aria-hidden');
+        });
+      }
+
+      function getFocusableIn(container) {
+        return Array.from(
+          container.querySelectorAll('a[href], button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')
+        ).filter(el => !el.classList.contains('hidden') && el.offsetParent !== null);
+      }
+
+      function openModal(modalEl, focusSelector) {
+        if (!modalEl) return;
+        if (activeModal && activeModal !== modalEl) {
+          activeModal.classList.add('hidden');
+        } else if (!activeModal) {
+          lastFocusedEl = document.activeElement;
+        }
+        activeModal = modalEl;
+        modalEl.classList.remove('hidden');
+        setBackgroundInert(true);
+
+        const targetFocus = focusSelector ? modalEl.querySelector(focusSelector) : null;
+        const focusables = getFocusableIn(modalEl);
+        const firstFocus = targetFocus || focusables[0];
+        if (firstFocus && typeof firstFocus.focus === 'function') {
+          setTimeout(() => firstFocus.focus(), 10);
+        }
+      }
+
+      function closeModal(modalEl) {
+        const target = modalEl || activeModal;
+        if (!target || target.classList.contains('hidden')) return;
+        target.classList.add('hidden');
+        if (target === deleteConfirmModal) state.pendingDeleteSlug = null;
+        if (target === previewModal) previewIframe.srcdoc = '';
+        if (activeModal === target) {
+          activeModal = null;
+          setBackgroundInert(false);
+          if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+            lastFocusedEl.focus();
+          }
+          lastFocusedEl = null;
+        }
+      }
+
+      [previewModal, siteSettingsModal, deleteConfirmModal, cmdPaletteModal].forEach(m => {
+        if (!m) return;
+        m.addEventListener('click', e => {
+          if (e.target === m) closeModal(m);
+        });
+        m.addEventListener('keydown', e => {
+          if (e.key !== 'Tab') return;
+          const focusables = getFocusableIn(m);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        });
+      });
+
+      function hideDeployStateBoxes() {
+        deployErrorBox.classList.add('hidden');
+        deployLimitBox.classList.add('hidden');
+      }
+
+      function setBundleState(files, totalBytes, labelName) {
+        state.bundleFiles = files && files.length ? files : null;
+        state.bundleTotalBytes = totalBytes || 0;
+        if (state.bundleFiles && state.bundleFiles.length > 0) {
+          editorModeLabel.textContent = `${state.bundleFiles.length} files`;
+          bundleCountBadge.textContent = `${state.bundleFiles.length} files · ${(state.bundleTotalBytes / 1024).toFixed(1)} KB`;
+          bundleFileListText.textContent = state.bundleFiles.slice(0, 6).map(f => f.path).join(', ') + (state.bundleFiles.length > 6 ? `, +${state.bundleFiles.length - 6} more` : '');
+          bundleSummaryBar.classList.remove('hidden');
+          if (labelName) {
+            loadedFileName.textContent = `Loaded: ${labelName} (${state.bundleFiles.length} files)`;
+            loadedFileName.classList.remove('hidden');
+          }
+        } else {
+          editorModeLabel.textContent = 'single file';
+          bundleSummaryBar.classList.add('hidden');
+        }
+        updateFormDetect();
+      }
+
+      function updateFormDetect() {
+        const val = htmlInput.value || '';
+        const isEmpty = !val.trim() && !(state.bundleFiles && state.bundleFiles.length);
+        deployEmptyBox.classList.toggle('hidden', !isEmpty);
+        const matches = val.match(/<form\b/gi);
+        const count = matches ? matches.length : 0;
+        if (state.bundleFiles && state.bundleFiles.length) {
+          const kb = (state.bundleTotalBytes / 1024).toFixed(1);
+          byteCountLabel.textContent = `${kb} KB total`;
+        } else {
+          const kb = (new Blob([val]).size / 1024).toFixed(1);
+          byteCountLabel.textContent = kb + ' KB';
+        }
+
+        if (count > 0) {
+          formDetectBadge.textContent = `${count} <form> ready`;
+          formDetectBadge.className = 'badge badge-live';
+        } else {
+          formDetectBadge.textContent = 'No <form> found';
+          formDetectBadge.className = 'badge badge-muted';
+        }
+      }
+
+      function normalizeTabName(raw) {
+        if (raw === 'pricing' || raw === 'free' || raw === 'faq') return 'faq';
+        if (raw === 'sites' || raw === 'inbox') return raw;
+        return 'deploy';
+      }
+
+      function switchTab(rawTab, updateHistory = true) {
+        const tabName = normalizeTabName(rawTab);
+        document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+        const target = document.getElementById('view-' + tabName);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const active = btn.dataset.tab === tabName;
+          btn.classList.toggle('is-active', active);
+          if (btn.dataset.tab) {
+            if (active) btn.setAttribute('aria-current', 'page');
+            else btn.removeAttribute('aria-current');
+          }
+        });
+        document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
+          if (btn.tagName === 'BUTTON') {
+            const active = btn.dataset.tab === tabName;
+            btn.classList.toggle('is-active', active);
+            if (active) btn.setAttribute('aria-current', 'page');
+            else btn.removeAttribute('aria-current');
+          }
+        });
+        const mNav = document.getElementById('mobileNav');
+        const mBtn = document.getElementById('mobileMenuBtn');
+        if (mNav) mNav.classList.add('hidden');
+        if (mBtn) mBtn.setAttribute('aria-expanded', 'false');
+
+        if (updateHistory && window.history && window.history.pushState) {
+          const nextUrl = new URL(window.location.href);
+          if (tabName === 'deploy') nextUrl.searchParams.delete('tab');
+          else nextUrl.searchParams.set('tab', tabName);
+          if (nextUrl.toString() !== window.location.href) {
+            window.history.pushState({ tab: tabName }, '', nextUrl.pathname + nextUrl.search + nextUrl.hash);
+          }
+        }
+      }
+
+      window.addEventListener('popstate', () => {
+        const sp = new URLSearchParams(window.location.search);
+        switchTab(sp.get('tab') || 'deploy', false);
+      });
+
+      function renderCounts() {
+        sitesCountPill.textContent = String(state.sites.length);
+        const total = typeof state.totalSubmissions === 'number' ? state.totalSubmissions : state.submissions.length;
+        inboxCountPill.textContent = String(total);
+      }
+
+      function formatExpiry(site) {
+        if (site.status === 'disabled' || site.status === 'blocked') return { label: 'Disabled', cls: 'badge-warn' };
+        if (site.status && site.status !== 'active') return { label: 'Inactive', cls: 'badge-warn' };
+        if (!site.expires_at) return { label: 'Live', cls: 'badge-live' };
+        const expMs = new Date(site.expires_at.replace(' ', 'T') + (site.expires_at.endsWith('Z') ? '' : 'Z')).getTime();
+        const diffHours = Math.ceil((expMs - Date.now()) / (1000 * 60 * 60));
+        if (diffHours <= 0) return { label: 'Expired', cls: 'badge-warn' };
+        if (diffHours < 24) return { label: `Expires in ${diffHours}h`, cls: 'badge-warn' };
+        return { label: `Expires in ${Math.ceil(diffHours / 24)}d`, cls: 'badge-muted' };
+      }
+
+      function renderSites() {
+        if (state.syncError && !state.sites.length) {
+          sitesGrid.innerHTML = `<div class="panel status-banner--error" style="grid-column:1/-1;padding:28px;text-align:center;font-size:14px;">
+            <p style="margin-bottom:12px;">Could not load your sites from the server (${escapeHtml(state.syncError)}).</p>
+            <button type="button" class="btn btn-secondary btn-sm retry-sync-btn">Retry</button>
+          </div>`;
+          return;
+        }
+        if (!state.sites.length) {
+          sitesGrid.innerHTML = `<div class="panel" style="grid-column:1/-1;padding:36px;text-align:center;font-size:14px;color:var(--muted);">No pages published yet. Drop a folder, .zip, or HTML in Publish to ship your first live link.</div>`;
+          return;
+        }
+        const hostBase = getHostedOrigin();
+        const hostLabel = getHostedHost();
+        sitesGrid.innerHTML = state.sites.map(site => {
+          const fallbackCount = state.submissions.filter(s => s.slug === site.slug).length;
+          const subCount = typeof site.submissions_count === 'number' ? site.submissions_count : fallbackCount;
+          const exp = formatExpiry(site);
+          const liveUrl = `${hostBase}/s/${site.slug}`;
+          const fileCount = Number(site.file_count || 1);
+          const sizeLabel = site.total_bytes ? `${Math.max(1, Math.round(site.total_bytes / 1024))} KB` : '';
+          return `
+            <div class="panel" style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+                  <h3 style="font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(site.title)}</h3>
+                  <div style="display:flex;gap:6px;flex-shrink:0;">
+                    ${fileCount > 1 ? `<span class="badge badge-muted">${fileCount} files</span>` : ''}
+                    ${site.has_password ? '<span class="badge badge-muted">Locked</span>' : ''}
+                    <span class="badge ${exp.cls}">${escapeHtml(exp.label)}</span>
+                  </div>
+                </div>
+                <a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="font-mono" style="font-size:12px;color:var(--signal);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(hostLabel)}/s/${escapeHtml(site.slug)}</a>
+                ${site.custom_domain ? `<p class="font-mono" style="font-size:11px;color:var(--muted);">Custom: ${escapeHtml(site.custom_domain)}</p>` : ''}
+                <div class="font-mono tabular-nums" style="display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);">
+                  <span>${site.views || 0} views</span>
+                  <span>/</span>
+                  <span>${subCount} leads</span>
+                  <span>/</span>
+                  <span>${site.auto_wire ? 'inbox on' : 'static'}</span>
+                  ${sizeLabel ? `<span>/ ${sizeLabel}</span>` : ''}
+                  ${site.webhook_url ? '<span>/ webhook on</span>' : ''}
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:6px;padding-top:12px;border-top:1px solid var(--line);">
+                <button type="button" data-action="preview" data-slug="${escapeHtml(site.slug)}" class="site-action-btn btn btn-ink btn-sm">Preview</button>
+                <button type="button" data-action="copy" data-slug="${escapeHtml(site.slug)}" class="site-action-btn btn btn-subtle btn-sm">Copy</button>
+                <button type="button" data-action="settings" data-slug="${escapeHtml(site.slug)}" class="site-action-btn btn btn-subtle btn-sm">Settings</button>
+                <button type="button" data-action="delete" data-slug="${escapeHtml(site.slug)}" class="site-action-btn btn btn-danger-outline btn-sm">Delete</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderInboxFilter() {
+        const current = inboxSiteFilter.value;
+        const slugs = Array.from(new Set(state.sites.map(s => s.slug).concat(state.submissions.map(s => s.slug))));
+        inboxSiteFilter.innerHTML = '<option value="all">All Sites</option>' +
+          slugs.map(sl => `<option value="${escapeHtml(sl)}">/s/${escapeHtml(sl)}</option>`).join('');
+        if (slugs.includes(current)) inboxSiteFilter.value = current;
+      }
+
+      function renderInbox() {
+        renderInboxFilter();
+        if (state.syncError && !state.submissions.length) {
+          inboxTableBody.innerHTML = `<tr><td colspan="4" style="padding:28px 16px;text-align:center;font-size:13px;color:var(--danger);">
+            <p style="margin-bottom:10px;">Could not load Form Inbox (${escapeHtml(state.syncError)}).</p>
+            <button type="button" class="btn btn-secondary btn-sm retry-sync-btn">Retry</button>
+          </td></tr>`;
+          inboxPaginationBar.classList.add('hidden');
+          return;
+        }
+        const filter = inboxSiteFilter.value;
+        const rows = filter === 'all' ? state.submissions : state.submissions.filter(s => s.slug === filter);
+        if (!rows.length) {
+          inboxTableBody.innerHTML = `<tr><td colspan="4" style="padding:36px 16px;text-align:center;font-size:13px;color:var(--muted);">No form submissions yet. Publish a page, open its live link, and submit the form to test delivery.</td></tr>`;
+          inboxPaginationBar.classList.toggle('hidden', !state.hasMoreSubmissions || filter !== 'all');
+          return;
+        }
+        inboxTableBody.innerHTML = rows.map(sub => {
+          const pairs = Object.entries(sub.fields || {}).map(([k, v]) => {
+            const displayVal = Array.isArray(v) ? v.join(', ') : String(v);
+            return `<span style="display:inline-block;margin:0 6px 6px 0;padding:3px 8px;border-radius:6px;background:var(--surface-alt);border:1px solid var(--line);font-size:12px;"><strong class="font-mono" style="font-size:11px;color:var(--muted);">${escapeHtml(k)}:</strong> <span>${escapeHtml(displayVal)}</span></span>`;
+          }).join('');
+          return `
+            <tr>
+              <td>
+                <div style="font-weight:600;font-size:13px;">${escapeHtml(sub.siteTitle)}</div>
+                <div class="font-mono" style="font-size:11px;color:var(--signal);">/s/${escapeHtml(sub.slug)}</div>
+              </td>
+              <td>${pairs || '<span style="font-size:12px;color:var(--muted);">Empty payload</span>'}</td>
+              <td class="font-mono" style="font-size:11px;color:var(--muted);white-space:nowrap;">${escapeHtml(sub.createdAt)}</td>
+              <td style="text-align:right;">
+                <button type="button" data-sub-del="${sub.id}" class="sub-del-btn btn btn-danger-outline btn-sm">Delete</button>
+              </td>
+            </tr>`;
+        }).join('');
+
+        if (state.hasMoreSubmissions && filter === 'all') {
+          inboxPaginationInfo.textContent = `Showing ${state.submissions.length} of ${state.totalSubmissions} submissions`;
+          inboxPaginationBar.classList.remove('hidden');
+        } else {
+          inboxPaginationBar.classList.add('hidden');
+        }
+      }
+
+      function renderAlertCapabilities() {
+        if (!alertCapabilitiesStatus) return;
+        const active = ['Discord & Slack Webhooks'];
+        if (state.config.telegramEnabled) active.push('Telegram');
+        if (state.config.emailEnabled) active.push('Email');
+        alertCapabilitiesStatus.textContent = 'Ready: ' + active.join(' · ');
+      }
+
+      function mapSubmissionRow(sub) {
+        let fields = {};
+        try { fields = JSON.parse(sub.payload_json || '{}'); } catch (e) {}
+        return {
+          id: sub.id,
+          slug: sub.slug,
+          siteTitle: sub.site_title || sub.slug,
+          fields,
+          createdAt: sub.created_at
+        };
+      }
+
+      async function syncFromServer() {
+        state.syncError = '';
+        try {
+          const [sessionRes, dashRes] = await Promise.all([
+            fetch('/api/session', { headers: apiHeaders() }),
+            fetch('/api/dashboard', { headers: apiHeaders() })
+          ]);
+          if (sessionRes.ok) {
+            const session = await sessionRes.json();
+            state.config = session.config || state.config;
+            updateHostLabels();
+            renderAlertCapabilities();
+          }
+          if (dashRes.ok) {
+            const dash = await dashRes.json();
+            state.sites = Array.isArray(dash.sites) ? dash.sites : [];
+            state.submissions = Array.isArray(dash.submissions) ? dash.submissions.map(mapSubmissionRow) : [];
+            state.totalSubmissions = typeof dash.totalSubmissions === 'number' ? dash.totalSubmissions : state.submissions.length;
+            state.hasMoreSubmissions = Boolean(dash.hasMore);
+            state.nextBeforeId = dash.nextBeforeId || null;
+          } else {
+            state.syncError = `HTTP ${dashRes.status}`;
+          }
+        } catch (e) {
+          state.syncError = 'Network unavailable';
+        }
+        renderCounts();
+        renderSites();
+        renderInbox();
+      }
+
+      loadOlderInboxBtn.addEventListener('click', async () => {
+        if (!state.nextBeforeId) return;
+        loadOlderInboxBtn.disabled = true;
+        loadOlderInboxBtn.textContent = 'Loading...';
+        try {
+          const res = await fetch('/api/dashboard?beforeId=' + encodeURIComponent(state.nextBeforeId), { headers: apiHeaders() });
+          if (!res.ok) { showToast('Could not load older submissions'); return; }
+          const dash = await res.json();
+          const more = Array.isArray(dash.submissions) ? dash.submissions.map(mapSubmissionRow) : [];
+          const existingIds = new Set(state.submissions.map(s => s.id));
+          for (const item of more) {
+            if (!existingIds.has(item.id)) state.submissions.push(item);
+          }
+          state.totalSubmissions = typeof dash.totalSubmissions === 'number' ? dash.totalSubmissions : state.submissions.length;
+          state.hasMoreSubmissions = Boolean(dash.hasMore);
+          state.nextBeforeId = dash.nextBeforeId || null;
+          renderCounts();
+          renderInbox();
+        } catch (err) {
+          showToast('Network error loading submissions');
+        } finally {
+          loadOlderInboxBtn.disabled = false;
+          loadOlderInboxBtn.textContent = 'Load older';
+        }
+      });
+
+      document.addEventListener('click', e => {
+        if (e.target.closest('.retry-sync-btn')) {
+          syncFromServer();
+        }
+      });
+
+      function buildExportHtml(rawHtml, slug, autoWire, hideBadge) {
+        const badge = hideBadge ? '' : `\n<div style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#111110;color:#F7F6F2;border:1px solid #2E2E2B;padding:6px 12px;border-radius:8px;font-family:system-ui,sans-serif;font-size:11px;font-weight:600;">Hosted free on DropHost</div>`;
+        const formUrlLiteral = JSON.stringify(`${LIVE_ORIGIN}/api/f/${slug}`).replace(/</g, '\\u003c');
+        const script = !autoWire ? '' : `\n<script>
+document.addEventListener('submit', async function(e){
+  var f = e.target;
+  if (!f || f.tagName !== 'FORM') return;
+  e.preventDefault();
+  var prevErr = f.querySelector('[data-dh-error]');
+  if (prevErr) prevErr.remove();
+  var hasFiles = false;
+  var data = {};
+  new FormData(f).forEach(function(val, key){
+    if (typeof File !== 'undefined' && val instanceof File) {
+      if (val.size > 0 || val.name) hasFiles = true;
+      return;
+    }
+    if (Object.prototype.hasOwnProperty.call(data, key)) {
+      data[key] = Array.isArray(data[key]) ? data[key].concat(val) : [data[key], val];
+    } else {
+      data[key] = val;
+    }
+  });
+  var btn = f.querySelector('button[type="submit"], button:not([type]), input[type="submit"]');
+  if (btn) {
+    btn.disabled = true;
+    btn.dataset.orig = btn.tagName === 'INPUT' ? btn.value : btn.textContent;
+    if (btn.tagName === 'INPUT') btn.value = 'Sending...';
+    else btn.textContent = 'Sending...';
+  }
+  try {
+    if (hasFiles) throw new Error('File uploads are not supported on static forms yet.');
+    var res = await fetch(${formUrlLiteral}, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
+    var body = await res.json().catch(function(){ return {}; });
+    if (!res.ok) throw new Error(body.error || 'Submission failed');
+    f.innerHTML = '<div role="status" style="padding:14px;border-radius:8px;background:#ECFDF5;color:#065F46;font-weight:600;text-align:center;font-family:system-ui,sans-serif;">Submitted successfully.</div>';
+  } catch(err) {
+    if (btn) {
+      btn.disabled = false;
+      if (btn.tagName === 'INPUT') btn.value = btn.dataset.orig || 'Submit';
+      else btn.textContent = btn.dataset.orig || 'Submit';
+    }
+    var errBox = document.createElement('div');
+    errBox.dataset.dhError = '1';
+    errBox.setAttribute('role', 'alert');
+    errBox.style.cssText = 'margin-top:10px;padding:10px 12px;border-radius:8px;background:#FEF2F2;color:#991B1B;font-size:13px;font-family:system-ui,sans-serif;';
+    errBox.textContent = err && err.message ? err.message : 'Could not send form. Please try again.';
+    f.appendChild(errBox);
+  }
+}, true);
+<\/script>`;
+        const injection = badge + script;
+        const bodyCloseMatch = Array.from(String(rawHtml || '').matchAll(/<\/body>/gi)).pop();
+        if (!bodyCloseMatch) return String(rawHtml || '') + injection;
+        return rawHtml.slice(0, bodyCloseMatch.index) + injection + '\n' + rawHtml.slice(bodyCloseMatch.index);
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function preparePreviewHtml(rawHtml, slug, fileCount) {
+        if (!fileCount || Number(fileCount) <= 1) return rawHtml;
+        const baseHref = `${getHostedOrigin()}/s/${slug}/`;
+        let out = String(rawHtml || '').replace(
+          /(\b(?:src|href|poster)=["'])\/(?!\/|api\/|s\/)([^"']*["'])/gi,
+          (_, attr, rest) => `${attr}${baseHref}${rest}`
+        );
+        if (!/<base\b/i.test(out)) {
+          const baseTag = `<base href="${escapeHtml(baseHref)}" />`;
+          if (/<head[^>]*>/i.test(out)) out = out.replace(/<head[^>]*>/i, m => `${m}\n  ${baseTag}`);
+          else out = `${baseTag}\n${out}`;
+        }
+        return out;
+      }
+
+      async function openPreviewForSlug(slug) {
+        try {
+          const res = await fetch('/api/sites/' + encodeURIComponent(slug), { headers: apiHeaders() });
+          if (!res.ok) { showToast('Could not load page preview'); return; }
+          const data = await res.json();
+          const site = data.site;
+          const liveUrl = `${getHostedOrigin()}/s/${site.slug}`;
+          previewUrlLabel.textContent = liveUrl;
+          previewOpenRealLink.href = liveUrl;
+          previewIframe.srcdoc = preparePreviewHtml(site.html || '', site.slug, site.fileCount);
+          previewIframe.style.maxWidth = '100%';
+          openModal(previewModal, '#closePreviewBtn');
+        } catch (e) {
+          showToast('Network error loading preview');
+        }
+      }
+
+      // Interactive Sandbox Demo
+      function applyDemoPreset(key) {
+        const p = DEMO_PRESETS[key] || DEMO_PRESETS['quick-form'] || DEMO_PRESETS.waitlist;
+        state.demoPreset = key;
+        document.querySelectorAll('[data-demo-preset]').forEach(b => {
+          b.classList.toggle('is-active', b.dataset.demoPreset === key);
+        });
+        document.getElementById('demoUrlPill').textContent = `${getHostedHost()}/s/${p.slug}`;
+        document.getElementById('demoCodeSlug').textContent = p.slug;
+        document.getElementById('demoField1Name').textContent = p.field1Name;
+        document.getElementById('demoBtnCodeText').textContent = p.btnText;
+        document.getElementById('demoCardTitle').textContent = p.title;
+        document.getElementById('demoCardSub').textContent = p.sub;
+        document.getElementById('demoField1Label').textContent = p.field1Label;
+        document.getElementById('demoNameInput').value = p.field1Default;
+        document.getElementById('demoEmailInput').value = p.emailDefault;
+        document.getElementById('demoSubmitBtn').textContent = p.btnText;
+        document.getElementById('demoInboxRoute').textContent = `POST /api/f/${p.slug}`;
+        document.getElementById('demoInboxTime').textContent = 'ready';
+        document.getElementById('demoInboxPrimary').textContent = `${p.field1Default} · ${p.emailDefault}`;
+        document.getElementById('demoInboxMeta').textContent = `Click "${p.btnText}" on the left to test capture`;
+        document.getElementById('demoStatusBadge').className = 'badge badge-muted';
+        document.getElementById('demoStatusBadge').textContent = 'Waiting for submit';
+        document.getElementById('demoInboxCard').classList.remove('is-new');
+        document.getElementById('demoTelegramBody').innerHTML =
+          `New DropHost Lead (/s/${escapeHtml(p.slug)})<br/>- ${escapeHtml(p.field1Name)}: ${escapeHtml(p.field1Default)}<br/>- email: ${escapeHtml(p.emailDefault)}`;
+      }
+
+      document.querySelectorAll('[data-demo-preset]').forEach(btn => {
+        btn.addEventListener('click', () => applyDemoPreset(btn.dataset.demoPreset));
+      });
+
+      document.getElementById('demoLoadEditorBtn').addEventListener('click', () => {
+        loadTemplateIntoEditor(state.demoPreset || 'quick-form', true);
+      });
+
+      document.getElementById('demoSandboxForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const p = DEMO_PRESETS[state.demoPreset] || DEMO_PRESETS['quick-form'] || DEMO_PRESETS.waitlist;
+        const val1 = document.getElementById('demoNameInput').value.trim() || p.field1Default;
+        const email = document.getElementById('demoEmailInput').value.trim() || p.emailDefault;
+        const card = document.getElementById('demoInboxCard');
+        const badge = document.getElementById('demoStatusBadge');
+        badge.className = 'badge badge-live';
+        badge.innerHTML = '<span class="badge-dot"></span> 200 OK · Captured';
+        document.getElementById('demoInboxTime').textContent = 'just now';
+        document.getElementById('demoInboxPrimary').textContent = `${val1} · ${email}`;
+        document.getElementById('demoInboxMeta').textContent = '_gotcha: clean · saved to Form Inbox';
+        document.getElementById('demoTelegramBody').innerHTML =
+          `New DropHost Lead (/s/${escapeHtml(p.slug)})<br/>- ${escapeHtml(p.field1Name)}: ${escapeHtml(val1)}<br/>- email: ${escapeHtml(email)}`;
+        card.classList.add('is-new');
+        showToast('Sandbox lead captured & alert preview updated');
+      });
+
+      // Navigation (mobile menu open/close handled globally in /theme.js)
+      document.querySelectorAll('.nav-tab[data-tab], .nav-tab-mobile[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.dataset.tab);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('newSiteShortcutBtn').addEventListener('click', () => switchTab('deploy'));
+      document.getElementById('limitManageSitesBtn').addEventListener('click', () => switchTab('sites'));
+
+      // Templates (Hero starters)
+      function loadTemplateIntoEditor(id, scrollTop) {
+        const tpl = TEMPLATES[id] || TEMPLATES['quick-form'] || TEMPLATES.waitlist;
+        if (!tpl) return;
+        siteTitleInput.value = tpl.title;
+        slugInput.value = suggestSlug(tpl.slug);
+        htmlInput.value = tpl.html;
+        loadedFileName.classList.add('hidden');
+        setBundleState(null, 0, '');
+        hideDeployStateBoxes();
+        if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Loaded ' + tpl.title);
+      }
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.template-btn');
+        if (!btn) return;
+        loadTemplateIntoEditor(btn.dataset.template, btn.dataset.scroll === '1');
+      });
+
+      // Clipboard, Single HTML & Multi-File Folder / ZIP Upload
+      document.getElementById('pasteClipboardBtn').addEventListener('click', async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (!text) { showToast('Clipboard is empty'); return; }
+          htmlInput.value = text;
+          loadedFileName.classList.add('hidden');
+          setBundleState(null, 0, '');
+          hideDeployStateBoxes();
+          showToast('Pasted HTML from clipboard');
+        } catch (e) {
+          htmlInput.focus();
+          showToast('Tap inside the box and paste your HTML');
+        }
+      });
+
+      document.getElementById('formatClearBtn').addEventListener('click', () => {
+        htmlInput.value = '';
+        loadedFileName.classList.add('hidden');
+        setBundleState(null, 0, '');
+        hideDeployStateBoxes();
+        publishedResultBox.classList.add('hidden');
+      });
+
+      clearBundleBtn.addEventListener('click', () => {
+        loadedFileName.classList.add('hidden');
+        setBundleState(null, 0, '');
+        showToast('Switched to single-file HTML mode');
+      });
+
+      htmlInput.addEventListener('input', () => {
+        hideDeployStateBoxes();
+        if (state.bundleFiles && state.bundleFiles.length) {
+          const idx = state.bundleFiles.findIndex(f => f.path.toLowerCase() === 'index.html' || f.path.toLowerCase() === 'index.htm');
+          if (idx !== -1) {
+            state.bundleFiles[idx].content = htmlInput.value;
+            state.bundleFiles[idx].sizeBytes = new Blob([htmlInput.value]).size;
+            state.bundleTotalBytes = state.bundleFiles.reduce((acc, f) => acc + (f.sizeBytes || 0), 0);
+            bundleCountBadge.textContent = `${state.bundleFiles.length} files · ${(state.bundleTotalBytes / 1024).toFixed(1)} KB`;
+          }
+        }
+        updateFormDetect();
+      });
+
+      selectFolderBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        folderInput.click();
+      });
+      selectFilesBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+      dropzone.addEventListener('click', e => {
+        if (e.target.closest('button, a, input, label')) return;
+        fileInput.click();
+      });
+      dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dropzone-active'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dropzone-active'));
+      dropzone.addEventListener('drop', async e => {
+        e.preventDefault();
+        dropzone.classList.remove('dropzone-active');
+        try {
+          const entries = await collectDroppedEntries(e.dataTransfer);
+          if (entries.length) await handleMultiEntries(entries, entries[0].rootFolder || '');
+        } catch (err) {
+          deployErrorText.textContent = err.message || 'Could not read dropped files.';
+          deployErrorBox.classList.remove('hidden');
+        }
+      });
+      fileInput.addEventListener('change', async e => {
+        const files = Array.from(e.target.files || []);
+        fileInput.value = '';
+        if (!files.length) return;
+        try {
+          if (files.length === 1 && files[0].name.toLowerCase().endsWith('.zip')) {
+            await handleZipFile(files[0]);
+          } else {
+            await handleMultiEntries(files.map(f => ({ path: f.webkitRelativePath || f.name, file: f })), '');
+          }
+        } catch (err) {
+          deployErrorText.textContent = err.message || 'Could not read selected files.';
+          deployErrorBox.classList.remove('hidden');
+        }
+      });
+      folderInput.addEventListener('change', async e => {
+        const files = Array.from(e.target.files || []);
+        folderInput.value = '';
+        if (!files.length) return;
+        const firstRel = files[0].webkitRelativePath || '';
+        const rootFolder = firstRel.includes('/') ? firstRel.split('/')[0] : '';
+        try {
+          await handleMultiEntries(files.map(f => ({ path: f.webkitRelativePath || f.name, file: f })), rootFolder);
+        } catch (err) {
+          deployErrorText.textContent = err.message || 'Could not read folder.';
+          deployErrorBox.classList.remove('hidden');
+        }
+      });
+
+      function uint8ToBase64(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 8192) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+        }
+        return btoa(bin);
+      }
+
+      function isTextAssetPath(p) {
+        return /\.(html?|css|js|mjs|json|map|webmanifest|svg|txt|xml|md|csv)$/i.test(p);
+      }
+
+      function shouldIgnoreClientPath(p) {
+        const lower = String(p || '').replace(/\\/g, '/').toLowerCase();
+        const base = lower.split('/').pop() || '';
+        if (lower.startsWith('.git/') || lower.includes('/.git/') || lower.startsWith('node_modules/') || lower.includes('/node_modules/') || lower.startsWith('.next/') || lower.includes('/.next/') || lower.startsWith('__macosx/') || lower.includes('/__macosx/')) {
+          return true;
+        }
+        return base === '.ds_store' || base === 'thumbs.db' || base === '.env' || base.startsWith('.env.');
+      }
+
+      async function collectDroppedEntries(dt) {
+        const items = dt.items ? Array.from(dt.items) : [];
+        const entries = items.map(it => it.webkitGetAsEntry ? it.webkitGetAsEntry() : null).filter(Boolean);
+        if (!entries.length) {
+          const files = Array.from(dt.files || []);
+          if (files.length === 1 && files[0].name.toLowerCase().endsWith('.zip')) {
+            await handleZipFile(files[0]);
+            return [];
+          }
+          return files.map(f => ({ path: f.name, file: f }));
+        }
+        if (entries.length === 1 && entries[0].isFile && entries[0].name.toLowerCase().endsWith('.zip')) {
+          const zipFile = await new Promise((res, rej) => entries[0].file(res, rej));
+          await handleZipFile(zipFile);
+          return [];
+        }
+
+        const out = [];
+        const rootFolder = entries.length === 1 && entries[0].isDirectory ? entries[0].name : '';
+        async function walk(entry, prefix) {
+          if (shouldIgnoreClientPath(prefix + entry.name)) return;
+          if (entry.isFile) {
+            const file = await new Promise((res, rej) => entry.file(res, rej));
+            out.push({ path: prefix + entry.name, file, rootFolder });
+          } else if (entry.isDirectory) {
+            const reader = entry.createReader();
+            while (true) {
+              const batch = await new Promise((res, rej) => reader.readEntries(res, rej));
+              if (!batch.length) break;
+              for (const child of batch) {
+                await walk(child, prefix + entry.name + '/');
+              }
+            }
+          }
+        }
+        for (const entry of entries) {
+          await walk(entry, '');
+        }
+        return out;
+      }
+
+      async function readLimitedDeflateStream(compressedSlice, fileName, maxFileBytes, remainingTotalBytes) {
+        const ds = new DecompressionStream('deflate-raw');
+        const stream = new Blob([compressedSlice]).stream().pipeThrough(ds);
+        const reader = stream.getReader();
+        const chunks = [];
+        let fileTotal = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (value) {
+            fileTotal += value.byteLength;
+            if (fileTotal > maxFileBytes) {
+              await reader.cancel().catch(() => {});
+              throw new Error(`"${fileName}" inside .zip exceeds the 10 MB per-file limit.`);
+            }
+            if (fileTotal > remainingTotalBytes) {
+              await reader.cancel().catch(() => {});
+              throw new Error('Extracted .zip contents exceed the 25 MB total deploy limit.');
+            }
+            chunks.push(value);
+          }
+        }
+        const out = new Uint8Array(fileTotal);
+        let pos = 0;
+        for (const c of chunks) {
+          out.set(c, pos);
+          pos += c.byteLength;
+        }
+        return out;
+      }
+
+      async function extractZipEntries(arrayBuffer) {
+        const MAX_FILE_BYTES = 10_000_000;
+        const MAX_TOTAL_BYTES = 25_000_000;
+        const MAX_RAW_ENTRIES = 600;
+        const MAX_KEPT_FILES = 150;
+
+        const bytes = new Uint8Array(arrayBuffer);
+        if (bytes.length < 22) throw new Error('Invalid or corrupted .zip archive.');
+        const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        let eocd = -1;
+        for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+          if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        }
+        if (eocd === -1) throw new Error('Invalid or corrupted .zip archive.');
+        const totalEntries = view.getUint16(eocd + 10, true);
+        const cdSize = view.getUint32(eocd + 12, true);
+        let offset = view.getUint32(eocd + 16, true);
+        if (totalEntries === 0xffff || cdSize === 0xffffffff || offset === 0xffffffff) {
+          throw new Error('ZIP64 archives are not supported.');
+        }
+        if (totalEntries > MAX_RAW_ENTRIES) {
+          throw new Error(`.zip contains too many entries (${totalEntries}). Limit is ${MAX_RAW_ENTRIES} entries.`);
+        }
+
+        const decoder = new TextDecoder();
+        const out = [];
+        let extractedTotal = 0;
+
+        for (let i = 0; i < totalEntries; i++) {
+          if (offset + 46 > bytes.length || view.getUint32(offset, true) !== 0x02014b50) {
+            throw new Error('Corrupted .zip central directory.');
+          }
+          const flags = view.getUint16(offset + 8, true);
+          const method = view.getUint16(offset + 10, true);
+          const compSize = view.getUint32(offset + 20, true);
+          const uncompSize = view.getUint32(offset + 24, true);
+          const nameLen = view.getUint16(offset + 28, true);
+          const extraLen = view.getUint16(offset + 30, true);
+          const commentLen = view.getUint16(offset + 32, true);
+          const localOffset = view.getUint32(offset + 42, true);
+          if (offset + 46 + nameLen > bytes.length) {
+            throw new Error('Corrupted filename record in .zip archive.');
+          }
+          const name = decoder.decode(bytes.subarray(offset + 46, offset + 46 + nameLen));
+          offset += 46 + nameLen + extraLen + commentLen;
+
+          if (!name || name.endsWith('/') || shouldIgnoreClientPath(name)) continue;
+          const normName = name.replace(/\\/g, '/');
+          if (normName.includes('\0') || normName.split('/').some(seg => seg === '..')) {
+            throw new Error(`Unsafe file path "${name}" inside .zip archive.`);
+          }
+          if (flags & 0x0001) {
+            throw new Error(`Encrypted file "${name}" is not supported inside .zip archives.`);
+          }
+          if (compSize === 0xffffffff || uncompSize === 0xffffffff || localOffset === 0xffffffff) {
+            throw new Error(`ZIP64 entries like "${name}" are not supported.`);
+          }
+          if (out.length >= MAX_KEPT_FILES) {
+            throw new Error(`Too many files inside .zip. Limit is ${MAX_KEPT_FILES} files per deploy.`);
+          }
+          if (localOffset + 30 > bytes.length || view.getUint32(localOffset, true) !== 0x04034b50) {
+            throw new Error(`Corrupted file header for "${name}" inside .zip.`);
+          }
+          if (uncompSize > MAX_FILE_BYTES) {
+            throw new Error(`"${name}" inside .zip exceeds the 10 MB per-file limit.`);
+          }
+
+          const localNameLen = view.getUint16(localOffset + 26, true);
+          const localExtraLen = view.getUint16(localOffset + 28, true);
+          const dataStart = localOffset + 30 + localNameLen + localExtraLen;
+          if (dataStart + compSize > bytes.length) {
+            throw new Error(`Truncated file data for "${name}" inside .zip.`);
+          }
+          const compressedSlice = bytes.subarray(dataStart, dataStart + compSize);
+
+          let rawBytes;
+          if (method === 0) {
+            if (compSize !== uncompSize) {
+              throw new Error(`Corrupted stored size for "${name}" inside .zip.`);
+            }
+            if (compressedSlice.length > MAX_FILE_BYTES) {
+              throw new Error(`"${name}" inside .zip exceeds the 10 MB per-file limit.`);
+            }
+            if (extractedTotal + compressedSlice.length > MAX_TOTAL_BYTES) {
+              throw new Error('Extracted .zip contents exceed the 25 MB total deploy limit.');
+            }
+            rawBytes = compressedSlice;
+          } else if (method === 8 && typeof DecompressionStream === 'function') {
+            try {
+              rawBytes = await readLimitedDeflateStream(
+                compressedSlice,
+                name,
+                MAX_FILE_BYTES,
+                MAX_TOTAL_BYTES - extractedTotal
+              );
+            } catch (err) {
+              if (err && /exceeds/i.test(err.message)) throw err;
+              throw new Error(`Corrupted deflate stream for "${name}" inside .zip.`);
+            }
+          } else {
+            throw new Error(`Unsupported compression method (${method}) for ${name} inside .zip.`);
+          }
+          extractedTotal += rawBytes.length;
+          out.push({ path: normName, bytes: rawBytes });
+        }
+        return out;
+      }
+
+      async function handleZipFile(zipFile) {
+        if (zipFile.size > 35_000_000) {
+          throw new Error('.zip file is larger than 35 MB.');
+        }
+        const ab = await zipFile.arrayBuffer();
+        const extracted = await extractZipEntries(ab);
+        await handleMultiEntries(extracted, zipFile.name.replace(/\.zip$/i, ''));
+      }
+
+      async function handleMultiEntries(rawEntries, labelHint) {
+        hideDeployStateBoxes();
+        let entries = rawEntries
+          .map(e => ({ ...e, path: String(e.path || '').replace(/\\/g, '/').replace(/^\/+/, '') }))
+          .filter(e => e.path && !shouldIgnoreClientPath(e.path));
+
+        for (const entry of entries) {
+          if (entry.path.includes('\0') || entry.path.split('/').some(seg => seg === '..')) {
+            throw new Error(`Unsafe path "${entry.path}" in selection.`);
+          }
+        }
+
+        if (!entries.length) {
+          throw new Error('No deployable files found in selection.');
+        }
+
+        // Strip common top-level directory prefix (e.g. my-site/index.html -> index.html)
+        const firstSegs = new Set(entries.map(e => (e.path.includes('/') ? e.path.split('/')[0] : '')));
+        if (firstSegs.size === 1) {
+          const onlyTop = Array.from(firstSegs)[0];
+          if (onlyTop) {
+            entries = entries.map(e => ({ ...e, path: e.path.slice(onlyTop.length + 1) }));
+          }
+        }
+
+        // If user dropped a repo root that already has dist/, build/, or out/ with index.html, auto-select built folder
+        const hasRootIndex = entries.some(e => /^index\.html?$/i.test(e.path));
+        if (!hasRootIndex) {
+          for (const builtDir of ['dist/', 'build/', 'out/']) {
+            if (entries.some(e => e.path.toLowerCase() === `${builtDir}index.html`)) {
+              entries = entries
+                .filter(e => e.path.toLowerCase().startsWith(builtDir))
+                .map(e => ({ ...e, path: e.path.slice(builtDir.length) }));
+              break;
+            }
+          }
+        }
+
+        // Single HTML shortcut preserves single-file experience
+        if (entries.length === 1 && /\.html?$/i.test(entries[0].path)) {
+          const item = entries[0];
+          const rawBytes = item.bytes || new Uint8Array(await item.file.arrayBuffer());
+          if (rawBytes.length > 10_000_000) {
+            throw new Error(`"${item.path}" exceeds the 10 MB single-file limit.`);
+          }
+          const text = new TextDecoder().decode(rawBytes);
+          htmlInput.value = text;
+          const base = (labelHint || item.path).replace(/\.html?$/i, '');
+          siteTitleInput.value = base.replace(/[-_]+/g, ' ');
+          slugInput.value = sanitizeSlug(base) || suggestSlug('my-page');
+          loadedFileName.textContent = 'Loaded: ' + item.path;
+          loadedFileName.classList.remove('hidden');
+          setBundleState(null, 0, '');
+          showToast('HTML file loaded');
+          return;
+        }
+
+        const hasPkgJson = entries.some(e => e.path.toLowerCase() === 'package.json');
+        const htmlCandidates = entries.filter(e => /\.html?$/i.test(e.path));
+        if (!htmlCandidates.length) {
+          if (hasPkgJson) {
+            throw new Error('Found package.json without an index.html. Run "npm run build" first and drop your dist/ or build/ folder.');
+          }
+          throw new Error('Your folder or .zip must contain an index.html file.');
+        }
+
+        const maxFiles = 150;
+        const maxFileBytes = 10_000_000;
+        const maxTotal = 25_000_000;
+        if (entries.length > maxFiles) {
+          throw new Error(`Too many files (${entries.length}). Limit is ${maxFiles} files per deploy.`);
+        }
+
+        const prepared = [];
+        let totalBytes = 0;
+        for (const item of entries) {
+          const rawBytes = item.bytes || new Uint8Array(await item.file.arrayBuffer());
+          if (rawBytes.length > maxFileBytes) {
+            throw new Error(`"${item.path}" exceeds the 10 MB per-file limit.`);
+          }
+          totalBytes += rawBytes.length;
+          if (totalBytes > maxTotal) {
+            throw new Error(`Total bundle exceeds ${(maxTotal / 1_000_000)} MB limit per deploy.`);
+          }
+          const isText = isTextAssetPath(item.path);
+          prepared.push({
+            path: item.path,
+            contentType: (item.file && item.file.type) || '',
+            isBase64: !isText,
+            content: isText ? new TextDecoder().decode(rawBytes) : uint8ToBase64(rawBytes),
+            sizeBytes: rawBytes.length
+          });
+        }
+
+        const entryItem = prepared.find(f => /^index\.html?$/i.test(f.path)) || prepared.find(f => /\.html?$/i.test(f.path));
+        if (entryItem) {
+          htmlInput.value = entryItem.content;
+        }
+        const siteLabel = labelHint || 'my-site';
+        siteTitleInput.value = siteLabel.replace(/[-_]+/g, ' ');
+        slugInput.value = sanitizeSlug(siteLabel) || suggestSlug('my-site');
+        setBundleState(prepared, totalBytes, siteLabel);
+        showToast(`Loaded ${prepared.length} files (${totalBytes >= 1_000_000 ? (totalBytes / 1_000_000).toFixed(2) + ' MB' : (totalBytes / 1024).toFixed(1) + ' KB'})`);
+      }
+
+      const copyApiBtn = document.getElementById('copyApiSnippetBtn');
+      const apiSnippetEl = document.getElementById('apiDeploySnippet');
+      if (apiSnippetEl) {
+        apiSnippetEl.textContent = apiSnippetEl.textContent.replace('https://drophost.pages.dev', LIVE_ORIGIN);
+      }
+      if (copyApiBtn && apiSnippetEl) {
+        copyApiBtn.addEventListener('click', () => copyText(apiSnippetEl.textContent));
+      }
+
+      function splitContentForUpload(content, isBase64) {
+        const str = String(content || '');
+        const maxChars = isBase64 ? 900_000 : 450_000;
+        if (str.length <= maxChars) return [str];
+        const parts = [];
+        let start = 0;
+        while (start < str.length) {
+          let end = Math.min(str.length, start + maxChars);
+          if (!isBase64 && end < str.length) {
+            const code = str.charCodeAt(end - 1);
+            if (code >= 0xd800 && code <= 0xdbff) end -= 1;
+          }
+          parts.push(str.slice(start, end));
+          start = end;
+        }
+        return parts;
+      }
+
+      async function deployFilesStaged(filesList, basePayload) {
+        const totalBytes = filesList.reduce((acc, f) => acc + Number(f.sizeBytes || 0), 0);
+        const stageRes = await fetch('/api/deploy/stage', {
+          method: 'POST',
+          headers: apiHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            slug: basePayload.slug,
+            fileCount: filesList.length,
+            totalBytes
+          })
+        });
+        const stageData = await stageRes.json().catch(() => ({}));
+        if (!stageRes.ok) {
+          return { ok: false, status: stageRes.status, data: stageData };
+        }
+        if (stageData.ownerToken) {
+          ownerToken = stageData.ownerToken;
+          try { localStorage.setItem('drophost_owner_token', ownerToken); } catch (e) {}
+        }
+        const deployVersion = stageData.deployVersion;
+
+        const uploadOps = [];
+        let batch = [];
+        let batchChars = 0;
+        for (const f of filesList) {
+          const chunks = splitContentForUpload(f.content, f.isBase64);
+          if (chunks.length === 1 && chunks[0].length <= 450_000) {
+            if (batch.length >= 10 || (batch.length > 0 && batchChars + chunks[0].length > 750_000)) {
+              uploadOps.push({ deployVersion, files: batch });
+              batch = [];
+              batchChars = 0;
+            }
+            batch.push({
+              path: f.path,
+              contentType: f.contentType,
+              isBase64: f.isBase64,
+              content: chunks[0]
+            });
+            batchChars += chunks[0].length;
+          } else {
+            if (batch.length > 0) {
+              uploadOps.push({ deployVersion, files: batch });
+              batch = [];
+              batchChars = 0;
+            }
+            for (let idx = 0; idx < chunks.length; idx++) {
+              uploadOps.push({
+                deployVersion,
+                path: f.path,
+                contentType: f.contentType,
+                isBase64: f.isBase64,
+                sizeBytes: f.sizeBytes,
+                chunkIndex: idx,
+                chunkCount: chunks.length,
+                content: chunks[idx]
+              });
+            }
+          }
+        }
+        if (batch.length > 0) {
+          uploadOps.push({ deployVersion, files: batch });
+        }
+
+        for (let i = 0; i < uploadOps.length; i++) {
+          const pct = Math.round(((i + 1) / (uploadOps.length + 1)) * 100);
+          publishBtnLabel.textContent = `Uploading ${pct}%...`;
+          const chunkRes = await fetch('/api/deploy/chunk', {
+            method: 'POST',
+            headers: apiHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify(uploadOps[i])
+          });
+          const chunkData = await chunkRes.json().catch(() => ({}));
+          if (!chunkRes.ok) {
+            return { ok: false, status: chunkRes.status, data: chunkData };
+          }
+        }
+
+        publishBtnLabel.textContent = 'Finalizing...';
+        const commitRes = await fetch('/api/deploy', {
+          method: 'POST',
+          headers: apiHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ ...basePayload, deployVersion })
+        });
+        const commitData = await commitRes.json().catch(() => ({}));
+        return { ok: commitRes.ok, status: commitRes.status, data: commitData };
+      }
+
+      // Publish
+      publishBtn.addEventListener('click', async () => {
+        hideDeployStateBoxes();
+        const rawHtml = htmlInput.value.trim();
+        const hasBundle = Boolean(state.bundleFiles && state.bundleFiles.length);
+        if (!rawHtml && !hasBundle) {
+          deployEmptyBox.classList.remove('hidden');
+          deployErrorText.textContent = 'Drop a website folder / .zip, paste HTML, or pick a starter template before publishing.';
+          deployErrorBox.classList.remove('hidden');
+          return;
+        }
+        const singleHtmlBytes = !hasBundle ? new Blob([rawHtml]).size : 0;
+        if (!hasBundle && singleHtmlBytes > 10_000_000) {
+          deployErrorText.textContent = 'HTML exceeds the 10 MB single-file limit.';
+          deployErrorBox.classList.remove('hidden');
+          return;
+        }
+        const slug = sanitizeSlug(slugInput.value) || suggestSlug('my-page');
+        slugInput.value = slug;
+        const title = siteTitleInput.value.trim() || slug;
+
+        const basePayload = {
+          slug,
+          title,
+          autoWire: autoWireToggle.checked,
+          hideBadge: false,
+          pagePassword: pagePasswordInput.value,
+          webhookUrl: state.alertWebhook || '',
+          alertTelegramChatId: state.alertTelegram || '',
+          alertEmail: state.alertEmail || ''
+        };
+
+        const estimatedChars = hasBundle
+          ? state.bundleFiles.reduce((acc, f) => acc + String(f.content || '').length + 128, 0)
+          : rawHtml.length;
+
+        publishBtn.disabled = true;
+        publishBtnLabel.textContent = hasBundle ? `Publishing ${state.bundleFiles.length} files...` : 'Publishing...';
+        try {
+          let resOk = false;
+          let resStatus = 0;
+          let data = {};
+
+          if (estimatedChars > 1_200_000) {
+            const filesForStaging = hasBundle
+              ? state.bundleFiles
+              : [{
+                  path: 'index.html',
+                  contentType: 'text/html; charset=utf-8',
+                  isBase64: false,
+                  content: rawHtml,
+                  sizeBytes: singleHtmlBytes
+                }];
+            const stagedResult = await deployFilesStaged(filesForStaging, basePayload);
+            resOk = stagedResult.ok;
+            resStatus = stagedResult.status;
+            data = stagedResult.data;
+          } else {
+            const payload = hasBundle
+              ? { ...basePayload, files: state.bundleFiles }
+              : { ...basePayload, html: rawHtml };
+            const res = await fetch('/api/deploy', {
+              method: 'POST',
+              headers: apiHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify(payload)
+            });
+            resOk = res.ok;
+            resStatus = res.status;
+            data = await res.json().catch(() => ({}));
+          }
+
+          if (!resOk) {
+            if (resStatus === 402 || data.code === 'SITE_LIMIT_REACHED') {
+              deployLimitText.textContent = data.error || 'Free limit reached.';
+              deployLimitBox.classList.remove('hidden');
+            } else {
+              deployErrorText.textContent = data.error || 'Publish failed. Please check your input and try again.';
+              deployErrorBox.classList.remove('hidden');
+            }
+            return;
+          }
+          if (data.ownerToken) {
+            ownerToken = data.ownerToken;
+            try { localStorage.setItem('drophost_owner_token', ownerToken); } catch (e) {}
+          }
+          state.lastPublishedSlug = slug;
+          state.lastPublishedWasBundle = data.fileCount > 1;
+          resultUrlInput.value = data.liveUrl;
+          openLivePageLink.href = data.liveUrl;
+          downloadWiredHtmlBtn.textContent = state.lastPublishedWasBundle ? 'Download Entry HTML' : 'Download HTML';
+          const fileSuffix = data.fileCount > 1 ? ` · ${data.fileCount} files` : '';
+          publishedExpiryTag.textContent = (data.hasPassword ? 'Locked · Live' : 'Live') + fileSuffix;
+          publishedResultBox.classList.remove('hidden');
+          pagePasswordInput.value = '';
+          showToast('Published live to ' + data.liveUrl);
+          await syncFromServer();
+        } catch (err) {
+          deployErrorText.textContent = 'Network error while publishing. Please try again.';
+          deployErrorBox.classList.remove('hidden');
+        } finally {
+          publishBtn.disabled = false;
+          publishBtnLabel.textContent = 'Publish';
+        }
+      });
+
+      document.getElementById('copyResultUrlBtn').addEventListener('click', () => copyText(resultUrlInput.value));
+      downloadWiredHtmlBtn.addEventListener('click', () => {
+        const slug = state.lastPublishedSlug || sanitizeSlug(slugInput.value) || 'page';
+        const rawHtml = htmlInput.value.trim();
+        if (!rawHtml) { showToast('Nothing to download'); return; }
+        downloadFile(slug + '.html', buildExportHtml(rawHtml, slug, autoWireToggle.checked, false), 'text/html');
+        showToast('Downloaded HTML file');
+      });
+
+      // Site Grid Actions (Server-backed)
+      let clearSitePasswordNext = false;
+      sitesGrid.addEventListener('click', async e => {
+        const btn = e.target.closest('.site-action-btn');
+        if (!btn) return;
+        const slug = btn.dataset.slug;
+        const action = btn.dataset.action;
+        const site = state.sites.find(s => s.slug === slug);
+        if (!site) return;
+
+        if (action === 'preview') {
+          await openPreviewForSlug(slug);
+        } else if (action === 'copy') {
+          copyText(`${getHostedOrigin()}/s/${slug}`);
+        } else if (action === 'settings') {
+          clearSitePasswordNext = false;
+          document.getElementById('settingsSlugInput').value = slug;
+          document.getElementById('settingsWebhookInput').value = site.webhook_url || '';
+          document.getElementById('settingsPasswordInput').value = '';
+          document.getElementById('settingsTgInput').value = site.alert_telegram_chat_id || '';
+          document.getElementById('settingsEmailInput').value = site.alert_email || '';
+          document.getElementById('settingsDomainInput').value = site.custom_domain || '';
+
+          const clearBtn = document.getElementById('clearSitePasswordBtn');
+          const pwHint = document.getElementById('settingsPasswordHint');
+          clearBtn.classList.toggle('hidden', !site.has_password);
+          pwHint.textContent = site.has_password
+            ? 'Passcode lock is active. Enter a new passcode to change it, or click Remove Lock.'
+            : 'Set a passcode to lock this hosted page behind an access gate.';
+
+          const tgHint = document.getElementById('settingsTgHint');
+          tgHint.textContent = state.config.telegramEnabled
+            ? (state.config.telegramBotUsername ? `Start @${state.config.telegramBotUsername} on Telegram first so the bot can message your Chat ID.` : 'Telegram bot ready.')
+            : 'Telegram bot token is not configured on the server yet. Use Webhook URL above for Discord or Slack alerts.';
+
+          const emailHint = document.getElementById('settingsEmailHint');
+          emailHint.textContent = state.config.emailEnabled
+            ? 'Email lead alerts are active on the server.'
+            : 'Email sending requires RESEND_API_KEY on the server. Use Webhook URL above for instant alerts.';
+
+          const domainGroup = document.getElementById('settingsDomainGroup');
+          const domainInput = document.getElementById('settingsDomainInput');
+          const domainHint = document.getElementById('settingsDomainHint');
+          if (domainGroup) domainGroup.classList.toggle('hidden', !state.config.customDomainsEnabled);
+          domainInput.disabled = !state.config.customDomainsEnabled;
+          domainHint.textContent = state.config.customDomainsEnabled
+            ? 'Point a CNAME record from a subdomain (bare root domains are not supported).'
+            : 'Custom domain routing requires a custom root domain with Cloudflare for SaaS enabled.';
+
+          document.getElementById('siteSettingsError').classList.add('hidden');
+          document.getElementById('siteSettingsStatus').classList.add('hidden');
+          openModal(siteSettingsModal, '#settingsWebhookInput');
+        } else if (action === 'delete') {
+          state.pendingDeleteSlug = slug;
+          deleteConfirmDesc.textContent = `This will permanently delete /s/${slug}, its uploaded files, and its Form Inbox submissions. This cannot be undone.`;
+          openModal(deleteConfirmModal, '#cancelDeleteBtn');
+        }
+      });
+
+      confirmDeleteBtn.addEventListener('click', async () => {
+        const slug = state.pendingDeleteSlug;
+        if (!slug) { closeModal(deleteConfirmModal); return; }
+        confirmDeleteBtn.disabled = true;
+        confirmDeleteBtn.textContent = 'Deleting...';
+        try {
+          const res = await fetch('/api/sites/' + encodeURIComponent(slug), {
+            method: 'DELETE',
+            headers: apiHeaders()
+          });
+          if (!res.ok) { showToast('Could not delete page'); return; }
+          closeModal(deleteConfirmModal);
+          showToast('Deleted /s/' + slug);
+          await syncFromServer();
+        } catch (err) {
+          showToast('Network error deleting page');
+        } finally {
+          confirmDeleteBtn.disabled = false;
+          confirmDeleteBtn.textContent = 'Delete Permanently';
+        }
+      });
+
+      document.getElementById('cancelDeleteBtn').addEventListener('click', () => closeModal(deleteConfirmModal));
+      document.getElementById('closeDeleteConfirmBtn').addEventListener('click', () => closeModal(deleteConfirmModal));
+
+      document.getElementById('clearSitePasswordBtn').addEventListener('click', () => {
+        clearSitePasswordNext = true;
+        document.getElementById('settingsPasswordInput').value = '';
+        document.getElementById('clearSitePasswordBtn').classList.add('hidden');
+        document.getElementById('settingsPasswordHint').textContent = 'Passcode lock will be removed when you click Save Settings.';
+      });
+
+      document.getElementById('testSiteAlertBtn').addEventListener('click', async () => {
+        const errEl = document.getElementById('siteSettingsError');
+        const statusEl = document.getElementById('siteSettingsStatus');
+        errEl.classList.add('hidden');
+        statusEl.classList.add('hidden');
+        const slug = document.getElementById('settingsSlugInput').value;
+        try {
+          const res = await fetch('/api/sites/' + encodeURIComponent(slug) + '/test-alert', {
+            method: 'POST',
+            headers: apiHeaders({ 'Content-Type': 'application/json' })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            errEl.textContent = data.error || 'Could not test alerts.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          const r = data.results || {};
+          statusEl.textContent = `Save first if changed. Test results: Webhook ${r.webhook}, Telegram ${r.telegram}, Email ${r.email}`;
+          statusEl.classList.remove('hidden');
+        } catch (err) {
+          errEl.textContent = 'Network error testing alerts.';
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('closeSiteSettingsBtn').addEventListener('click', () => closeModal(siteSettingsModal));
+      document.getElementById('siteSettingsForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const errEl = document.getElementById('siteSettingsError');
+        errEl.classList.add('hidden');
+        const slug = document.getElementById('settingsSlugInput').value;
+        const payload = {
+          webhookUrl: document.getElementById('settingsWebhookInput').value.trim(),
+          alertTelegramChatId: document.getElementById('settingsTgInput').value.trim(),
+          alertEmail: document.getElementById('settingsEmailInput').value.trim()
+        };
+        const newPw = document.getElementById('settingsPasswordInput').value;
+        if (clearSitePasswordNext) payload.clearPassword = true;
+        else if (newPw) payload.pagePassword = newPw;
+
+        if (state.config.customDomainsEnabled) {
+          payload.customDomain = document.getElementById('settingsDomainInput').value.trim();
+        }
+
+        try {
+          const res = await fetch('/api/sites/' + encodeURIComponent(slug), {
+            method: 'PATCH',
+            headers: apiHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            errEl.textContent = data.error || 'Could not update settings.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          closeModal(siteSettingsModal);
+          showToast('Page settings saved');
+          await syncFromServer();
+        } catch (err) {
+          errEl.textContent = 'Network error saving settings.';
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      // Form Inbox Actions (Server-backed + Full Server CSV Export)
+      inboxSiteFilter.addEventListener('change', renderInbox);
+      inboxTableBody.addEventListener('click', async e => {
+        const btn = e.target.closest('.sub-del-btn');
+        if (!btn) return;
+        const id = btn.dataset.subDel;
+        btn.disabled = true;
+        try {
+          const res = await fetch('/api/submissions/' + encodeURIComponent(id), {
+            method: 'DELETE',
+            headers: apiHeaders()
+          });
+          if (!res.ok) { showToast('Could not delete submission'); return; }
+          showToast('Submission deleted');
+          await syncFromServer();
+        } catch (err) {
+          showToast('Network error deleting submission');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('saveAlertBtn').addEventListener('click', () => {
+        state.alertWebhook = alertWebhookInput.value.trim();
+        state.alertTelegram = alertTelegramInput.value.trim();
+        state.alertEmail = alertEmailInput.value.trim();
+        persistPrefs();
+        showToast('Default alert settings saved for new pages');
+      });
+
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+      exportCsvBtn.addEventListener('click', async () => {
+        const filter = inboxSiteFilter.value;
+        exportCsvBtn.disabled = true;
+        exportCsvBtn.textContent = 'Exporting...';
+        try {
+          const query = filter !== 'all' ? '?slug=' + encodeURIComponent(filter) : '';
+          const res = await fetch('/api/submissions/export' + query, { headers: apiHeaders() });
+          let rows;
+          if (res.ok) {
+            const data = await res.json();
+            rows = (data.submissions || []).map(mapSubmissionRow);
+          } else {
+            rows = filter === 'all' ? state.submissions : state.submissions.filter(s => s.slug === filter);
+          }
+          if (!rows.length) { showToast('No submissions to export'); return; }
+          const header = ['Site Slug', 'Site Title', 'Received', 'Fields JSON'].map(neutralizeCsvCell).join(',');
+          const lines = [header].concat(rows.map(s =>
+            [s.slug, s.siteTitle, s.createdAt, JSON.stringify(s.fields)].map(neutralizeCsvCell).join(',')
+          ));
+          downloadFile('drophost-leads.csv', '\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8');
+          showToast('Exported CSV (' + rows.length + ' rows)');
+        } catch (err) {
+          showToast('Could not export CSV');
+        } finally {
+          exportCsvBtn.disabled = false;
+          exportCsvBtn.textContent = 'Export CSV';
+        }
+      });
+
+      // Preview Modal Controls
+      document.getElementById('closePreviewBtn').addEventListener('click', () => closeModal(previewModal));
+      document.getElementById('previewDesktopBtn').addEventListener('click', () => {
+        previewIframe.style.maxWidth = '100%';
+      });
+      document.getElementById('previewMobileBtn').addEventListener('click', () => {
+        previewIframe.style.maxWidth = '390px';
+      });
+
+      const freeStartPublishBtn = document.getElementById('freeStartPublishBtn');
+      if (freeStartPublishBtn) {
+        freeStartPublishBtn.addEventListener('click', () => {
+          switchTab('deploy');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      const dockDropBtn = document.getElementById('dockDropBtn');
+      if (dockDropBtn) {
+        dockDropBtn.addEventListener('click', () => {
+          switchTab('deploy');
+          if (dropzone) dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          fileInput.click();
+        });
+      }
+
+      const dockCurlBtn = document.getElementById('dockCurlBtn');
+      const apiDeployCard = document.getElementById('apiDeployCard');
+      if (dockCurlBtn && apiDeployCard) {
+        dockCurlBtn.addEventListener('click', () => {
+          switchTab('deploy');
+          apiDeployCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      function openCmdPalette() {
+        if (!cmdPaletteModal) return;
+        if (cmdSearchInput) {
+          cmdSearchInput.value = '';
+          filterCmdItems('');
+        }
+        openModal(cmdPaletteModal, '#cmdSearchInput');
+      }
+
+      function filterCmdItems(query) {
+        const q = String(query || '').trim().toLowerCase();
+        document.querySelectorAll('#cmdPaletteList .cmd-item').forEach(btn => {
+          const text = btn.textContent.toLowerCase();
+          btn.classList.toggle('hidden', Boolean(q && !text.includes(q)));
+        });
+      }
+
+      const cmdPaletteBtn = document.getElementById('cmdPaletteBtn');
+      if (cmdPaletteBtn) cmdPaletteBtn.addEventListener('click', openCmdPalette);
+
+      const closeCmdPaletteBtn = document.getElementById('closeCmdPaletteBtn');
+      if (closeCmdPaletteBtn) closeCmdPaletteBtn.addEventListener('click', () => closeModal(cmdPaletteModal));
+
+      if (cmdSearchInput) {
+        cmdSearchInput.addEventListener('input', () => filterCmdItems(cmdSearchInput.value));
+        cmdSearchInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            const firstVisible = document.querySelector('#cmdPaletteList .cmd-item:not(.hidden)');
+            if (firstVisible) {
+              e.preventDefault();
+              firstVisible.click();
+            }
+          }
+        });
+      }
+
+      const cmdPaletteList = document.getElementById('cmdPaletteList');
+      if (cmdPaletteList) {
+        cmdPaletteList.addEventListener('click', e => {
+          const item = e.target.closest('.cmd-item');
+          if (!item) return;
+          const cmd = item.dataset.cmd;
+          closeModal(cmdPaletteModal);
+          if (cmd === 'upload-files') {
+            switchTab('deploy');
+            fileInput.click();
+          } else if (cmd === 'select-folder') {
+            switchTab('deploy');
+            folderInput.click();
+          } else if (cmd === 'paste-clipboard') {
+            switchTab('deploy');
+            document.getElementById('pasteClipboardBtn').click();
+          } else if (cmd === 'publish-now') {
+            switchTab('deploy');
+            publishBtn.click();
+          } else if (cmd === 'open-attendance') {
+            window.location.href = '/attendance';
+          } else if (cmd === 'open-templates') {
+            window.location.href = '/templates';
+          } else if (cmd === 'tab-sites') {
+            switchTab('sites');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (cmd === 'tab-inbox') {
+            switchTab('inbox');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (cmd === 'copy-curl') {
+            if (apiSnippetEl) copyText(apiSnippetEl.textContent);
+          } else if (cmd === 'open-settings') {
+            window.location.href = '/settings';
+          } else if (cmd === 'open-privacy') {
+            window.location.href = '/privacy';
+          } else if (cmd === 'open-about') {
+            window.location.href = '/about';
+          } else if (cmd === 'toggle-theme') {
+            const toggleBtn = document.querySelector('[data-theme-toggle]');
+            if (toggleBtn) toggleBtn.click();
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-jump-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.jumpAction;
+          if (act === 'upload') {
+            switchTab('deploy');
+            if (dropzone) dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            fileInput.click();
+          } else if (act === 'inbox') {
+            switchTab('inbox');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (act === 'passcode') {
+            switchTab('deploy');
+            if (pagePasswordInput) {
+              pagePasswordInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              setTimeout(() => pagePasswordInput.focus(), 120);
+            }
+          }
+        });
+      });
+
+      const DRAFT_STORAGE_KEY = 'drophost_draft_html';
+      htmlInput.addEventListener('input', () => {
+        const uiPrefs = window.DropHostTheme ? window.DropHostTheme.getUiPrefs() : { rememberDraft: true };
+        if (uiPrefs.rememberDraft !== false) {
+          try { localStorage.setItem(DRAFT_STORAGE_KEY, htmlInput.value); } catch (e) {}
+        }
+      });
+
+      // Keyboard Shortcuts (Cmd/Ctrl+K command palette; Cmd/Ctrl+O file upload; Escape closes active modal; Cmd/Ctrl+Enter publishes)
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (activeModal === cmdPaletteModal) closeModal(cmdPaletteModal);
+          else if (!activeModal) openCmdPalette();
+          return;
+        }
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'o' && !activeModal) {
+          if (!document.getElementById('view-deploy').classList.contains('hidden')) {
+            e.preventDefault();
+            fileInput.click();
+            return;
+          }
+        }
+        if (e.key === 'Escape' && activeModal) {
+          closeModal(activeModal);
+          return;
+        }
+        if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !activeModal) {
+          if (!document.getElementById('view-deploy').classList.contains('hidden')) {
+            e.preventDefault();
+            publishBtn.click();
+          }
+        }
+      });
+
+      // Init (support ?template=... & ?tab=...)
+      const params = new URLSearchParams(window.location.search);
+      const reqTemplate = params.get('template');
+      const reqTabRaw = params.get('tab');
+      const initialTpl = (reqTemplate && TEMPLATES[reqTemplate]) ? TEMPLATES[reqTemplate] : (TEMPLATES['quick-form'] || TEMPLATES.waitlist);
+      const uiPrefs = window.DropHostTheme ? window.DropHostTheme.getUiPrefs() : { autoWireDefault: true, rememberDraft: true };
+      autoWireToggle.checked = uiPrefs.autoWireDefault !== false;
+      let savedDraft = '';
+      if (!reqTemplate && uiPrefs.rememberDraft !== false) {
+        try { savedDraft = localStorage.getItem(DRAFT_STORAGE_KEY) || ''; } catch (e) {}
+      }
+      htmlInput.value = savedDraft || initialTpl.html;
+      siteTitleInput.value = initialTpl.title;
+      slugInput.value = suggestSlug(initialTpl.slug);
+      alertWebhookInput.value = state.alertWebhook || '';
+      alertTelegramInput.value = state.alertTelegram || '';
+      alertEmailInput.value = state.alertEmail || '';
+
+      if (reqTabRaw) {
+        switchTab(reqTabRaw, false);
+      }
+
+      applyDemoPreset('quick-form');
+      updateFormDetect();
+      renderCounts();
+      renderSites();
+      renderInbox();
+      syncFromServer();
+    })();
+  </script>
+</body>
+</html>

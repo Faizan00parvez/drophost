@@ -1,0 +1,20 @@
+name = "drophost"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "drophost-db"
+database_id = "3571cf34-a909-460d-b3fc-2b3baee0f523"
+
+[vars]
+APP_URL = "https://drophost.pages.dev"
+# Store ADMIN_EMAIL as a Worker secret instead of committing it:
+# npx wrangler secret put ADMIN_EMAIL --config wrangler.worker.toml
+
+[triggers]
+crons = ["0 3 * * *"]

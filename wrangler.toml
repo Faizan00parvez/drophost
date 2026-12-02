@@ -1,0 +1,13 @@
+name = "drophost"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "drophost-db"
+database_id = "3571cf34-a909-460d-b3fc-2b3baee0f523"
+
+[vars]
+APP_URL = "https://drophost.pages.dev"
+# Store ADMIN_EMAIL as a Cloudflare Pages secret instead of committing it:
+# npx wrangler pages secret put ADMIN_EMAIL --project-name drophost

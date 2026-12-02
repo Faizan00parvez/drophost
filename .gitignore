@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+backups/
+.env
+.env.*
+*.log
+.DS_Store
+*.mp4
+drophost-db-backup.sql
+test-results/

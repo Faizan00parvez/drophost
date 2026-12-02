@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Center | DropHost</title>
+  <meta name="description" content="How DropHost handles hosted files, Form Inbox leads, cookies, browser storage, and instant data deletion with zero user accounts." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://drophost.pages.dev/privacy" />
+  <meta property="og:title" content="Privacy Center | DropHost" />
+  <meta property="og:description" content="See exactly what DropHost stores in your browser and on Cloudflare D1, inspect browser capabilities, and clear local data in one click." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://drophost.pages.dev/privacy" />
+  <meta property="og:site_name" content="DropHost" />
+  <meta property="og:image" content="https://drophost.pages.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="DropHost Privacy Center" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Center | DropHost" />
+  <meta name="twitter:description" content="How DropHost handles hosted files, Form Inbox replies, alerts, and local browser tokens." />
+  <meta name="twitter:image" content="https://drophost.pages.dev/og-image.png" />
+  <meta name="theme-color" content="#F5F2EA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0D0D10" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy Center | DropHost",
+        "url": "https://drophost.pages.dev/privacy"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "DropHost", "item": "https://drophost.pages.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Privacy Center", "item": "https://drophost.pages.dev/privacy" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/theme.js" defer></script>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="/" class="brand-link" aria-label="DropHost home">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6.5" class="brand-mark-bg"/>
+            <path d="M12 5.75v8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8.75 10.75 12 14l3.25-3.25" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.75 17.75h10.5" stroke="#E84D24" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+          <span>DropHost</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary">
+          <a href="/" class="nav-tab">Publish</a>
+          <a href="/attendance" class="nav-tab">Attendance</a>
+          <a href="/?tab=sites" class="nav-tab">My Sites</a>
+          <a href="/?tab=inbox" class="nav-tab">Form Inbox</a>
+          <a href="/templates" class="nav-tab">Templates</a>
+          <a href="/about" class="nav-tab">About</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <a href="/settings" class="header-icon-link" aria-label="Open Settings" title="Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+          <span class="header-icon-label">Settings</span>
+        </a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+        <a href="/" class="btn btn-secondary btn-sm">Back to Publish</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileNav" class="mobile-nav hidden" aria-label="Mobile navigation">
+      <a href="/" class="nav-tab-mobile">Publish</a>
+      <a href="/attendance" class="nav-tab-mobile">Attendance</a>
+      <a href="/?tab=sites" class="nav-tab-mobile">My Sites</a>
+      <a href="/?tab=inbox" class="nav-tab-mobile">Form Inbox</a>
+      <a href="/templates" class="nav-tab-mobile">Templates</a>
+      <a href="/about" class="nav-tab-mobile">About</a>
+      <a href="/settings" class="nav-tab-mobile">Settings</a>
+      <a href="/privacy" class="nav-tab-mobile is-active">Privacy</a>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="editorial-wrap">
+    <header class="phead-wrap">
+      <p class="phead-kicker">Privacy Center</p>
+      <h1 class="phead-title">Transparent by default. No accounts, no ad trackers.</h1>
+      <p class="phead-lede">
+        What DropHost stores on the edge to serve your pages, what stays inside this browser, and how to inspect or clear your local data anytime. Last updated: December 2, 2026.
+      </p>
+    </header>
+
+    <section class="tldr-card" aria-labelledby="inShortTitle">
+      <h2 id="inShortTitle" style="font-size:16px;font-weight:700;color:var(--ink);">What we collect, in short</h2>
+      <ul class="tldr-list">
+        <li><strong>No user accounts or passwords:</strong> DropHost generates a random ownership key in your browser and stores only its SHA-256 hash on our server.</li>
+        <li><strong>In-browser .zip unpacking:</strong> Dropped <code class="inline-code">.zip</code> archives are extracted locally in your browser before deployment, while hidden files like <code class="inline-code">.env</code> are stripped automatically.</li>
+        <li><strong>Only what you publish:</strong> We store your static site files, optional PBKDF2-hashed passcode, alert destination, and Form Inbox submissions so your live link and inbox work.</li>
+        <li><strong>Zero ad cookies or third-party trackers:</strong> No third-party ad pixels or behavioral tracking scripts run on DropHost.</li>
+      </ul>
+    </section>
+
+    <nav class="toc-strip" aria-label="On this page">
+      <a href="#files" class="toc-pill">What happens to your files</a>
+      <a href="#browser-storage" class="toc-pill">What is stored in this browser</a>
+      <a href="#cookies" class="toc-pill">Cookies &amp; security</a>
+      <a href="#capabilities" class="toc-pill">Browser capabilities</a>
+      <a href="#retention" class="toc-pill">Retention &amp; deletion</a>
+      <a href="#questions" class="toc-pill">Questions &amp; requests</a>
+    </nav>
+
+    <div class="jk-section">
+      <section id="files" class="jk-row">
+        <div>
+          <h2 class="jk-label">What happens to your files</h2>
+        </div>
+        <div class="jk-body">
+          <p style="margin:0;">
+            When you drop an HTML file, website folder, or <code class="inline-code">.zip</code> archive into DropHost, archive extraction happens inside your browser tab before upload. Sensitive dotfiles such as <code class="inline-code">.env</code> or git directories are filtered out automatically.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="tpl-chip">Browser JSZip unpack</span>
+            <span class="tpl-chip">Dotfiles filtered</span>
+            <span class="tpl-chip">Cloudflare Workers + D1</span>
+            <span class="tpl-chip">Isolated /s/ runtime</span>
+          </div>
+          <p style="margin:0;">
+            Published HTML, CSS, JavaScript, JSON, images, and fonts (up to 150 files / 25 MB per site) are stored in Cloudflare D1 strictly to serve your live <code class="inline-code">/s/&lt;slug&gt;</code> URL and handle submissions sent to <code class="inline-code">/api/f/&lt;slug&gt;</code>.
+          </p>
+        </div>
+      </section>
+
+      <section id="browser-storage" class="jk-row">
+        <div>
+          <h2 class="jk-label">What is stored in this browser</h2>
+          <p class="jk-sub">Stored in <code class="inline-code">localStorage</code> on this device only. Never synced across third-party accounts.</p>
+        </div>
+        <div class="jk-body">
+          <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+            <li><code class="inline-code">drophost_owner_token</code>: Random key linking this browser to your hosted sites and Form Inbox.</li>
+            <li><code class="inline-code">drophost_prefs_v4</code>: Your optional Discord/Slack webhook, Telegram chat ID, and alert email defaults.</li>
+            <li><code class="inline-code">theme</code> &amp; <code class="inline-code">drophost_ui_prefs</code>: Theme choice (System, Light, or Dark), reduced-motion preference, and editor defaults.</li>
+            <li><code class="inline-code">drophost_draft_html</code>: Optional unsent HTML draft backup (can be switched off in <a href="/settings" style="color:var(--signal);font-weight:600;">Settings</a>).</li>
+          </ul>
+
+          <div class="storage-box">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink);" id="privacyStorageTitle">Calculating local browser usage...</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;" id="privacyStorageDetail">Inspecting localStorage items for this origin.</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="/settings" class="btn btn-secondary btn-sm">Open Settings</a>
+              <button type="button" id="privacyEraseLocalBtn" class="btn btn-danger-outline btn-sm">Erase local data</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cookies" class="jk-row">
+        <div>
+          <h2 class="jk-label">Cookies &amp; security</h2>
+        </div>
+        <div class="jk-body">
+          <p style="margin:0;">
+            DropHost does not use login cookies, ad retargeting, or third-party behavioral analytics. The only cookie DropHost sets is a scoped, short-lived <code class="inline-code">HttpOnly</code> unlock cookie (<code class="inline-code">dh_access_&lt;slug&gt;</code>, valid up to 7 days) when a visitor enters the correct passcode on a locked page.
+          </p>
+          <p style="margin:0;">
+            Passcode locks are hashed with salted PBKDF2-SHA256 before storage. Form submissions, support forms, and abuse reports store a one-way SHA-256 hash of the submitter IP solely for rate limiting and spam prevention.
+          </p>
+        </div>
+      </section>
+
+      <section id="capabilities" class="jk-row">
+        <div>
+          <h2 class="jk-label">Browser capabilities</h2>
+          <p class="jk-sub">Live check of features available in your current browser tab.</p>
+        </div>
+        <div class="jk-body">
+          <ul id="privacyCapabilitiesList" class="jk-cap-list">
+            <li class="jk-cap-item"><span class="jk-cap-badge">...</span><span>Checking browser capabilities...</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="retention" class="jk-row">
+        <div>
+          <h2 class="jk-label">Retention &amp; deletion</h2>
+        </div>
+        <div class="jk-body">
+          <p style="margin:0;">
+            Published pages stay live with no forced 7-day expiration until you delete them or they are removed for violating our <a href="/terms" style="color:var(--signal);font-weight:600;">Terms of Service</a>.
+          </p>
+          <p style="margin:0;">
+            Deleting a site from <a href="/?tab=sites" style="color:var(--signal);font-weight:600;">My Sites</a> permanently deletes the hosted HTML, multi-file bundle assets, and all Form Inbox submissions for that slug immediately.
+          </p>
+        </div>
+      </section>
+
+      <section id="questions" class="jk-row">
+        <div>
+          <h2 class="jk-label">Support &amp; questions</h2>
+        </div>
+        <div class="jk-body">
+          <p style="margin:0;">
+            DropHost is 100% free with no account walls. If it helps you ship faster, you can <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" style="color:var(--signal);font-weight:600;">buy me a coffee</a>.
+          </p>
+          <p style="margin:0;">
+            Need data removed or have a privacy question? Reach out anytime via the <a href="/contact" style="color:var(--signal);font-weight:600;">Contact page</a> or report suspicious pages via <a href="/report-abuse" style="color:var(--signal);font-weight:600;">Report Abuse</a>.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="privacyEraseModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="privacyEraseTitle">
+    <div class="modal-sheet" style="max-width:430px;padding:24px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 id="privacyEraseTitle" style="font-size:18px;font-weight:700;">Erase local browser data?</h3>
+        <button type="button" id="closePrivacyEraseBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.55;">
+        This clears your saved alert defaults, editor drafts, theme override, and browser ownership key from this browser. Published pages on our servers stay live unless you delete them in My Sites first.
+      </p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+        <button type="button" id="cancelPrivacyEraseBtn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirmPrivacyEraseBtn" class="btn btn-primary">Erase Local Data</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="editorial-footer-grid">
+        <div style="max-width:280px;">
+          <a href="/" class="brand-link" aria-label="DropHost home">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect width="24" height="24" rx="6.5" class="brand-mark-bg"/>
+              <path d="M12 5.75v8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.75 10.75 12 14l3.25-3.25" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6.75 17.75h10.5" stroke="#E84D24" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+            <span>DropHost</span>
+          </a>
+          <p style="margin-top:10px;font-size:13px;line-height:1.6;color:var(--muted);">
+            Free static hosting with a built-in Form Inbox. Drop a folder, .zip, or HTML file and go live in seconds.
+          </p>
+          <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" class="bmc-pill" style="margin-top:14px;">
+            <svg class="bmc-cup" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+            </svg>
+            <span>Buy me a coffee</span>
+          </a>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Product</p>
+          <ul class="footer-col-list">
+            <li><a href="/">Publish Site</a></li>
+            <li><a href="/attendance">Class Attendance</a></li>
+            <li><a href="/templates">Starter Templates</a></li>
+            <li><a href="/about">About DropHost</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Use Cases</p>
+          <ul class="footer-col-list">
+            <li><a href="/use-cases/ai-landing-page-hosting">AI Landing Pages</a></li>
+            <li><a href="/use-cases/waitlist-form-hosting">Waitlist Forms</a></li>
+            <li><a href="/use-cases/freelance-portfolio-hosting">Work Request Pages</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Legal &amp; Support</p>
+          <ul class="footer-col-list">
+            <li><a href="/settings">Settings</a></li>
+            <li><a href="/privacy">Privacy Center</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/report-abuse">Report Abuse</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 DropHost. Built on Cloudflare Workers &amp; D1.</p>
+        <p>Missing a template? <a href="/contact?topic=Template+request" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Request it</a> · Like DropHost? <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Buy me a coffee</a> · <a href="/contact?topic=Sponsorship" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Sponsor</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const storageTitle = document.getElementById('privacyStorageTitle');
+      const storageDetail = document.getElementById('privacyStorageDetail');
+      const capList = document.getElementById('privacyCapabilitiesList');
+      const eraseBtn = document.getElementById('privacyEraseLocalBtn');
+      const eraseModal = document.getElementById('privacyEraseModal');
+      const closeEraseBtn = document.getElementById('closePrivacyEraseBtn');
+      const cancelEraseBtn = document.getElementById('cancelPrivacyEraseBtn');
+      const confirmEraseBtn = document.getElementById('confirmPrivacyEraseBtn');
+
+      function refreshStorageSummary() {
+        try {
+          const keys = ['drophost_owner_token', 'drophost_prefs_v4', 'drophost_prefs_v3', 'theme', 'drophost_ui_prefs', 'drophost_draft_html'];
+          let totalBytes = 0;
+          let activeCount = 0;
+          keys.forEach(k => {
+            const v = localStorage.getItem(k);
+            if (v !== null) {
+              activeCount += 1;
+              totalBytes += new Blob([k + v]).size;
+            }
+          });
+          const kb = (totalBytes / 1024).toFixed(2);
+          storageTitle.textContent = activeCount
+            ? activeCount + ' local items stored (' + kb + ' KB)'
+            : 'No DropHost data stored in this browser';
+          storageDetail.textContent = activeCount
+            ? 'Includes browser ownership token, saved alert defaults, and interface preferences.'
+            : 'Everything on this origin is clean.';
+          if (eraseBtn) eraseBtn.disabled = activeCount === 0;
+        } catch (e) {
+          storageTitle.textContent = 'Browser storage unavailable';
+          storageDetail.textContent = 'Your browser settings prevent reading localStorage.';
+        }
+      }
+
+      function renderCapabilities() {
+        if (!capList) return;
+        const checks = [
+          {
+            name: 'Web Crypto API',
+            detail: 'secure random ownership keys in browser',
+            ok: Boolean(window.crypto && typeof window.crypto.randomUUID === 'function')
+          },
+          {
+            name: 'LocalStorage',
+            detail: 'saves theme, defaults, and ownership key',
+            ok: (() => { try { localStorage.setItem('_dh_t', '1'); localStorage.removeItem('_dh_t'); return true; } catch (e) { return false; } })()
+          },
+          {
+            name: 'Directory Upload (webkitdirectory)',
+            detail: 'drop full website or dist/ folders',
+            ok: 'webkitdirectory' in document.createElement('input')
+          },
+          {
+            name: 'Clipboard API',
+            detail: 'one-click HTML paste and URL copy',
+            ok: Boolean(navigator.clipboard && typeof navigator.clipboard.writeText === 'function')
+          },
+          {
+            name: 'View Transitions API',
+            detail: 'smooth theme crossfade animations',
+            ok: typeof document.startViewTransition === 'function'
+          },
+          {
+            name: 'Drag & Drop Files',
+            detail: 'drag HTML, folders, or .zip files anywhere on Publish',
+            ok: 'draggable' in document.createElement('span')
+          }
+        ];
+
+        capList.replaceChildren(...checks.map(item => {
+          const li = document.createElement('li');
+          li.className = 'jk-cap-item';
+          const badge = document.createElement('span');
+          badge.className = 'jk-cap-badge' + (item.ok ? ' is-ok' : '');
+          badge.setAttribute('aria-label', item.ok ? 'Supported' : 'Not supported');
+          badge.textContent = item.ok ? '✓' : '-';
+          const text = document.createElement('span');
+          const strong = document.createElement('strong');
+          strong.textContent = item.name;
+          const desc = document.createElement('span');
+          desc.style.color = 'var(--muted)';
+          desc.textContent = ' (' + item.detail + ')';
+          text.append(strong, desc);
+          li.append(badge, text);
+          return li;
+        }));
+      }
+
+      function openEraseModal() {
+        if (eraseModal) eraseModal.classList.remove('hidden');
+      }
+      function closeEraseModal() {
+        if (eraseModal) eraseModal.classList.add('hidden');
+      }
+
+      if (eraseBtn) eraseBtn.addEventListener('click', openEraseModal);
+      if (closeEraseBtn) closeEraseBtn.addEventListener('click', closeEraseModal);
+      if (cancelEraseBtn) cancelEraseBtn.addEventListener('click', closeEraseModal);
+      if (eraseModal) {
+        eraseModal.addEventListener('click', e => {
+          if (e.target === eraseModal) closeEraseModal();
+        });
+      }
+      if (confirmEraseBtn) {
+        confirmEraseBtn.addEventListener('click', () => {
+          try {
+            ['drophost_owner_token', 'drophost_prefs_v4', 'drophost_prefs_v3', 'theme', 'drophost_ui_prefs', 'drophost_draft_html'].forEach(k => localStorage.removeItem(k));
+          } catch (e) {}
+          if (window.DropHostTheme) {
+            window.DropHostTheme.setPreference('system');
+            window.DropHostTheme.setUiPrefs({ reducedMotion: false, autoWireDefault: true, rememberDraft: true });
+          }
+          closeEraseModal();
+          refreshStorageSummary();
+        });
+      }
+
+      refreshStorageSummary();
+      renderCapabilities();
+    })();
+  </script>
+</body>
+</html>

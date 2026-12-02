@@ -1,0 +1,30 @@
+{
+  "name": "drophost-cloudflare",
+  "version": "1.1.0",
+  "description": "Zero-account static hosting with a built-in Form Inbox and class attendance sheets on Cloudflare Workers, Pages, and D1.",
+  "homepage": "https://drophost.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Faizan00parvez/drophost.git"
+  },
+  "author": "Faizan Parvez",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "sync:worker": "node -e \"import fs from 'node:fs';fs.copyFileSync('src/index.js','public/_worker.js')\"",
+    "dev": "npm run sync:worker && wrangler pages dev ./public",
+    "deploy": "npm run sync:worker && wrangler pages deploy ./public --project-name drophost --branch main",
+    "deploy:preview": "npm run sync:worker && wrangler pages deploy ./public --project-name drophost --branch redesign-preview",
+    "deploy:worker": "npm run sync:worker && wrangler deploy --config wrangler.worker.toml",
+    "design:v1": "node scripts/design-switch.mjs restore-v1",
+    "design:v2": "node scripts/design-switch.mjs apply-v2",
+    "design:save-v2": "node scripts/design-switch.mjs save-v2",
+    "db:init": "wrangler d1 execute drophost-db --remote --file=./schema.sql",
+    "db:migrate": "wrangler d1 execute drophost-db --remote --file=./migrations/0005_free_hardening.sql",
+    "db:backup": "wrangler d1 export drophost-db --remote --output=../drophost-db-backup.sql",
+    "test": "node --test test/worker.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}

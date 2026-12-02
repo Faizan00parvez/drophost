@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Class attendance · DropHost</title>
+  <meta name="description" content="Create an instant student check-in form in seconds, share one link with your class, and export roll-call records as CSV with zero sign-up." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://drophost.pages.dev/attendance" />
+  <meta property="og:title" content="Class attendance · DropHost" />
+  <meta property="og:description" content="Create a student check-in form, share one link with your class, and export CSV attendance sheets with no account." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://drophost.pages.dev/attendance" />
+  <meta property="og:site_name" content="DropHost" />
+  <meta property="og:image" content="https://drophost.pages.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Class attendance · DropHost" />
+  <meta name="twitter:description" content="Create a student check-in link and export CSV records in seconds." />
+  <meta name="twitter:image" content="https://drophost.pages.dev/og-image.png" />
+  <meta name="theme-color" content="#F5F2EA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0D0D10" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .att-form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .att-form-fields > label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .att-form-fields > label input,
+    #picker select,
+    #manage #shareUrl {
+      margin-top: 6px;
+    }
+    .att-fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .att-fieldset legend {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .att-fieldset-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .att-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .att-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .att-records-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .att-records-scroll table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .att-records-scroll th {
+      padding: 11px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .att-records-scroll td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .att-records-scroll tr:last-child td {
+      border-bottom: 0;
+    }
+    #notice:empty {
+      display: none;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+  <style id="studentStyle">
+    .checkin{box-sizing:border-box;background:#fff;color:#18372b;border:1px solid #c9d8cd;border-top:5px solid #286246;border-radius:12px;padding:24px;max-width:440px;margin:auto;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+    .checkin h1{font:700 28px/1.2 system-ui,sans-serif;margin:0 0 6px}.checkin p{margin:0 0 22px;color:#476454}
+    .checkin label{display:block;font-weight:600;margin:0 0 14px}.checkin input{display:block;box-sizing:border-box;width:100%;border:1px solid #96aa9e;border-radius:6px;padding:10px;margin-top:4px;font:inherit;background:white;color:#18372b}
+    .checkin button{border:0;border-radius:7px;background:#235a40;color:white;padding:12px;width:100%;font:600 16px system-ui;cursor:pointer}
+  </style>
+  <script src="/theme.js" defer></script>
+  <script defer src="/attendance.js"></script>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="/" class="brand-link" aria-label="DropHost home">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6.5" class="brand-mark-bg"/>
+            <path d="M12 5.75v8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8.75 10.75 12 14l3.25-3.25" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.75 17.75h10.5" stroke="#E84D24" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+          <span>DropHost</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary">
+          <a href="/" class="nav-tab">Publish</a>
+          <a href="/attendance" class="nav-tab is-active" aria-current="page">Attendance</a>
+          <a href="/?tab=sites" class="nav-tab">My Sites</a>
+          <a href="/?tab=inbox" class="nav-tab">Form Inbox</a>
+          <a href="/templates" class="nav-tab">Templates</a>
+          <a href="/about" class="nav-tab">About</a>
+          <a href="/?tab=faq" class="nav-tab">FAQ</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" class="bmc-pill bmc-pill-header" aria-label="Buy me a coffee to support DropHost" title="Buy me a coffee">
+          <svg class="bmc-cup" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+          <span class="bmc-label">Buy me a coffee</span>
+        </a>
+        <a href="/settings" class="header-icon-link" aria-label="Open Settings" title="Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+          <span class="header-icon-label">Settings</span>
+        </a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+        <a href="#sessions" class="btn btn-secondary btn-sm">My attendance sheets</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav hidden" aria-label="Mobile navigation">
+      <a href="/" class="nav-tab-mobile">Publish</a>
+      <a href="/attendance" class="nav-tab-mobile is-active" aria-current="page">Attendance</a>
+      <a href="/?tab=sites" class="nav-tab-mobile">My Sites</a>
+      <a href="/?tab=inbox" class="nav-tab-mobile">Form Inbox</a>
+      <a href="/templates" class="nav-tab-mobile">Templates</a>
+      <a href="/about" class="nav-tab-mobile">About</a>
+      <a href="/settings" class="nav-tab-mobile">Settings</a>
+      <a href="/privacy" class="nav-tab-mobile">Privacy</a>
+      <a href="/?tab=faq" class="nav-tab-mobile">FAQ</a>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="container main-wrap" style="max-width:1080px;display:flex;flex-direction:column;gap:24px;">
+    <section class="hero-header">
+      <div class="hero-status-pill">
+        <span class="hero-status-dot" aria-hidden="true"></span>
+        <span>Zero-account roll call · CSV export</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;width:100%;">
+        <div>
+          <h1 class="hero-title">Class attendance</h1>
+          <p class="hero-sub">Choose what to collect, then share one link with your class. Open or close check-ins anytime and export CSV with no sign-up needed.</p>
+        </div>
+        <a href="#sessions" class="btn btn-secondary btn-sm">Jump to saved sheets &darr;</a>
+      </div>
+    </section>
+
+    <div class="att-grid">
+      <form id="setup" class="panel att-form-fields" style="padding:24px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <h2 style="font-size:19px;font-weight:700;color:var(--ink);">Create a check-in</h2>
+          <span class="badge badge-live">Instant link</span>
+        </div>
+
+        <label>
+          Class name
+          <input id="className" class="input" required maxlength="80" placeholder="e.g. Biology 101" />
+        </label>
+
+        <label>
+          Class date
+          <input id="classDate" class="input" type="date" required />
+        </label>
+
+        <fieldset class="att-fieldset">
+          <legend>Student details</legend>
+          <p class="att-fieldset-sub">Name is always required. Select any other details to collect.</p>
+          <div class="att-pills-wrap">
+            <label class="att-check-pill"><input type="checkbox" value="Roll number" /> Roll number</label>
+            <label class="att-check-pill"><input type="checkbox" value="Section" /> Section</label>
+            <label class="att-check-pill"><input type="checkbox" value="Email" /> Email</label>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-primary btn-full" id="publish">Publish check-in</button>
+      </form>
+
+      <section class="att-preview-stage">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <h2 style="font-size:13px;font-weight:700;color:var(--live-ink);text-transform:uppercase;letter-spacing:0.05em;" class="font-mono">Student preview</h2>
+          <span class="badge badge-muted">Live mock</span>
+        </div>
+        <div id="preview" inert></div>
+      </section>
+    </div>
+
+    <p id="notice" role="status" aria-live="polite" class="status-banner status-banner--success" style="font-weight:600;"></p>
+
+    <section id="sessions" class="panel" style="padding:24px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;">
+        <div>
+          <h2 style="font-size:20px;font-weight:700;color:var(--ink);">My attendance sheets</h2>
+          <p style="font-size:13px;color:var(--muted);margin-top:3px;">Return in this browser to manage your sheets. Clearing browser storage removes your access.</p>
+        </div>
+      </div>
+
+      <p id="empty" style="font-size:14px;color:var(--muted);">Loading sheets…</p>
+
+      <label id="picker" hidden style="display:block;font-size:13px;font-weight:600;color:var(--ink);">
+        Choose a sheet
+        <select id="sheet" class="input"></select>
+      </label>
+
+      <div id="manage" hidden style="display:flex;flex-direction:column;gap:12px;">
+        <label style="display:block;font-size:13px;font-weight:600;color:var(--ink);">
+          Student link
+          <input id="shareUrl" readonly class="input input-mono" />
+        </label>
+
+        <div class="att-actions-row">
+          <button type="button" class="btn btn-primary btn-sm" id="copy">Copy student link</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="toggle"></button>
+          <button type="button" class="btn btn-secondary btn-sm" id="reuse">Use for another class</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line);">
+          <h2 id="count" aria-live="polite" style="font-size:17px;font-weight:700;color:var(--ink);">Check-ins</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="refresh">Refresh records</button>
+            <button type="button" class="btn btn-mint btn-sm" id="csv">Download CSV</button>
+          </div>
+        </div>
+
+        <div class="att-records-scroll">
+          <table id="records"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="editorial-footer-grid">
+        <div style="max-width:280px;">
+          <a href="/" class="brand-link" aria-label="DropHost home">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect width="24" height="24" rx="6.5" class="brand-mark-bg"/>
+              <path d="M12 5.75v8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.75 10.75 12 14l3.25-3.25" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6.75 17.75h10.5" stroke="#E84D24" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+            <span>DropHost</span>
+          </a>
+          <p style="margin-top:10px;font-size:13px;line-height:1.6;color:var(--muted);">
+            Free static hosting with a built-in Form Inbox and instant class attendance check-ins.
+          </p>
+          <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" class="bmc-pill" style="margin-top:14px;">
+            <svg class="bmc-cup" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+            </svg>
+            <span>Buy me a coffee</span>
+          </a>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Product</p>
+          <ul class="footer-col-list">
+            <li><a href="/">Publish Site</a></li>
+            <li><a href="/attendance">Class Attendance</a></li>
+            <li><a href="/templates">Starter Templates</a></li>
+            <li><a href="/about">About DropHost</a></li>
+            <li><a href="/?tab=faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Use Cases</p>
+          <ul class="footer-col-list">
+            <li><a href="/use-cases/ai-landing-page-hosting">AI Landing Pages</a></li>
+            <li><a href="/use-cases/waitlist-form-hosting">Waitlist Forms</a></li>
+            <li><a href="/use-cases/freelance-portfolio-hosting">Work Request Pages</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Legal &amp; Support</p>
+          <ul class="footer-col-list">
+            <li><a href="/settings">Settings</a></li>
+            <li><a href="/privacy">Privacy Center</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/report-abuse">Report Abuse</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 DropHost. Built on Cloudflare Workers &amp; D1.</p>
+        <p>Missing a template? <a href="/contact?topic=Template+request" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Request it</a> · Like DropHost? <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Buy me a coffee</a> · <a href="/contact?topic=Sponsorship" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Sponsor</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

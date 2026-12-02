@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings | DropHost</title>
+  <meta name="description" content="Configure DropHost appearance, reduced motion, default form capture, alert destinations, browser ownership key, and local storage." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://drophost.pages.dev/settings" />
+  <meta property="og:title" content="Settings | DropHost" />
+  <meta property="og:description" content="Customize theme, animations, editor defaults, instant lead alerts, and local browser data on DropHost." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://drophost.pages.dev/settings" />
+  <meta property="og:site_name" content="DropHost" />
+  <meta property="og:image" content="https://drophost.pages.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="DropHost Settings" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Settings | DropHost" />
+  <meta name="twitter:description" content="All preferences live in this browser only and update across DropHost immediately." />
+  <meta name="twitter:image" content="https://drophost.pages.dev/og-image.png" />
+  <meta name="theme-color" content="#F5F2EA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0D0D10" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Settings | DropHost",
+        "url": "https://drophost.pages.dev/settings"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "DropHost", "item": "https://drophost.pages.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Settings", "item": "https://drophost.pages.dev/settings" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/theme.js" defer></script>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="/" class="brand-link" aria-label="DropHost home">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6.5" class="brand-mark-bg"/>
+            <path d="M12 5.75v8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8.75 10.75 12 14l3.25-3.25" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.75 17.75h10.5" stroke="#E84D24" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+          <span>DropHost</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary">
+          <a href="/" class="nav-tab">Publish</a>
+          <a href="/attendance" class="nav-tab">Attendance</a>
+          <a href="/?tab=sites" class="nav-tab">My Sites</a>
+          <a href="/?tab=inbox" class="nav-tab">Form Inbox</a>
+          <a href="/templates" class="nav-tab">Templates</a>
+          <a href="/about" class="nav-tab">About</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <a href="/settings" class="header-icon-link is-active" aria-current="page" aria-label="Settings" title="Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+          <span class="header-icon-label">Settings</span>
+        </a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+        <a href="/" class="btn btn-secondary btn-sm">Back to Publish</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileNav" class="mobile-nav hidden" aria-label="Mobile navigation">
+      <a href="/" class="nav-tab-mobile">Publish</a>
+      <a href="/attendance" class="nav-tab-mobile">Attendance</a>
+      <a href="/?tab=sites" class="nav-tab-mobile">My Sites</a>
+      <a href="/?tab=inbox" class="nav-tab-mobile">Form Inbox</a>
+      <a href="/templates" class="nav-tab-mobile">Templates</a>
+      <a href="/about" class="nav-tab-mobile">About</a>
+      <a href="/settings" class="nav-tab-mobile is-active">Settings</a>
+      <a href="/privacy" class="nav-tab-mobile">Privacy</a>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="editorial-wrap">
+    <header class="phead-wrap">
+      <p class="phead-kicker">Preferences</p>
+      <h1 class="phead-title">Settings</h1>
+      <p class="phead-lede">
+        Everything here is stored in this browser only and takes effect immediately. Nothing is synced unless you publish a site.
+      </p>
+    </header>
+
+    <div class="jk-section">
+      <!-- Theme -->
+      <section class="jk-row jk-row--settings">
+        <div>
+          <h2 class="jk-label">Theme</h2>
+          <p class="jk-sub">Pick light paper, obsidian dark, or match your operating system automatically.</p>
+        </div>
+        <div class="jk-controls">
+          <div class="seg-control" role="group" aria-label="Theme mode">
+            <button type="button" class="seg-option" data-theme-mode="system">System</button>
+            <button type="button" class="seg-option" data-theme-mode="light">Light</button>
+            <button type="button" class="seg-option" data-theme-mode="dark">Dark</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reduced Motion -->
+      <section class="jk-row jk-row--settings">
+        <div>
+          <h2 class="jk-label">Animations &amp; motion</h2>
+          <p class="jk-sub">Keep spring transitions active or disable motion across buttons, cards, and theme crossfades.</p>
+        </div>
+        <div class="jk-controls">
+          <span id="motionStatusLabel" class="font-mono" style="font-size:12px;color:var(--muted);">Animations on</span>
+          <label class="toggle-switch">
+            <input id="settingReducedMotion" type="checkbox" aria-label="Reduce animations and motion" />
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Auto-connect forms -->
+      <section class="jk-row jk-row--settings">
+        <div>
+          <h2 class="jk-label">Auto-connect HTML forms</h2>
+          <p class="jk-sub">Automatically route every <code class="inline-code">&lt;form&gt;</code> on newly opened pages to your Form Inbox.</p>
+        </div>
+        <div class="jk-controls">
+          <span id="autoWireStatusLabel" class="font-mono" style="font-size:12px;color:var(--muted);">On by default</span>
+          <label class="toggle-switch">
+            <input id="settingAutoWire" type="checkbox" checked aria-label="Auto-connect forms by default" />
+            <span class="toggle-track toggle-track--signal"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Editor draft persistence -->
+      <section class="jk-row jk-row--settings">
+        <div>
+          <h2 class="jk-label">Keep editor draft in browser</h2>
+          <p class="jk-sub">Save unsent HTML changes locally so accidental refreshes do not lose your edits.</p>
+        </div>
+        <div class="jk-controls">
+          <span id="draftStatusLabel" class="font-mono" style="font-size:12px;color:var(--muted);">On</span>
+          <label class="toggle-switch">
+            <input id="settingRememberDraft" type="checkbox" checked aria-label="Keep editor draft in browser" />
+            <span class="toggle-track"></span>
+          </label>
+          <button type="button" id="clearDraftBtn" class="btn btn-secondary btn-sm">Clear saved draft</button>
+        </div>
+      </section>
+
+      <!-- Instant Lead Alert Defaults -->
+      <section class="jk-row">
+        <div>
+          <h2 class="jk-label">Instant lead alert defaults</h2>
+          <p class="jk-sub">Applied automatically to new pages you publish from this browser.</p>
+        </div>
+        <div class="jk-body">
+          <form id="settingsAlertsForm" class="settings-panel-box" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:10px;">
+              <div>
+                <label for="stWebhookInput" class="field-label">Discord or Slack Webhook URL</label>
+                <input id="stWebhookInput" type="url" class="input input-mono" placeholder="https://discord.com/api/webhooks/..." style="font-size:12px;padding:8px 10px;" />
+              </div>
+              <div>
+                <label for="stTelegramInput" class="field-label">Telegram Chat ID</label>
+                <input id="stTelegramInput" type="text" class="input input-mono" placeholder="e.g. 123456789" style="font-size:12px;padding:8px 10px;" />
+              </div>
+              <div>
+                <label for="stEmailInput" class="field-label">Alert Email</label>
+                <input id="stEmailInput" type="email" class="input" placeholder="you@example.com" style="font-size:12px;padding:8px 10px;" />
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <span id="stAlertsSavedNote" style="font-size:12px;color:var(--muted);">Synced with Publish &amp; Form Inbox</span>
+              <div style="display:flex;gap:8px;">
+                <button type="button" id="stClearAlertsBtn" class="btn btn-secondary btn-sm">Clear Alerts</button>
+                <button type="submit" class="btn btn-primary btn-sm">Save Alert Defaults</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Browser Ownership Key -->
+      <section class="jk-row">
+        <div>
+          <h2 class="jk-label">Browser ownership key</h2>
+          <p class="jk-sub">Copy this key to manage your same 25 sites from another browser or computer without an account.</p>
+        </div>
+        <div class="jk-body">
+          <div class="settings-panel-box" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <label for="stTokenInput" class="sr-only">Browser ownership key</label>
+              <input id="stTokenInput" type="password" class="input input-mono" style="flex:1;min-width:200px;font-size:12px;padding:8px 10px;" />
+              <button type="button" id="stRevealTokenBtn" class="btn btn-secondary btn-sm">Show</button>
+              <button type="button" id="stCopyTokenBtn" class="btn btn-secondary btn-sm">Copy</button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:12px;color:var(--muted);">Paste an existing UUID key above and save to switch workspaces.</span>
+              <button type="button" id="stApplyTokenBtn" class="btn btn-ink btn-sm">Apply Key</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Local Data -->
+      <section class="jk-row jk-row--settings">
+        <div>
+          <h2 class="jk-label">Local data</h2>
+          <p class="jk-sub">
+            <span id="stStorageSummary">Calculating local usage...</span> Includes saved alerts, draft HTML, preferences, and ownership key.
+            <a href="/privacy" style="color:var(--signal);font-weight:600;text-decoration:underline;text-underline-offset:3px;">How your data is handled &rarr;</a>
+          </p>
+        </div>
+        <div class="jk-controls">
+          <button type="button" id="stEraseAllBtn" class="btn btn-danger-outline btn-sm">Erase all local data</button>
+        </div>
+      </section>
+
+      <!-- Support -->
+      <section class="jk-row jk-row--settings">
+        <div>
+          <h2 class="jk-label">Support DropHost</h2>
+          <p class="jk-sub">DropHost is free with zero paywalls. If it saves you time, you can buy me a coffee.</p>
+        </div>
+        <div class="jk-controls">
+          <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" class="bmc-btn">
+            <svg class="bmc-cup" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+            </svg>
+            <span>Buy me a coffee</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="settingsEraseModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsEraseTitle">
+    <div class="modal-sheet" style="max-width:430px;padding:24px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h3 id="settingsEraseTitle" style="font-size:18px;font-weight:700;">Erase all local data?</h3>
+        <button type="button" id="closeSettingsEraseBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.55;">
+        This removes your browser ownership key, alert defaults, saved editor draft, and theme preferences on this device. Copy your ownership key first if you still manage live pages.
+      </p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+        <button type="button" id="cancelSettingsEraseBtn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirmSettingsEraseBtn" class="btn btn-primary">Erase Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span style="width:6px;height:6px;border-radius:50%;background:var(--signal);flex-shrink:0;"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="editorial-footer-grid">
+        <div style="max-width:280px;">
+          <a href="/" class="brand-link" aria-label="DropHost home">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect width="24" height="24" rx="6.5" class="brand-mark-bg"/>
+              <path d="M12 5.75v8" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.75 10.75 12 14l3.25-3.25" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6.75 17.75h10.5" stroke="#E84D24" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+            <span>DropHost</span>
+          </a>
+          <p style="margin-top:10px;font-size:13px;line-height:1.6;color:var(--muted);">
+            Free static hosting with a built-in Form Inbox. Drop a folder, .zip, or HTML file and go live in seconds.
+          </p>
+          <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" class="bmc-pill" style="margin-top:14px;">
+            <svg class="bmc-cup" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+            </svg>
+            <span>Buy me a coffee</span>
+          </a>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Product</p>
+          <ul class="footer-col-list">
+            <li><a href="/">Publish Site</a></li>
+            <li><a href="/attendance">Class Attendance</a></li>
+            <li><a href="/templates">Starter Templates</a></li>
+            <li><a href="/about">About DropHost</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Use Cases</p>
+          <ul class="footer-col-list">
+            <li><a href="/use-cases/ai-landing-page-hosting">AI Landing Pages</a></li>
+            <li><a href="/use-cases/waitlist-form-hosting">Waitlist Forms</a></li>
+            <li><a href="/use-cases/freelance-portfolio-hosting">Work Request Pages</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Legal &amp; Support</p>
+          <ul class="footer-col-list">
+            <li><a href="/settings">Settings</a></li>
+            <li><a href="/privacy">Privacy Center</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/report-abuse">Report Abuse</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 DropHost. Built on Cloudflare Workers &amp; D1.</p>
+        <p>Missing a template? <a href="/contact?topic=Template+request" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Request it</a> · Like DropHost? <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Buy me a coffee</a> · <a href="/contact?topic=Sponsorship" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Sponsor</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PREFS_KEY = 'drophost_prefs_v4';
+      const DRAFT_KEY = 'drophost_draft_html';
+      const TOKEN_KEY = 'drophost_owner_token';
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toastMessage');
+        if (!toast || !msgEl) return;
+        msgEl.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+      }
+
+      const themeBtns = document.querySelectorAll('[data-theme-mode]');
+      function syncThemeButtons() {
+        const pref = window.DropHostTheme ? window.DropHostTheme.getPreference() : 'system';
+        themeBtns.forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.themeMode === pref);
+        });
+      }
+      themeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (window.DropHostTheme) window.DropHostTheme.setPreference(btn.dataset.themeMode);
+          syncThemeButtons();
+          showToast('Theme set to ' + btn.dataset.themeMode);
+        });
+      });
+      window.addEventListener('drophost:theme-changed', syncThemeButtons);
+
+      const reducedToggle = document.getElementById('settingReducedMotion');
+      const motionLabel = document.getElementById('motionStatusLabel');
+      const autoWireToggle = document.getElementById('settingAutoWire');
+      const autoWireLabel = document.getElementById('autoWireStatusLabel');
+      const rememberDraftToggle = document.getElementById('settingRememberDraft');
+      const draftLabel = document.getElementById('draftStatusLabel');
+      const clearDraftBtn = document.getElementById('clearDraftBtn');
+
+      function syncUiToggles() {
+        const p = window.DropHostTheme ? window.DropHostTheme.getUiPrefs() : { reducedMotion: false, autoWireDefault: true, rememberDraft: true };
+        if (reducedToggle) {
+          reducedToggle.checked = Boolean(p.reducedMotion);
+          motionLabel.textContent = p.reducedMotion ? 'Reduced' : 'Animations on';
+        }
+        if (autoWireToggle) {
+          autoWireToggle.checked = p.autoWireDefault !== false;
+          autoWireLabel.textContent = autoWireToggle.checked ? 'On by default' : 'Off by default';
+        }
+        if (rememberDraftToggle) {
+          rememberDraftToggle.checked = p.rememberDraft !== false;
+          draftLabel.textContent = rememberDraftToggle.checked ? 'On' : 'Off';
+        }
+        try {
+          if (clearDraftBtn) clearDraftBtn.disabled = !localStorage.getItem(DRAFT_KEY);
+        } catch (e) {}
+      }
+
+      if (reducedToggle) {
+        reducedToggle.addEventListener('change', () => {
+          if (window.DropHostTheme) window.DropHostTheme.setUiPrefs({ reducedMotion: reducedToggle.checked });
+          syncUiToggles();
+          showToast(reducedToggle.checked ? 'Reduced motion enabled' : 'Animations restored');
+        });
+      }
+      if (autoWireToggle) {
+        autoWireToggle.addEventListener('change', () => {
+          if (window.DropHostTheme) window.DropHostTheme.setUiPrefs({ autoWireDefault: autoWireToggle.checked });
+          syncUiToggles();
+          showToast('Default form capture updated');
+        });
+      }
+      if (rememberDraftToggle) {
+        rememberDraftToggle.addEventListener('change', () => {
+          if (window.DropHostTheme) window.DropHostTheme.setUiPrefs({ rememberDraft: rememberDraftToggle.checked });
+          if (!rememberDraftToggle.checked) {
+            try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+          }
+          syncUiToggles();
+          refreshStorageSummary();
+          showToast(rememberDraftToggle.checked ? 'Draft saving enabled' : 'Draft saving paused');
+        });
+      }
+      if (clearDraftBtn) {
+        clearDraftBtn.addEventListener('click', () => {
+          try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+          syncUiToggles();
+          refreshStorageSummary();
+          showToast('Saved HTML draft cleared');
+        });
+      }
+
+      // Alert Defaults
+      const stWebhook = document.getElementById('stWebhookInput');
+      const stTelegram = document.getElementById('stTelegramInput');
+      const stEmail = document.getElementById('stEmailInput');
+      const stAlertsForm = document.getElementById('settingsAlertsForm');
+      const stClearAlertsBtn = document.getElementById('stClearAlertsBtn');
+
+      function loadAlertDefaults() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+          if (stWebhook) stWebhook.value = saved.alertWebhook || '';
+          if (stTelegram) stTelegram.value = saved.alertTelegram || '';
+          if (stEmail) stEmail.value = saved.alertEmail || '';
+        } catch (e) {}
+      }
+
+      if (stAlertsForm) {
+        stAlertsForm.addEventListener('submit', e => {
+          e.preventDefault();
+          try {
+            localStorage.setItem(PREFS_KEY, JSON.stringify({
+              alertWebhook: (stWebhook.value || '').trim(),
+              alertTelegram: (stTelegram.value || '').trim(),
+              alertEmail: (stEmail.value || '').trim()
+            }));
+          } catch (err) {}
+          refreshStorageSummary();
+          showToast('Alert defaults saved');
+        });
+      }
+      if (stClearAlertsBtn) {
+        stClearAlertsBtn.addEventListener('click', () => {
+          stWebhook.value = '';
+          stTelegram.value = '';
+          stEmail.value = '';
+          try { localStorage.removeItem(PREFS_KEY); } catch (e) {}
+          refreshStorageSummary();
+          showToast('Alert defaults cleared');
+        });
+      }
+
+      // Browser Ownership Key
+      const stTokenInput = document.getElementById('stTokenInput');
+      const stRevealBtn = document.getElementById('stRevealTokenBtn');
+      const stCopyBtn = document.getElementById('stCopyTokenBtn');
+      const stApplyBtn = document.getElementById('stApplyTokenBtn');
+
+      function loadOwnerToken() {
+        try {
+          let tok = localStorage.getItem(TOKEN_KEY) || '';
+          if (!tok && window.crypto && crypto.randomUUID) {
+            tok = crypto.randomUUID();
+            localStorage.setItem(TOKEN_KEY, tok);
+          }
+          if (stTokenInput) stTokenInput.value = tok;
+        } catch (e) {}
+      }
+
+      if (stRevealBtn && stTokenInput) {
+        stRevealBtn.addEventListener('click', () => {
+          const hidden = stTokenInput.type === 'password';
+          stTokenInput.type = hidden ? 'text' : 'password';
+          stRevealBtn.textContent = hidden ? 'Hide' : 'Show';
+        });
+      }
+      if (stCopyBtn && stTokenInput) {
+        stCopyBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(stTokenInput.value).then(() => showToast('Ownership key copied'));
+          }
+        });
+      }
+      if (stApplyBtn && stTokenInput) {
+        stApplyBtn.addEventListener('click', () => {
+          const val = (stTokenInput.value || '').trim();
+          if (val.length < 8) {
+            showToast('Enter a valid key (at least 8 characters)');
+            return;
+          }
+          try { localStorage.setItem(TOKEN_KEY, val); } catch (e) {}
+          refreshStorageSummary();
+          showToast('Ownership key updated');
+        });
+      }
+
+      // Local Storage Inspector & Clear All Modal
+      const stStorageSummary = document.getElementById('stStorageSummary');
+      const stEraseAllBtn = document.getElementById('stEraseAllBtn');
+      const eraseModal = document.getElementById('settingsEraseModal');
+      const closeEraseBtn = document.getElementById('closeSettingsEraseBtn');
+      const cancelEraseBtn = document.getElementById('cancelSettingsEraseBtn');
+      const confirmEraseBtn = document.getElementById('confirmSettingsEraseBtn');
+
+      function refreshStorageSummary() {
+        try {
+          const keys = [TOKEN_KEY, PREFS_KEY, 'drophost_prefs_v3', 'theme', 'drophost_ui_prefs', DRAFT_KEY];
+          let bytes = 0;
+          let count = 0;
+          keys.forEach(k => {
+            const v = localStorage.getItem(k);
+            if (v !== null) {
+              count += 1;
+              bytes += new Blob([k + v]).size;
+            }
+          });
+          stStorageSummary.textContent = count
+            ? (bytes / 1024).toFixed(2) + ' KB stored across ' + count + ' local items.'
+            : '0 KB stored.';
+        } catch (e) {
+          stStorageSummary.textContent = 'Storage usage unavailable.';
+        }
+      }
+
+      function closeEraseModal() {
+        if (eraseModal) eraseModal.classList.add('hidden');
+      }
+      if (stEraseAllBtn && eraseModal) {
+        stEraseAllBtn.addEventListener('click', () => eraseModal.classList.remove('hidden'));
+      }
+      if (closeEraseBtn) closeEraseBtn.addEventListener('click', closeEraseModal);
+      if (cancelEraseBtn) cancelEraseBtn.addEventListener('click', closeEraseModal);
+      if (eraseModal) {
+        eraseModal.addEventListener('click', e => {
+          if (e.target === eraseModal) closeEraseModal();
+        });
+      }
+      if (confirmEraseBtn) {
+        confirmEraseBtn.addEventListener('click', () => {
+          try {
+            [TOKEN_KEY, PREFS_KEY, 'drophost_prefs_v3', 'theme', 'drophost_ui_prefs', DRAFT_KEY].forEach(k => localStorage.removeItem(k));
+          } catch (e) {}
+          if (window.DropHostTheme) {
+            window.DropHostTheme.setPreference('system');
+            window.DropHostTheme.setUiPrefs({ reducedMotion: false, autoWireDefault: true, rememberDraft: true });
+          }
+          loadAlertDefaults();
+          loadOwnerToken();
+          syncThemeButtons();
+          syncUiToggles();
+          refreshStorageSummary();
+          closeEraseModal();
+          showToast('Local data erased');
+        });
+      }
+
+      syncThemeButtons();
+      syncUiToggles();
+      loadAlertDefaults();
+      loadOwnerToken();
+      refreshStorageSummary();
+    })();
+  </script>
+</body>
+</html>
