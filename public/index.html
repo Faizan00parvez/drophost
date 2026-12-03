@@ -6,20 +6,20 @@
   <title>DropHost: Drop your site, deployed in seconds</title>
   <meta name="description" content="Free hosting with no sign-up. Drop an HTML file, website folder, or .zip and we deploy it in seconds with working forms." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <link rel="canonical" href="https://drophost.pages.dev/" />
+  <link rel="canonical" href="https://drophost.site/" />
   <meta property="og:title" content="DropHost: Drop your site, deployed in seconds" />
   <meta property="og:description" content="Free hosting with no sign-up. Upload an HTML file, website folder, or .zip and get a live link in seconds with working forms." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://drophost.pages.dev/" />
+  <meta property="og:url" content="https://drophost.site/" />
   <meta property="og:site_name" content="DropHost" />
-  <meta property="og:image" content="https://drophost.pages.dev/og-image.png" />
+  <meta property="og:image" content="https://drophost.site/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="DropHost: Drop your site, deployed in seconds with working forms" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="DropHost: Drop your site, deployed in seconds" />
   <meta name="twitter:description" content="Free hosting with no sign-up. Drop a file or site folder and go live in seconds with working forms." />
-  <meta name="twitter:image" content="https://drophost.pages.dev/og-image.png" />
+  <meta name="twitter:image" content="https://drophost.site/og-image.png" />
   <meta name="theme-color" content="#F5F2EA" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0D0D10" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -32,16 +32,16 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://drophost.pages.dev/#website",
+        "@id": "https://drophost.site/#website",
         "name": "DropHost",
-        "url": "https://drophost.pages.dev/",
+        "url": "https://drophost.site/",
         "description": "Free static hosting with no sign-up. Drop an HTML file, website folder, or .zip and go live in seconds with working forms."
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://drophost.pages.dev/#app",
+        "@id": "https://drophost.site/#app",
         "name": "DropHost",
-        "url": "https://drophost.pages.dev/",
+        "url": "https://drophost.site/",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Web",
         "description": "Drop an HTML file, static website folder, or .zip bundle and deploy live in seconds with a built-in Form Inbox, CSV export, passcode locks, and webhook alerts.",
@@ -54,7 +54,7 @@
       },
       {
         "@type": "FAQPage",
-        "@id": "https://drophost.pages.dev/#faq",
+        "@id": "https://drophost.site/#faq",
         "mainEntity": [
           {
             "@type": "Question",
@@ -333,7 +333,7 @@
               <div>
                 <label for="slugInput" class="field-label">Public URL</label>
                 <div class="url-input-group">
-                  <span class="url-prefix"><span class="live-host">drophost.pages.dev</span>/s/</span>
+                  <span class="url-prefix"><span class="live-host">drophost.site</span>/s/</span>
                   <input id="slugInput" type="text" value="quick-form" placeholder="my-page" />
                 </div>
               </div>
@@ -440,7 +440,7 @@
           <div class="demo-window">
             <div class="demo-bar">
               <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="demo-url-pill" id="demoUrlPill">drophost.pages.dev/s/quick-form</div>
+              <div class="demo-url-pill" id="demoUrlPill">drophost.site/s/quick-form</div>
               <span class="badge badge-live"><span class="badge-dot"></span> Live runtime</span>
             </div>
 
@@ -641,7 +641,7 @@
             </div>
             <button type="button" id="copyApiSnippetBtn" class="btn btn-secondary btn-sm">Copy cURL</button>
           </div>
-          <pre id="apiDeploySnippet" class="font-mono" style="margin:0;padding:12px 14px;border-radius:8px;background:#111110;color:#E6E4DD;font-size:12px;line-height:1.55;overflow-x:auto;">curl -X POST https://drophost.pages.dev/api/deploy \
+          <pre id="apiDeploySnippet" class="font-mono" style="margin:0;padding:12px 14px;border-radius:8px;background:#111110;color:#E6E4DD;font-size:12px;line-height:1.55;overflow-x:auto;">curl -X POST https://drophost.site/api/deploy \
   -H "Content-Type: application/json" \
   -H "X-Owner-Token: $DROPHOST_TOKEN" \
   -d '{"slug":"my-launch-site","title":"My Launch","files":[{"path":"index.html","content":"&lt;link rel=stylesheet href=styles.css&gt;&lt;form&gt;&lt;input name=email required&gt;&lt;button&gt;Join&lt;/button&gt;&lt;/form&gt;"},{"path":"styles.css","content":"body{font-family:sans-serif;padding:40px}"}]}'</pre>
@@ -1164,7 +1164,7 @@
       }
 
       const LIVE_ORIGIN = window.location.origin;
-      const LIVE_HOST = window.location.host || 'drophost.pages.dev';
+      const LIVE_HOST = window.location.host || 'drophost.site';
       function getHostedOrigin() {
         return state.config && state.config.hostedOrigin ? state.config.hostedOrigin : LIVE_ORIGIN;
       }
@@ -2288,7 +2288,7 @@ document.addEventListener('submit', async function(e){
       const copyApiBtn = document.getElementById('copyApiSnippetBtn');
       const apiSnippetEl = document.getElementById('apiDeploySnippet');
       if (apiSnippetEl) {
-        apiSnippetEl.textContent = apiSnippetEl.textContent.replace('https://drophost.pages.dev', LIVE_ORIGIN);
+        apiSnippetEl.textContent = apiSnippetEl.textContent.replace('https://drophost.site', LIVE_ORIGIN);
       }
       if (copyApiBtn && apiSnippetEl) {
         copyApiBtn.addEventListener('click', () => copyText(apiSnippetEl.textContent));

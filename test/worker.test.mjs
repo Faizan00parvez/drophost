@@ -208,7 +208,7 @@ test('Static assets, inline scripts, accessibility, OG metadata & worker sync in
   assert.equal(fs.existsSync(path.join(ROOT, 'public', 'site.webmanifest')), true, 'site.webmanifest must exist');
 
   const robotsTxt = fs.readFileSync(path.join(ROOT, 'public', 'robots.txt'), 'utf8');
-  assert.equal(robotsTxt.includes('Disallow: /s/') && robotsTxt.includes('Sitemap: https://drophost.pages.dev/sitemap.xml'), true, 'robots.txt must protect /s/ crawl budget and declare sitemap.xml');
+  assert.equal(robotsTxt.includes('Disallow: /s/') && robotsTxt.includes('Sitemap: https://drophost.site/sitemap.xml'), true, 'robots.txt must protect /s/ crawl budget and declare sitemap.xml');
 
   const refundHtml = fs.readFileSync(path.join(ROOT, 'public', 'refund.html'), 'utf8');
   assert.equal(/7-day no-questions-asked|Dodo Payments|Pro Monthly/i.test(refundHtml), false, 'refund.html must not contain stale paid/Dodo text');
@@ -223,7 +223,7 @@ test('Static assets, inline scripts, accessibility, OG metadata & worker sync in
 
   const sitemapXml = fs.readFileSync(path.join(ROOT, 'public', 'sitemap.xml'), 'utf8');
   assert.equal(sitemapXml.includes('/refund'), false, 'sitemap.xml should not list retired /refund page');
-  assert.equal(sitemapXml.includes('https://drophost.pages.dev/templates'), true, 'sitemap.xml must include /templates');
+  assert.equal(sitemapXml.includes('https://drophost.site/templates'), true, 'sitemap.xml must include /templates');
 
   for (const rel of ['public/index.html', 'public/terms.html', 'public/refund.html', 'README.md']) {
     const doc = fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -301,6 +301,18 @@ test('Health check and clean static HTML routes', async () => {
     assert.equal(html.includes('data-theme-toggle'), true, `${route} should include dark mode toggle`);
     assert.equal(html.includes('/theme.js'), true, `${route} should load /theme.js`);
   }
+});
+
+test('Canonical domain: drophost.pages.dev requests 308 to drophost.site', async () => {
+  const env = makeEnv({ APP_URL: 'https://drophost.site' });
+  const apiRes = await worker.fetch(new Request('https://drophost.pages.dev/api/health'), env, makeCtx());
+  assert.equal(apiRes.status, 308);
+  assert.equal(apiRes.headers.get('Location'), 'https://drophost.site/api/health');
+  const pageRes = await worker.fetch(new Request('https://drophost.pages.dev/s/quick-form?x=1'), env, makeCtx());
+  assert.equal(pageRes.status, 308);
+  assert.equal(pageRes.headers.get('Location'), 'https://drophost.site/s/quick-form?x=1');
+  const siteRes = await worker.fetch(new Request('https://drophost.site/api/health'), env, makeCtx());
+  assert.equal(siteRes.status, 200);
 });
 
 test('Retired billing & license endpoints return 410 Gone', async () => {

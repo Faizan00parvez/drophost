@@ -2,7 +2,7 @@
 
 **Drop a page. Live in seconds, with working forms.**
 
-Live site: [drophost.pages.dev](https://drophost.pages.dev)
+Live site: [drophost.site](https://drophost.site)
 
 DropHost is a zero-account static site host with a built-in Form Inbox and class attendance sheets, running on Cloudflare Workers, Cloudflare Pages, and D1. Drop a single HTML file, a website folder, or a `.zip` bundle (including builds from Cursor, Claude, or Lovable), and get an instant live URL where every `<form>` routes directly to your browser inbox.
 
@@ -118,7 +118,7 @@ Cloudflare D1 (schema.sql + migrations/)
 ## Author & Links
 
 - Built by **Faizan Parvez** ([X @faizanxbuilds](https://x.com/faizanxbuilds))
-- Live app: [drophost.pages.dev](https://drophost.pages.dev)
+- Live app: [drophost.site](https://drophost.site)
 - Support: [Buy me a coffee](https://buymeacoffee.com/faizanxbuilds)
 
 ## License

@@ -1488,6 +1488,15 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+    // Canonical domain: drophost.site is the production host. Requests that
+    // still arrive on drophost.pages.dev move there permanently. 308 keeps
+    // the method (and body) for API calls. This only fires when APP_URL names
+    // a different host, so local dev and tests that use APP_URL
+    // https://drophost.pages.dev keep working unchanged.
+    const canonicalHost = env.APP_URL ? new URL(env.APP_URL).hostname.toLowerCase() : '';
+    if (canonicalHost && url.hostname.toLowerCase() === 'drophost.pages.dev' && canonicalHost !== 'drophost.pages.dev') {
+      return Response.redirect(`https://${canonicalHost}${url.pathname}${url.search}`, 308);
+    }
     const clientIp = request.headers.get('CF-Connecting-IP') || 'unknown';
     const ipHash = await sha256Hex(clientIp);
     const appOrigin = resolveAppOrigin(env, url.origin);

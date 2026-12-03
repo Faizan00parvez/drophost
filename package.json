@@ -2,7 +2,7 @@
   "name": "drophost-cloudflare",
   "version": "1.1.0",
   "description": "Zero-account static hosting with a built-in Form Inbox and class attendance sheets on Cloudflare Workers, Pages, and D1.",
-  "homepage": "https://drophost.pages.dev",
+  "homepage": "https://drophost.site",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Faizan00parvez/drophost.git"
