@@ -311,6 +311,9 @@ test('Canonical domain: drophost.pages.dev requests 308 to drophost.site', async
   const pageRes = await worker.fetch(new Request('https://drophost.pages.dev/s/quick-form?x=1'), env, makeCtx());
   assert.equal(pageRes.status, 308);
   assert.equal(pageRes.headers.get('Location'), 'https://drophost.site/s/quick-form?x=1');
+  const wwwRes = await worker.fetch(new Request('https://www.drophost.site/'), env, makeCtx());
+  assert.equal(wwwRes.status, 308);
+  assert.equal(wwwRes.headers.get('Location'), 'https://drophost.site/');
   const siteRes = await worker.fetch(new Request('https://drophost.site/api/health'), env, makeCtx());
   assert.equal(siteRes.status, 200);
 });

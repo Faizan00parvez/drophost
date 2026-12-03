@@ -1489,12 +1489,12 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     // Canonical domain: drophost.site is the production host. Requests that
-    // still arrive on drophost.pages.dev move there permanently. 308 keeps
+    // still arrive on drophost.pages.dev (or on www.drophost.site) move there permanently. 308 keeps
     // the method (and body) for API calls. This only fires when APP_URL names
     // a different host, so local dev and tests that use APP_URL
     // https://drophost.pages.dev keep working unchanged.
     const canonicalHost = env.APP_URL ? new URL(env.APP_URL).hostname.toLowerCase() : '';
-    if (canonicalHost && url.hostname.toLowerCase() === 'drophost.pages.dev' && canonicalHost !== 'drophost.pages.dev') {
+    if (canonicalHost && canonicalHost !== 'drophost.pages.dev' && (url.hostname.toLowerCase() === 'drophost.pages.dev' || url.hostname.toLowerCase() === `www.${canonicalHost}`)) {
       return Response.redirect(`https://${canonicalHost}${url.pathname}${url.search}`, 308);
     }
     const clientIp = request.headers.get('CF-Connecting-IP') || 'unknown';
