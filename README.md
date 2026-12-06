@@ -1,20 +1,29 @@
 # DropHost
 
-**Drop a page. Live in seconds, with working forms.**
+**Turn an HTML file, static build folder, or ZIP into a live website without creating an account.**
 
-Live site: [drophost.site](https://drophost.site)
+Unlike a file preview, the published URL works on another device. DropHost also handles form submissions, so a waitlist or feedback page doesn't need its own backend.
 
-DropHost is a zero-account static site host with a built-in Form Inbox and class attendance sheets, running on Cloudflare Workers, Cloudflare Pages, and D1. Drop a single HTML file, a website folder, or a `.zip` bundle (including builds from Cursor, Claude, or Lovable), and get an instant live URL where every `<form>` routes directly to your browser inbox.
+[Try DropHost](https://drophost.site/) · [Watch the walkthrough](https://drophost.site/demo) · [Try class attendance](https://drophost.site/attendance) · [Browse templates](https://drophost.site/templates)
+
+[![DropHost walkthrough cover. Opens the product demo.](public/demo-poster.jpg)](https://drophost.site/demo)
+
+## Try it in a minute
+
+1. Drop an HTML file or a static build folder into [DropHost](https://drophost.site/).
+2. Publish and open the share link on another device.
+3. For a form demo, publish a [template](https://drophost.site/templates), submit a sample response, and open **Form Inbox** to see it.
+
+DropHost serves static files. If your project uses a framework, upload the output of its static build, not the source folder or a server runtime.
 
 ## What it includes
 
-- **Zero-account publishing:** Ownership uses a locally generated `X-Owner-Token` (no email signup, no credit card, no forced 7-day expiry).
-- **Single-file, folder, and `.zip` deploys:** Unpacks `.zip` archives locally in your browser before uploading up to `150` files (`10 MB` per file, `25 MB` total per deploy).
-- **Automatic Form Inbox:** Every `<form>` inside uploaded HTML submits to `/api/f/:slug`, saves to D1, and appears in your Form Inbox with spreadsheet-safe CSV export.
-- **Instant alerts:** Per-site Discord/Slack webhooks, Telegram bot notifications, and Resend/email alerts with retries.
-- **Class Attendance sheets:** Dedicated `/attendance` builder for teachers and labs with customizable fields, open/close toggle, HMAC-signed device check-in locks (`HttpOnly` cookie + `localStorage` + bfcache guard), and 1-click CSV export.
-- **Starter Templates & cURL/Agent API:** Ready-to-edit waitlist, quick contact, RSVP, booking, and feedback pages at `/templates`, plus terminal deploys via `POST /api/deploy`.
-- **Passcode locks & Settings:** Protect pages with PBKDF2-hashed passcodes (`HttpOnly` scoped unlock cookies), customize defaults and theme in `/settings`, and inspect or wipe local data in `/privacy`.
+- **Publish without signup.** Upload HTML, a folder, or a ZIP. ZIPs are unpacked in the browser before the files are uploaded.
+- **Collect form replies.** DropHost-hosted forms can send entries to Form Inbox. Export replies as CSV or configure notifications.
+- **Take class attendance.** Share one check-in link, close it when class ends, and export the results as CSV.
+- **Manage what you publish.** Edit or remove sites from the dashboard, protect them with a passcode, and export an ownership key to use on another device.
+
+Built with Cloudflare Pages, Workers, and D1. For implementation details, see [Architecture & security](#architecture--security) and [Key endpoints](#key-endpoints).
 
 ## Free Limits
 
@@ -24,13 +33,18 @@ DropHost is a zero-account static site host with a built-in Form Inbox and class
 
 ## Run it locally
 
-Requirements: Node.js 22+ and npm.
+Use Node.js 22 or later and npm. You don't need a Cloudflare login to run the local workflow.
 
 ```bash
-npm install
-npm test      # runs the Node worker & static page audit suite
-npm run dev   # syncs src/index.js -> public/_worker.js and starts wrangler pages dev
+git clone https://github.com/Faizan00parvez/drophost.git
+cd drophost
+npm ci
+npm test
+npx wrangler d1 execute drophost-db --local --file=./schema.sql
+npm run dev -- --port 8788 --binding APP_URL=http://localhost:8788
 ```
+
+Open [http://localhost:8788](http://localhost:8788). The test suite uses an in-memory database. The Wrangler command above initializes a separate local D1 database for the browser demo.
 
 ## Deploy to Cloudflare
 
@@ -41,7 +55,7 @@ npx wrangler login
 npx wrangler d1 create drophost-db
 ```
 
-2. Put the `database_id` from `wrangler d1 create` into `wrangler.toml` and `wrangler.worker.toml`, then initialize the schema:
+2. Put the `database_id` from `wrangler d1 create` into `wrangler.toml` and `wrangler.worker.toml`, then initialize the schema. This command writes to the **remote** D1 database in your Cloudflare account:
 
 ```bash
 npm run db:init
@@ -93,7 +107,7 @@ Cloudflare D1 (schema.sql + migrations/)
 
 - **Strict asset & HTML isolation:** Hosted `/s/:slug` pages receive a dedicated Content-Security-Policy, `X-Content-Type-Options: nosniff`, sanitized `<base href>` rewriting, and safe ZIP path normalization.
 - **CSV & webhook safety:** CSV exports neutralize spreadsheet formula prefixes (`=`, `+`, `-`, `@`) and include UTF-8 BOM; alert payloads escape markdown/mention syntax.
-- **Attendance device lock:** Attendance check-ins set an HMAC-SHA256 signed `HttpOnly` cookie (`dh_att_<slug>`) paired with `localStorage` and a `pageshow` guard so page reloads show the recorded receipt while multiple students on shared school Wi-Fi can still submit from separate devices.
+- **Attendance device lock:** Attendance check-ins use a signed browser cookie and local browser state to prevent duplicate submissions on that device.
 
 ## Key Endpoints
 
@@ -112,8 +126,8 @@ Cloudflare D1 (schema.sql + migrations/)
 ## Known Limitations
 
 - **Browser-scoped ownership:** Clearing browser storage without exporting your ownership key in `/settings` removes access to manage previously deployed sites from that browser.
-- **Device lock scope:** Attendance duplicate-check protection is browser-cookie and `localStorage` scoped per device so shared classroom Wi-Fi IPs are not blocked; clearing site data resets that browser's lock.
-- **Deployment quotas:** Free deployments are capped at `25` active sites, `150` files per site (`10 MB` max per file, `25 MB` total), and `1,000` monthly form submissions per owner token.
+- **Device lock scope:** Attendance duplicate-check protection is scoped to the browser. Separate devices on the same Wi-Fi can check in.
+- **Deployment quotas:** See [Free limits](#free-limits).
 
 ## Author & Links
 
