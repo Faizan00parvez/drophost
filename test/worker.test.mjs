@@ -170,6 +170,7 @@ test('Static assets, inline scripts, accessibility, OG metadata & worker sync in
     'public/use-cases/ai-landing-page-hosting.html',
     'public/use-cases/waitlist-form-hosting.html',
     'public/use-cases/freelance-portfolio-hosting.html',
+    'public/use-cases/free-zip-site-hosting.html',
   ];
 
   for (const rel of htmlPagesToAudit) {
@@ -206,9 +207,12 @@ test('Static assets, inline scripts, accessibility, OG metadata & worker sync in
   assert.equal(fs.existsSync(path.join(ROOT, 'public', 'favicon-192.png')), true, 'favicon-192.png must exist');
   assert.equal(fs.existsSync(path.join(ROOT, 'public', 'apple-touch-icon.png')), true, 'apple-touch-icon.png must exist');
   assert.equal(fs.existsSync(path.join(ROOT, 'public', 'site.webmanifest')), true, 'site.webmanifest must exist');
+  assert.equal(fs.existsSync(path.join(ROOT, 'public', 'llms.txt')), true, 'llms.txt must exist');
+  assert.equal(fs.existsSync(path.join(ROOT, 'public', 'llms-full.txt')), true, 'llms-full.txt must exist');
 
   const robotsTxt = fs.readFileSync(path.join(ROOT, 'public', 'robots.txt'), 'utf8');
   assert.equal(robotsTxt.includes('Disallow: /s/') && robotsTxt.includes('Sitemap: https://drophost.site/sitemap.xml'), true, 'robots.txt must protect /s/ crawl budget and declare sitemap.xml');
+  assert.equal(robotsTxt.includes('OAI-SearchBot') && robotsTxt.includes('ClaudeBot') && robotsTxt.includes('PerplexityBot'), true, 'robots.txt must welcome AI search crawlers');
 
   const refundHtml = fs.readFileSync(path.join(ROOT, 'public', 'refund.html'), 'utf8');
   assert.equal(/7-day no-questions-asked|Dodo Payments|Pro Monthly/i.test(refundHtml), false, 'refund.html must not contain stale paid/Dodo text');
@@ -224,6 +228,7 @@ test('Static assets, inline scripts, accessibility, OG metadata & worker sync in
   const sitemapXml = fs.readFileSync(path.join(ROOT, 'public', 'sitemap.xml'), 'utf8');
   assert.equal(sitemapXml.includes('/refund'), false, 'sitemap.xml should not list retired /refund page');
   assert.equal(sitemapXml.includes('https://drophost.site/templates'), true, 'sitemap.xml must include /templates');
+  assert.equal(sitemapXml.includes('https://drophost.site/use-cases/free-zip-site-hosting'), true, 'sitemap.xml must include /use-cases/free-zip-site-hosting');
 
   for (const rel of ['public/index.html', 'public/terms.html', 'public/refund.html', 'README.md']) {
     const doc = fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -236,6 +241,9 @@ test('Static assets, inline scripts, accessibility, OG metadata & worker sync in
     'public/templates-data.js',
     'public/theme.js',
     'public/styles.css',
+    'public/llms.txt',
+    'public/llms-full.txt',
+    'public/robots.txt',
     'src/index.js',
     'README.md',
   ];
@@ -243,6 +251,39 @@ test('Static assets, inline scripts, accessibility, OG metadata & worker sync in
     const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     assert.equal(/[\u2014]|&mdash;/i.test(content), false, `${rel} must not contain em dashes`);
   }
+});
+
+test('Public launch pages and ownerless reads bypass database initialization', async () => {
+  const databaseCalls = [];
+  const env = makeEnv({
+    DB: {
+      prepare(sql) {
+        databaseCalls.push(sql);
+        throw new Error('D1 is unavailable');
+      },
+    },
+  });
+  for (const route of ['/', '/templates', '/attendance', '/demo', '/api/session', '/api/dashboard']) {
+    const response = await worker.fetch(new Request('https://drophost.pages.dev' + route), env, makeCtx());
+    assert.equal(response.status, 200, route);
+  }
+  assert.deepEqual(databaseCalls, []);
+});
+
+test('Concurrent requests respect the rate limit and an expired window resets it', async () => {
+  const env = makeEnv();
+  const submit = () => worker.fetch(new Request('https://drophost.pages.dev/api/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1' },
+    body: '{}',
+  }), env, makeCtx());
+
+  const responses = await Promise.all(Array.from({ length: 8 }, submit));
+  assert.equal(responses.filter(response => response.status === 400).length, 5);
+  assert.equal(responses.filter(response => response.status === 429).length, 3);
+  env.DB.db.prepare('UPDATE rate_limits SET window_start = 0').run();
+  assert.equal((await submit()).status, 400);
+  assert.equal(Number(env.DB.db.prepare('SELECT count FROM rate_limits').get().count), 1);
 });
 
 test('Health check and clean static HTML routes', async () => {
@@ -263,7 +304,16 @@ test('Health check and clean static HTML routes', async () => {
   const tplRes = await worker.fetch(new Request('https://drophost.pages.dev/templates-data.js'), env, makeCtx());
   assert.equal(tplRes.status, 200);
 
-  // Canonical 301 deduplication from .html extension to clean route
+  // GEO / AI-readable endpoints
+  for (const llmsPath of ['/llms.txt', '/llms-full.txt']) {
+    const llmsRes = await worker.fetch(new Request(`https://drophost.pages.dev${llmsPath}`), env, makeCtx());
+    assert.equal(llmsRes.status, 200, `${llmsPath} should return 200`);
+    assert.equal(llmsRes.headers.get('Content-Type'), 'text/plain; charset=utf-8', `${llmsPath} must return plain text UTF-8`);
+    const body = await llmsRes.text();
+    assert.ok(body.includes('DropHost') && body.includes('https://drophost.site'), `${llmsPath} must document DropHost`);
+  }
+
+  // Canonical 301 deduplication from .html extension and trailing slashes to clean route
   const canonIdxRes = await worker.fetch(new Request('https://drophost.pages.dev/index.html'), env, makeCtx());
   assert.equal(canonIdxRes.status, 301);
   assert.equal(canonIdxRes.headers.get('Location'), 'https://drophost.pages.dev/');
@@ -271,6 +321,10 @@ test('Health check and clean static HTML routes', async () => {
   const canonTplRes = await worker.fetch(new Request('https://drophost.pages.dev/templates.html?foo=1'), env, makeCtx());
   assert.equal(canonTplRes.status, 301);
   assert.equal(canonTplRes.headers.get('Location'), 'https://drophost.pages.dev/templates?foo=1');
+
+  const trailingSlashRes = await worker.fetch(new Request('https://drophost.pages.dev/about/?utm=1'), env, makeCtx());
+  assert.equal(trailingSlashRes.status, 301);
+  assert.equal(trailingSlashRes.headers.get('Location'), 'https://drophost.pages.dev/about?utm=1');
 
   const gscRes = await worker.fetch(new Request('https://drophost.pages.dev/google7d349bacecc7c138.html'), env, makeCtx());
   assert.equal(gscRes.status, 200);
@@ -292,15 +346,26 @@ test('Health check and clean static HTML routes', async () => {
     '/use-cases/ai-landing-page-hosting',
     '/use-cases/waitlist-form-hosting',
     '/use-cases/freelance-portfolio-hosting',
+    '/use-cases/free-zip-site-hosting',
   ]) {
     const pageRes = await worker.fetch(new Request(`https://drophost.pages.dev${route}`), env, makeCtx());
     assert.equal(pageRes.status, 200, `${route} should return 200`);
     assert.equal(pageRes.headers.get('X-Frame-Options'), 'DENY');
+    if (route === '/settings' || route === '/refund') {
+      assert.equal(pageRes.headers.get('X-Robots-Tag'), 'noindex, follow', `${route} must emit X-Robots-Tag noindex`);
+    }
     const html = await pageRes.text();
     assert.equal(html.includes('/favicon.svg'), true, `${route} should link /favicon.svg`);
     assert.equal(html.includes('data-theme-toggle'), true, `${route} should include dark mode toggle`);
     assert.equal(html.includes('/theme.js'), true, `${route} should load /theme.js`);
   }
+
+  // Missing routes return real HTTP 404 status with custom 404.html and noindex
+  const notFoundRes = await worker.fetch(new Request('https://drophost.pages.dev/nonexistent-seo-check'), env, makeCtx());
+  assert.equal(notFoundRes.status, 404);
+  assert.equal(notFoundRes.headers.get('X-Robots-Tag'), 'noindex, follow');
+  const notFoundBody = await notFoundRes.text();
+  assert.ok(notFoundBody.includes('404') || notFoundBody.toLowerCase().includes('not found'), 'Real 404 response should render 404.html');
 });
 
 test('Canonical domain: drophost.pages.dev requests 308 to drophost.site', async () => {

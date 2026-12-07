@@ -20,6 +20,7 @@
   <meta name="twitter:title" content="Waitlist Form Hosting for Indie Founders | DropHost" />
   <meta name="twitter:description" content="Share a waitlist link and capture signups without configuring a database." />
   <meta name="twitter:image" content="https://drophost.site/og-image.png" />
+  <meta name="twitter:image:alt" content="Waitlist Form Hosting on DropHost" />
   <meta name="theme-color" content="#F5F2EA" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0D0D10" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -36,6 +37,7 @@
         "description": "Launch a waitlist landing page with a working signup form and CSV lead export in seconds.",
         "url": "https://drophost.site/use-cases/waitlist-form-hosting",
         "image": "https://drophost.site/og-image.png",
+        "author": { "@type": "Organization", "name": "DropHost", "url": "https://drophost.site/" },
         "publisher": { "@type": "Organization", "name": "DropHost", "url": "https://drophost.site/" }
       },
       {
@@ -43,6 +45,35 @@
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "DropHost", "item": "https://drophost.site/" },
           { "@type": "ListItem", "position": 2, "name": "Waitlist Form Hosting", "item": "https://drophost.site/use-cases/waitlist-form-hosting" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many waitlist signups can I collect for free on DropHost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every free browser gets up to 1,000 form submissions per month across up to 25 active live sites, with full CSV export at no cost."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I receive instant alerts when someone joins my waitlist?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Add a Discord or Slack webhook URL when publishing (or edit your site settings later) to get real-time notifications on every signup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does DropHost protect waitlist forms from bots?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DropHost automatically drops spam hitting the hidden _gotcha honeypot field and enforces per-IP rate limits without forcing human visitors through captchas."
+            }
+          }
         ]
       }
     ]
@@ -58,7 +89,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
   <script src="/theme.js" defer></script>
 </head>
@@ -124,14 +155,50 @@
 
   <main id="mainContent" class="prose-container prose" style="flex:1;">
     <h1>Waitlist form hosting without setting up a backend</h1>
-    <p>When you want to test an idea or collect early signups, you can publish a clean signup page right away without setting up a database, API endpoint, or email server first.</p>
+    <p>When you want to validate an idea, test positioning, or collect early beta signups, setting up a database, API endpoint, or mailer slows you down. DropHost hosts your waitlist landing page on Cloudflare Workers and stores every signup directly in a built-in Form Inbox with instant webhook alerts.</p>
 
-    <h2>Built for quick signups</h2>
+    <h2>How do I collect signups before launch?</h2>
+    <p>Open the <a href="/?template=waitlist">waitlist template</a> (or paste your own HTML/folder), customize the headline and value proposition, choose a link slug, and click Publish. Send one test signup yourself, then return to your <a href="/?tab=inbox">Form Inbox</a> to verify submissions and click <strong>Export CSV</strong> whenever you want a spreadsheet-safe download.</p>
+
+    <h2>What the waitlist form setup includes</h2>
     <ul>
-      <li>Start with our Simple Signup &amp; Waitlist template or paste your own HTML with no account needed.</li>
-      <li>Every signup is saved to our server and visible in your Form Inbox.</li>
-      <li>Export your list as a spreadsheet-safe CSV anytime.</li>
+      <li><strong>Up to 1,000 free signups per month:</strong> Stored server-side in Cloudflare D1 across up to 25 active live sites with zero account or credit card required.</li>
+      <li><strong>Instant Discord &amp; Slack notifications:</strong> Paste a Discord or Slack webhook URL when deploying (or update it anytime under <a href="/?tab=sites">My Sites</a>) so every new signup pings your channel immediately.</li>
+      <li><strong>Invisible bot filtering:</strong> Hidden <code>_gotcha</code> honeypot fields and per-IP rate limiting drop automated spam without forcing real visitors through annoying captchas.</li>
+      <li><strong>Private beta gating (optional):</strong> Protect an invite-only waitlist preview behind a salted PBKDF2-SHA256 passcode before opening it publicly.</li>
+      <li><strong>Clean CSV export:</strong> Download formula-escaped CSV lists sorted newest-first without pagination caps.</li>
     </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list" style="margin-top:14px;">
+      <details class="faq-item" open>
+        <summary>
+          <span>How many waitlist signups can I collect for free on DropHost?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p>Every free browser gets up to 1,000 form submissions per month across up to 25 active live sites, with full CSV export at no cost.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span>Can I receive instant alerts when someone joins my waitlist?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p>Yes. Add a Discord or Slack webhook URL when publishing (or edit your site settings later) to get real-time notifications on every signup.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span>How does DropHost protect waitlist forms from bots?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p>DropHost automatically drops spam hitting the hidden <code>_gotcha</code> honeypot field and enforces per-IP rate limits without forcing human visitors through captchas.</p>
+        </div>
+      </details>
+    </div>
 
     <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;">
       <a href="/?template=waitlist" class="btn btn-primary">Use Signup Template</a>
@@ -176,6 +243,7 @@
         <div>
           <p class="footer-col-title">Use Cases</p>
           <ul class="footer-col-list">
+            <li><a href="/use-cases/free-zip-site-hosting">Static ZIP Hosting</a></li>
             <li><a href="/use-cases/ai-landing-page-hosting">AI Landing Pages</a></li>
             <li><a href="/use-cases/waitlist-form-hosting">Waitlist Forms</a></li>
             <li><a href="/use-cases/freelance-portfolio-hosting">Work Request Pages</a></li>

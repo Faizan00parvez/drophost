@@ -55,7 +55,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
   <script src="/theme.js" defer></script>
 </head>
@@ -127,7 +127,7 @@
     </header>
 
     <section class="tldr-card" aria-labelledby="inShortTitle">
-      <h2 id="inShortTitle" style="font-size:16px;font-weight:700;color:var(--ink);">What we collect, in short</h2>
+      <h2 id="inShortTitle" style="font-size:16px;font-weight:700;color:#0F0F0E;">What we collect, in short</h2>
       <ul class="tldr-list">
         <li><strong>No user accounts or passwords:</strong> DropHost generates a random ownership key in your browser and stores only its SHA-256 hash on our server.</li>
         <li><strong>In-browser .zip unpacking:</strong> Dropped <code class="inline-code">.zip</code> archives are extracted locally in your browser before deployment, while hidden files like <code class="inline-code">.env</code> are stripped automatically.</li>
@@ -176,7 +176,7 @@
             <li><code class="inline-code">drophost_owner_token</code>: Random key linking this browser to your hosted sites and Form Inbox.</li>
             <li><code class="inline-code">drophost_prefs_v4</code>: Your optional Discord/Slack webhook, Telegram chat ID, and alert email defaults.</li>
             <li><code class="inline-code">theme</code> &amp; <code class="inline-code">drophost_ui_prefs</code>: Theme choice (System, Light, or Dark), reduced-motion preference, and editor defaults.</li>
-            <li><code class="inline-code">drophost_draft_html</code>: Optional unsent HTML draft backup (can be switched off in <a href="/settings" style="color:var(--signal);font-weight:600;">Settings</a>).</li>
+            <li><code class="inline-code">drophost_draft_html</code>: Optional unsent HTML draft backup (can be switched off in <a href="/settings" style="color:var(--signal-ink);font-weight:600;">Settings</a>).</li>
           </ul>
 
           <div class="storage-box">
@@ -224,10 +224,10 @@
         </div>
         <div class="jk-body">
           <p style="margin:0;">
-            Published pages stay live with no forced 7-day expiration until you delete them or they are removed for violating our <a href="/terms" style="color:var(--signal);font-weight:600;">Terms of Service</a>.
+            Published pages stay live with no forced 7-day expiration until you delete them or they are removed for violating our <a href="/terms" style="color:var(--signal-ink);font-weight:600;">Terms of Service</a>.
           </p>
           <p style="margin:0;">
-            Deleting a site from <a href="/?tab=sites" style="color:var(--signal);font-weight:600;">My Sites</a> permanently deletes the hosted HTML, multi-file bundle assets, and all Form Inbox submissions for that slug immediately.
+            Deleting a site from <a href="/?tab=sites" style="color:var(--signal-ink);font-weight:600;">My Sites</a> permanently deletes the hosted HTML, multi-file bundle assets, and all Form Inbox submissions for that slug immediately.
           </p>
         </div>
       </section>
@@ -238,10 +238,10 @@
         </div>
         <div class="jk-body">
           <p style="margin:0;">
-            DropHost is 100% free with no account walls. If it helps you ship faster, you can <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" style="color:var(--signal);font-weight:600;">buy me a coffee</a>.
+            DropHost is 100% free with no account walls. If it helps you ship faster, you can <a href="https://buymeacoffee.com/faizanxbuilds" target="_blank" rel="noopener noreferrer" style="color:var(--signal-ink);font-weight:600;">buy me a coffee</a>.
           </p>
           <p style="margin:0;">
-            Need data removed or have a privacy question? Reach out anytime via the <a href="/contact" style="color:var(--signal);font-weight:600;">Contact page</a> or report suspicious pages via <a href="/report-abuse" style="color:var(--signal);font-weight:600;">Report Abuse</a>.
+            Need data removed or have a privacy question? Reach out anytime via the <a href="/contact" style="color:var(--signal-ink);font-weight:600;">Contact page</a> or report suspicious pages via <a href="/report-abuse" style="color:var(--signal-ink);font-weight:600;">Report Abuse</a>.
           </p>
         </div>
       </section>
@@ -301,6 +301,7 @@
         <div>
           <p class="footer-col-title">Use Cases</p>
           <ul class="footer-col-list">
+            <li><a href="/use-cases/free-zip-site-hosting">Static ZIP Hosting</a></li>
             <li><a href="/use-cases/ai-landing-page-hosting">AI Landing Pages</a></li>
             <li><a href="/use-cases/waitlist-form-hosting">Waitlist Forms</a></li>
             <li><a href="/use-cases/freelance-portfolio-hosting">Work Request Pages</a></li>

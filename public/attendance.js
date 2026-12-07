@@ -123,6 +123,12 @@ el('setup').onsubmit = async event => {
   el('publish').disabled = true;
   let published;
   try {
+    let savedToken = localStorage.getItem('drophost_owner_token');
+    if (!savedToken) {
+      savedToken = token || crypto.randomUUID();
+      localStorage.setItem('drophost_owner_token', savedToken);
+    }
+    token = savedToken;
     const doc = document.implementation.createHTMLDocument(attendance.className);
     doc.documentElement.lang = 'en';
     const viewport = doc.createElement('meta');
@@ -183,9 +189,10 @@ el('csv').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 try {
-  token = localStorage.getItem('drophost_owner_token') || crypto.randomUUID();
-  localStorage.setItem('drophost_owner_token', token);
-  loadSheets().catch(() => { el('empty').textContent = 'Could not load your sheets. Reload to retry.'; });
+  token = localStorage.getItem('drophost_owner_token');
+  if (token) {
+    loadSheets().catch(() => { el('empty').textContent = 'Could not load your sheets. Reload to retry.'; });
+  }
 } catch {
   el('publish').disabled = true;
   el('empty').textContent = 'Enable browser storage to create and manage your attendance sheets.';

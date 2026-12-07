@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Working Form for Your AI-Made HTML Page | DropHost</title>
+  <title>How to Publish an AI-Generated HTML Page | DropHost</title>
   <meta name="description" content="Built a landing page with ChatGPT, Claude, or Cursor? Drop the file or folder into DropHost to get a live URL and a working form inbox in seconds." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://drophost.site/use-cases/ai-landing-page-hosting" />
-  <meta property="og:title" content="A Working Form for Your AI-Made HTML Page | DropHost" />
+  <meta property="og:title" content="How to Publish an AI-Generated HTML Page | DropHost" />
   <meta property="og:description" content="Upload your AI-generated page or folder and collect form replies in seconds with zero setup." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://drophost.site/use-cases/ai-landing-page-hosting" />
@@ -17,9 +17,10 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Host AI-Generated HTML Pages with Working Forms on DropHost" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="A Working Form for Your AI-Made HTML Page | DropHost" />
+  <meta name="twitter:title" content="How to Publish an AI-Generated HTML Page | DropHost" />
   <meta name="twitter:description" content="Upload your generated page and collect replies in your built-in Form Inbox." />
   <meta name="twitter:image" content="https://drophost.site/og-image.png" />
+  <meta name="twitter:image:alt" content="Publish AI-Generated HTML Landing Pages on DropHost" />
   <meta name="theme-color" content="#F5F2EA" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0D0D10" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -32,10 +33,11 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "A Working Form for Your AI-Made HTML Page",
+        "headline": "How to Publish an AI-Generated HTML Page",
         "description": "Built a landing page with ChatGPT, Claude, or Cursor? Drop the file or folder into DropHost to get a live URL and a working form inbox in seconds.",
         "url": "https://drophost.site/use-cases/ai-landing-page-hosting",
         "image": "https://drophost.site/og-image.png",
+        "author": { "@type": "Organization", "name": "DropHost", "url": "https://drophost.site/" },
         "publisher": { "@type": "Organization", "name": "DropHost", "url": "https://drophost.site/" }
       },
       {
@@ -43,6 +45,60 @@
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "DropHost", "item": "https://drophost.site/" },
           { "@type": "ListItem", "position": 2, "name": "AI Landing Page Hosting", "item": "https://drophost.site/use-cases/ai-landing-page-hosting" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to publish an AI-generated HTML page online",
+        "description": "Turn an HTML export or Vite build from ChatGPT, Claude, Cursor, or Lovable into a live HTTPS link with working form capture.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Export or save your HTML files",
+            "text": "Save single-file outputs from Claude Artifacts or ChatGPT as index.html. For multi-file Vite, Astro, or React apps, run npm run build and grab the dist folder."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Upload to DropHost and name your link",
+            "text": "Paste your HTML, drag the folder, or drop a .zip archive into the DropHost publisher. Choose a URL slug and keep Auto-wire Forms turned on."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Verify live rendering and test form inbox capture",
+            "text": "Open the published https://drophost.site/s/your-slug link on mobile, submit a test form entry, and confirm the reply appears in Form Inbox."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I publish Claude Artifacts or ChatGPT HTML code without GitHub?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Copy the HTML code directly into the DropHost editor or upload an index.html file to publish immediately with zero GitHub repository or account setup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will contact or waitlist forms generated by AI actually work on DropHost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. When Auto-wire Forms is enabled, DropHost intercepts standard HTML <form> submissions at the edge and saves them to your Form Inbox with optional Discord or Slack alerts and CSV export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my Cursor or Lovable project uses npm and Vite?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run npm run build locally to generate a static dist folder containing index.html and compiled assets, then drop that dist folder into DropHost (up to 150 files and 25 MB per deploy)."
+            }
+          }
         ]
       }
     ]
@@ -58,7 +114,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
   <script src="/theme.js" defer></script>
 </head>
@@ -123,19 +179,59 @@
   </header>
 
   <main id="mainContent" class="prose-container prose" style="flex:1;">
-    <h1>A working form for your AI-made page</h1>
-    <p>ChatGPT, Claude, and Cursor can generate a complete landing page or site folder in seconds. Upload your generated page and collect replies right away without setting up a form backend.</p>
+    <h1>How to publish an AI-generated HTML page</h1>
+    <p>Whether you generated a single HTML artifact in Claude or ChatGPT, built a multi-file mockup in Cursor, or exported a static app from Lovable, Bolt, or v0, you can put it online in seconds with a working contact or waitlist form.</p>
 
-    <h2>How DropHost solves it in one step</h2>
+    <h2>Publish in 3 steps with zero Git setup</h2>
+    <ol>
+      <li><strong>Prepare your files.</strong> For single-file output from ChatGPT or Claude Artifacts, paste the HTML directly or save it as <code>index.html</code>. If the page uses local CSS, scripts, images, or JSON datasets, keep them in one folder or pack them into a <code>.zip</code> archive.</li>
+      <li><strong>Drop and configure your link.</strong> Drag your file, folder, or <code>.zip</code> onto the <a href="/#deployConsole">DropHost publisher</a>. Pick a clean URL slug, keep <strong>Auto-wire Forms</strong> turned on so standard HTML <code>&lt;form&gt;</code> tags capture leads, and optionally add a salted PBKDF2 passcode or Discord/Slack alert webhook.</li>
+      <li><strong>Test live and check your Form Inbox.</strong> Open your live link on mobile to verify fonts and images, send one test submission, and inspect the entry inside your <a href="/?tab=inbox">Form Inbox</a> or export it as CSV.</li>
+    </ol>
+
+    <h2>Deploying Vite, React, Astro, or Tailwind exports</h2>
+    <p>Static AI builders and starter kits using <code>package.json</code> need one local compile step before hosting. Run <code>npm run build</code> in your project directory, locate the generated static output folder (usually <code>dist</code>, <code>build</code>, or <code>out</code>), and drop that folder onto DropHost.</p>
     <ul>
-      <li><strong>Drop your folder, .zip, or HTML:</strong> Upload directly from your phone or laptop with no account needed.</li>
-      <li><strong>Forms work automatically:</strong> DropHost connects every <code class="font-mono">&lt;form&gt;</code> tag on the page to your private Form Inbox with rate limiting and spam protection.</li>
-      <li><strong>Get notified immediately:</strong> Forward replies to Discord, Slack, Telegram, or email, or export them as CSV anytime.</li>
+      <li><strong>Multi-file limits:</strong> Up to <strong>150 files</strong>, <strong>10 MB per file</strong>, and <strong>25 MB total</strong> per deploy across up to 25 active free sites.</li>
+      <li><strong>Automatic dotfile filtering:</strong> Dragging a messy folder never leaks <code>.env</code>, <code>.git</code>, or <code>node_modules</code> files.</li>
+      <li><strong>Agent &amp; CLI deploys:</strong> Automate uploads from Cursor or terminal scripts via <code>POST https://drophost.site/api/deploy</code> with your <code>X-Owner-Token</code> header.</li>
     </ul>
 
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list" style="margin-top:14px;">
+      <details class="faq-item" open>
+        <summary>
+          <span>Can I publish Claude Artifacts or ChatGPT HTML code without GitHub?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p>Yes. Paste your HTML directly into the DropHost editor or upload an <code>index.html</code> file to publish immediately with zero GitHub repository or account setup.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span>Will contact or waitlist forms generated by AI actually work on DropHost?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p>Yes. When Auto-wire Forms is enabled, DropHost intercepts standard HTML <code>&lt;form&gt;</code> submissions at the edge and saves them to your Form Inbox with optional Discord or Slack alerts and CSV export.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span>What if my Cursor or Lovable project uses npm and Vite?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p>Run <code>npm run build</code> locally to generate a static <code>dist</code> folder containing <code>index.html</code> and compiled assets, then drop that <code>dist</code> folder into DropHost (up to 150 files and 25 MB per deploy).</p>
+        </div>
+      </details>
+    </div>
+
     <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;">
-      <a href="/" class="btn btn-primary">Drop &amp; Publish Now</a>
-      <a href="/templates" class="btn btn-secondary">Browse Starter Templates</a>
+      <a href="/#deployConsole" class="btn btn-primary">Drop &amp; Publish Now</a>
+      <a href="/use-cases/free-zip-site-hosting" class="btn btn-secondary">Static ZIP Guide</a>
+      <a href="/templates" class="btn btn-secondary">Starter Templates</a>
     </div>
   </main>
 
@@ -176,6 +272,7 @@
         <div>
           <p class="footer-col-title">Use Cases</p>
           <ul class="footer-col-list">
+            <li><a href="/use-cases/free-zip-site-hosting">Static ZIP Hosting</a></li>
             <li><a href="/use-cases/ai-landing-page-hosting">AI Landing Pages</a></li>
             <li><a href="/use-cases/waitlist-form-hosting">Waitlist Forms</a></li>
             <li><a href="/use-cases/freelance-portfolio-hosting">Work Request Pages</a></li>

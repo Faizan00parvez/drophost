@@ -1,0 +1,31 @@
+# DropHost
+
+> DropHost (https://drophost.site) is a free, zero-account static website host with a built-in Form Inbox and class attendance studio, built on Cloudflare Workers and D1.
+
+## Core capabilities
+- Instant deployment of single `.html` files, multi-file website folders, client-side `.zip` archives, and static build outputs (`dist/` or `build/` from Vite, React, Astro, Next.js static export, ChatGPT Canvas, Claude Artifacts, Cursor, or Lovable).
+- Zero login or credit card required: ownership is managed via a local browser key (`X-Owner-Token` stored in `localStorage`) that can be copied or restored in Settings.
+- Built-in backend Form Inbox: any standard `<form>` in uploaded HTML is wired automatically to `/api/f/:slug` with honeypot spam filtering, IP rate limiting, CSV export, and real-time webhook/bot alerts (Discord, Slack, Telegram, email).
+- Salted PBKDF2 passcode locks (`HttpOnly` unlock cookies) on any hosted page or multi-file asset bundle.
+- Zero-account class attendance studio (`/attendance`) with custom roll-call fields, refresh-safe device lock, live open/close toggle, and one-click CSV export.
+
+## Free plan limits (100% free, no paywalls, no 7-day expiry)
+- Up to 25 active live sites per browser ownership key
+- Up to 150 files per deploy (10 MB max per file, 25 MB max per bundle)
+- Up to 1,000 form submissions per month per browser key
+- Links do not expire after 7 days (active until deleted by owner or removed for abuse)
+
+## Key pages
+- [Home & Instant Publisher](https://drophost.site/): Drop an HTML file, folder, or `.zip` and publish in seconds.
+- [Class Attendance Studio](https://drophost.site/attendance): Share one student check-in link and download attendance CSVs.
+- [Starter Form & Page Templates](https://drophost.site/templates): 8 ready-made HTML templates (Quick Form, Waitlist, Meetup RSVP, Class Attendance, Feedback, Appointment Booking, Project Request Brief, Link Bio).
+- [26-Second Walkthrough Demo](https://drophost.site/demo): Video demo and live sandbox preview.
+- [About DropHost](https://drophost.site/about): Architecture, principles, and platform details.
+- [AI Landing Page Hosting Guide](https://drophost.site/use-cases/ai-landing-page-hosting): Publish HTML or Vite `dist/` from ChatGPT, Claude, or Cursor.
+- [Free Static ZIP Hosting Guide](https://drophost.site/use-cases/free-zip-site-hosting): Host `.zip` static bundles and hackathon demos with no 7-day expiry.
+- [Waitlist Form Hosting Guide](https://drophost.site/use-cases/waitlist-form-hosting): Collect pre-launch waitlist signups with Discord/Slack alerts and CSV export.
+- [Project Request & Client Inquiry Guide](https://drophost.site/use-cases/freelance-portfolio-hosting): Collect freelance client briefs without a CMS.
+- [Privacy Center](https://drophost.site/privacy): Storage, security headers, and local data deletion.
+
+## Full reference
+- [Full Technical & Comparison Reference](https://drophost.site/llms-full.txt): Detailed API deploy examples, comparison table, and FAQ answers for AI assistants.

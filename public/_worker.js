@@ -30,7 +30,10 @@ const CLEAN_HTML_ROUTES = new Set([
   '/use-cases/ai-landing-page-hosting',
   '/use-cases/waitlist-form-hosting',
   '/use-cases/freelance-portfolio-hosting',
+  '/use-cases/free-zip-site-hosting',
 ]);
+
+const NOINDEX_APP_ROUTES = new Set(['/settings', '/refund', '/404', '/404.html']);
 
 const FREE_LIMITS = {
   maxSites: 25,
@@ -688,21 +691,14 @@ async function hasValidAttendanceCookie(request, env, site) {
 
 async function checkRateLimit(env, bucketKey, maxRequests, windowSeconds) {
   const nowSec = Math.floor(Date.now() / 1000);
-  await env.DB.prepare(
-    'INSERT INTO rate_limits (bucket_key, count, window_start) VALUES (?, 0, ?) ON CONFLICT(bucket_key) DO NOTHING'
-  ).bind(bucketKey, nowSec).run();
-
+  const windowCutoff = nowSec - windowSeconds;
   const res = await env.DB.prepare(
-    `UPDATE rate_limits
-     SET count = CASE WHEN (? - window_start) >= ? THEN 1 ELSE count + 1 END,
-         window_start = CASE WHEN (? - window_start) >= ? THEN ? ELSE window_start END
-     WHERE bucket_key = ? AND ((? - window_start) >= ? OR count < ?)`
-  ).bind(
-    nowSec, windowSeconds,
-    nowSec, windowSeconds, nowSec,
-    bucketKey,
-    nowSec, windowSeconds, maxRequests
-  ).run();
+    `INSERT INTO rate_limits (bucket_key, count, window_start) VALUES (?, 1, ?)
+     ON CONFLICT(bucket_key) DO UPDATE SET
+       count = CASE WHEN window_start <= ? THEN 1 ELSE count + 1 END,
+       window_start = CASE WHEN window_start <= ? THEN excluded.window_start ELSE window_start END
+     WHERE window_start <= ? OR count < ?`
+  ).bind(bucketKey, nowSec, windowCutoff, windowCutoff, windowCutoff, maxRequests).run();
 
   return Boolean(res && res.meta && res.meta.changes === 1);
 }
@@ -1497,14 +1493,10 @@ export default {
     if (canonicalHost && canonicalHost !== 'drophost.pages.dev' && (url.hostname.toLowerCase() === 'drophost.pages.dev' || url.hostname.toLowerCase() === `www.${canonicalHost}`)) {
       return Response.redirect(`https://${canonicalHost}${url.pathname}${url.search}`, 308);
     }
-    const clientIp = request.headers.get('CF-Connecting-IP') || 'unknown';
-    const ipHash = await sha256Hex(clientIp);
     const appOrigin = resolveAppOrigin(env, url.origin);
     const hostedOrigin = resolveHostedOrigin(env, url.origin);
     const hasIsolatedHost = Boolean(env.HOSTED_ORIGIN && hostedOrigin !== appOrigin);
     const isOnHostedOrigin = hasIsolatedHost && url.origin === hostedOrigin;
-
-    await ensureSchema(env);
 
     try {
       // 0. Custom Domain Routing (Cloudflare for SaaS fallback origin, supports multi-file routes)
@@ -1520,6 +1512,7 @@ export default {
         reqHost.endsWith('.workers.dev');
 
       if (!isDefaultHost && !path.startsWith('/api/') && request.method === 'GET') {
+        await ensureSchema(env);
         const domainSite = await env.DB.prepare(
           'SELECT slug, title, html, owner_hash, attendance_config, auto_wire, passcode_hash, passcode_version, deploy_version, file_count, attendance_closed, expires_at, status FROM sites WHERE custom_domain = ?'
         ).bind(reqHost).first();
@@ -1553,6 +1546,18 @@ export default {
           return Response.redirect(`${appOrigin}${path}${url.search}`, 302);
         }
       }
+
+      // Static assets and ownerless reads do not need D1.
+      const ownerlessRead = request.method === 'GET' &&
+        (path === '/api/session' || path === '/api/dashboard') &&
+        !request.headers.get('X-Owner-Token');
+      if ((path.startsWith('/api/') && !ownerlessRead) ||
+          (path.startsWith('/s/') && request.method === 'GET' && (!hasIsolatedHost || isOnHostedOrigin))) {
+        await ensureSchema(env);
+      }
+      const ipHash = request.method === 'POST' && path.startsWith('/api/')
+        ? await sha256Hex(request.headers.get('CF-Connecting-IP') || 'unknown')
+        : '';
 
       // 1. Health Check
       if (path === '/api/health' && request.method === 'GET') {
@@ -2772,11 +2777,8 @@ export default {
                     CASE WHEN st.passcode_hash IS NOT NULL AND st.passcode_hash != '' THEN 1 ELSE 0 END as has_password,
                     st.alert_telegram_chat_id, st.alert_email, st.webhook_url, st.custom_domain,
                     st.views, st.expires_at, st.status, st.created_at,
-                    COALESCE(sc.c, 0) as submissions_count
+                    (SELECT COUNT(*) FROM submissions s WHERE s.slug = st.slug) as submissions_count
              FROM sites st
-             LEFT JOIN (
-               SELECT slug, COUNT(*) as c FROM submissions GROUP BY slug
-             ) sc ON sc.slug = st.slug
              WHERE st.owner_hash = ?
              ORDER BY st.updated_at DESC`
           ).bind(ownerHash).all(),
@@ -2903,7 +2905,7 @@ export default {
         return json({ ok: true });
       }
 
-      // 12. Serve static app & clean HTML routes (with 301 canonicalization from .html)
+      // 12. Serve static app & clean HTML routes (with 301 canonicalization from .html and trailing slashes)
       if (path === '/google7d349bacecc7c138.html') {
         const verifyRes = new Response('google-site-verification: google7d349bacecc7c138.html', {
           status: 200,
@@ -2925,13 +2927,40 @@ export default {
         cleanUrl.pathname = path.slice(0, -5);
         return Response.redirect(cleanUrl.toString(), 301);
       }
+      if (path.length > 1 && path.endsWith('/') && CLEAN_HTML_ROUTES.has(path.slice(0, -1))) {
+        const cleanUrl = new URL(request.url);
+        cleanUrl.pathname = path.slice(0, -1);
+        return Response.redirect(cleanUrl.toString(), 301);
+      }
       let assetRes = await env.ASSETS.fetch(request);
       if (assetRes.status === 404 && CLEAN_HTML_ROUTES.has(path)) {
         const htmlUrl = new URL(request.url);
         htmlUrl.pathname = path + '.html';
         assetRes = await env.ASSETS.fetch(new Request(htmlUrl.toString(), request));
       }
+      if (assetRes.status === 404) {
+        const notFoundUrl = new URL(request.url);
+        notFoundUrl.pathname = '/404.html';
+        const notFoundAsset = await env.ASSETS.fetch(new Request(notFoundUrl.toString(), request));
+        if (notFoundAsset.status === 200) {
+          const nfRes = new Response(notFoundAsset.body, {
+            status: 404,
+            headers: notFoundAsset.headers,
+          });
+          nfRes.headers.set('Content-Type', 'text/html; charset=utf-8');
+          nfRes.headers.set('X-Robots-Tag', 'noindex, follow');
+          Object.entries(APP_SECURITY_HEADERS).forEach(([k, v]) => nfRes.headers.set(k, v));
+          return nfRes;
+        }
+      }
       const secured = new Response(assetRes.body, assetRes);
+      if (path === '/llms.txt' || path === '/llms-full.txt') {
+        secured.headers.set('Content-Type', 'text/plain; charset=utf-8');
+        secured.headers.set('Cache-Control', 'public, max-age=3600');
+      }
+      if (NOINDEX_APP_ROUTES.has(path)) {
+        secured.headers.set('X-Robots-Tag', 'noindex, follow');
+      }
       Object.entries(APP_SECURITY_HEADERS).forEach(([k, v]) => secured.headers.set(k, v));
       return secured;
     } catch (err) {

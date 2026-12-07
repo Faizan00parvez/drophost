@@ -3,4 +3,34 @@ Allow: /
 Disallow: /api/
 Disallow: /s/
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
 Sitemap: https://drophost.site/sitemap.xml
